@@ -1,5 +1,4 @@
 import { Logo } from "./Logo";
-import { Arrow } from "./ui";
 import { MenuMorph } from "./MenuMorph";
 import { nav, site } from "@/lib/site";
 
@@ -11,6 +10,15 @@ import { nav, site } from "@/lib/site";
  *  - Over the dark hero (html[data-at-top]) the pill turns dark glass with
  *    white foreground; once scrolled it's canvas glass with ink foreground.
  */
+
+function UserIcon({ className = "" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" aria-hidden="true">
+      <circle cx="12" cy="8.5" r="3.5" />
+      <path d="M5 20a7 7 0 0 1 14 0" />
+    </svg>
+  );
+}
 
 function ThemeButton({ className = "" }: { className?: string }) {
   return (
@@ -55,19 +63,29 @@ export function Header() {
         <div className="hidden items-center gap-2 lg:flex">
           <ThemeButton className="h-10 w-10" />
           <a
-            href={site.selfcare.login}
+            href={site.selfcare.onboard}
             target="_blank"
             rel="noopener noreferrer"
             className="px-3 text-[14px] font-medium text-[var(--color-fg-muted)] transition-colors hover:text-[var(--color-fg)]"
           >
-            Login
+            Check coverage
           </a>
-          <a href={site.selfcare.onboard} target="_blank" rel="noopener noreferrer" data-magnetic="" className="group btn btn-ghost !min-h-[2.75rem] !px-5 !text-[14px]">
-            Check coverage <Arrow />
+          <a href={site.selfcare.login} target="_blank" rel="noopener noreferrer" data-magnetic="" className="group btn btn-accent !min-h-[2.75rem] !px-5 !text-[14px]">
+            <UserIcon className="h-4 w-4" /> Customer login
           </a>
         </div>
 
         <div className="flex items-center gap-1.5 lg:hidden">
+          <a
+            href={site.selfcare.login}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Customer login"
+            title="Customer login"
+            className="btn btn-accent !min-h-11 !gap-1.5 !px-4 !text-[13px]"
+          >
+            <UserIcon className="h-4 w-4" /> Login
+          </a>
           <ThemeButton className="h-11 w-11" />
           <MenuMorph />
         </div>

@@ -1,5 +1,5 @@
 import { Container, Button, Arrow, SectionHead } from "@/components/ui";
-import { HeroNetwork } from "@/components/sections/HeroNetwork";
+import { HeroStory } from "@/components/sections/HeroStory";
 import { BackboneGlobe } from "@/components/sections/BackboneGlobe";
 import { backboneLandings } from "@/data/backbone";
 import { PlansGrid } from "@/components/sections/PlansGrid";
@@ -16,6 +16,28 @@ const proofPoints = [
   { value: "99.9%", label: "Network uptime" },
   { value: "3 days", label: "Survey to online" },
   { value: "24/7", label: "NOC support" },
+];
+
+// Scroll-story captions (scenes 1-3). Cable names from data/backbone.ts.
+const storySteps = [
+  {
+    eyebrow: "01 · Landfall",
+    title: "Nigeria, wired",
+    accent: "to the world.",
+    body: "Equiano, MainOne, SAT-3 and WACS bring the world's traffic ashore. NextGen connects to them with automated failover, so one cut does not take you offline.",
+  },
+  {
+    eyebrow: "02 · The metro ring",
+    title: "Our own fibre ring.",
+    accent: "No shared air.",
+    body: "Glass, not radio. A NextGen-owned metro core carries your traffic across the city, on a ring that can route around a break.",
+  },
+  {
+    eyebrow: "03 · Your door",
+    title: "Fibre to your door",
+    accent: "in about 3 days.",
+    body: "From survey to online in about three days. Unlimited, symmetrical, and backed by a 24/7 operations team.",
+  },
 ];
 
 // Audience split cards (from Kimi's design)
@@ -41,77 +63,96 @@ const audienceCards = [
 export default function Home() {
   return (
     <>
-      {/* ── HERO ─────────────────────────────────────────────────────── */}
-      <section className="on-dark relative isolate flex min-h-[100svh] items-end overflow-hidden md:items-center">
-        {/* Network map: Lagos lights up, routes race across Nigeria and out to
-            the world. Phones: top of the screen; desktop: right side. */}
-        <HeroNetwork className="absolute inset-x-0 top-16 -z-20 h-[56svh] md:inset-x-auto md:right-0 md:top-20 md:h-[calc(100%-6rem)] md:w-[64%]" />
+      {/* ── HERO: "Sea to your door" scroll story (HeroStory.tsx) ── */}
+      <HeroStory
+        hero={
+            <Container className="relative pb-28 pt-32 md:pb-24 md:pt-40 lg:pb-24">
+              <p className="rise eyebrow eyebrow-rule">
+                <span className="live-dot" aria-hidden="true" />
+                <span className="sm:hidden">GPON fibre · Homes &amp; business</span>
+                <span className="hidden sm:inline">GPON fibre · Voice · Metro Ethernet · Cloud</span>
+              </p>
 
-        {/* Legibility scrims: bottom-up on phones, left-to-right on desktop. */}
-        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(to_top,#000_34%,rgba(0,0,0,0.6)_58%,rgba(0,0,0,0))] md:bg-[linear-gradient(90deg,#000_10%,rgba(0,0,0,0.75)_38%,rgba(0,0,0,0)_62%)]" />
-        <div aria-hidden="true" className="grain absolute inset-0 -z-10" />
-        <div aria-hidden="true" className="sun-glow" />
+              <h1
+                className="display rise-slide mt-6 max-w-[900px] text-[3.15rem] leading-[0.96] text-white sm:text-7xl lg:text-[6.4rem]"
+                style={{ animationDelay: "0.08s" }}
+              >
+                Fibre for homes.
+                <br />
+                Resilient connectivity
+                <br />
+                <span className="accent-word">for business.</span>
+              </h1>
 
-        <Container className="relative pb-28 pt-32 md:pb-24 md:pt-40 lg:pb-24">
-          <p className="rise eyebrow eyebrow-rule">
-            <span className="live-dot" aria-hidden="true" />
-            <span className="sm:hidden">GPON fibre · Homes &amp; business</span>
-            <span className="hidden sm:inline">GPON fibre · Voice · Metro Ethernet · Cloud</span>
-          </p>
+              <p className="rise mt-7 max-w-[34rem] text-[1.05rem] leading-relaxed text-white/70 md:text-xl" style={{ animationDelay: "0.18s" }}>
+                Truly unlimited fibre broadband, dedicated enterprise links, voice and data
+                infrastructure that goes where you are — backed by a 24/7 operations team.
+              </p>
 
-          <h1
-            className="display rise-slide mt-6 max-w-[900px] text-[3.15rem] leading-[0.96] text-white sm:text-7xl lg:text-[6.4rem]"
-            style={{ animationDelay: "0.08s" }}
-          >
-            Fibre for homes.
-            <br />
-            Resilient connectivity
-            <br />
-            <span className="accent-word">for business.</span>
-          </h1>
+              <p className="rise mt-7 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-white/80" style={{ animationDelay: "0.24s" }}>
+                <span style={{ background: "var(--grad-sunset)" }} className="rounded-full px-3 py-1 text-xs font-bold uppercase tracking-[0.12em] text-black">No contract</span>
+                <span>
+                  Unlimited fibre from <strong className="display text-lg text-white">₦1,500</strong>/day
+                </span>
+              </p>
 
-          <p className="rise mt-7 max-w-[34rem] text-[1.05rem] leading-relaxed text-white/70 md:text-xl" style={{ animationDelay: "0.18s" }}>
-            Truly unlimited fibre broadband, dedicated enterprise links, voice and data
-            infrastructure that goes where you are — backed by a 24/7 operations team.
-          </p>
+              <div className="rise cta-pair mt-6 max-w-md sm:max-w-none" style={{ animationDelay: "0.28s" }}>
+                <Button href={site.selfcare.onboard} external variant="accent" magnetic>
+                  Check coverage <Arrow />
+                </Button>
+                <Button href="/enterprise" variant="ghost-light">
+                  For business
+                </Button>
+              </div>
 
-          <p className="rise mt-7 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-white/80" style={{ animationDelay: "0.24s" }}>
-            <span style={{ background: "var(--grad-sunset)" }} className="rounded-full px-3 py-1 text-xs font-bold uppercase tracking-[0.12em] text-black">No contract</span>
-            <span>
-              Unlimited fibre from <strong className="display text-lg text-white">₦1,500</strong>/day
-            </span>
-          </p>
-
-          <div className="rise cta-pair mt-6 max-w-md sm:max-w-none" style={{ animationDelay: "0.28s" }}>
-            <Button href={site.selfcare.onboard} external variant="accent" magnetic>
-              Check coverage <Arrow />
-            </Button>
-            <Button href="/enterprise" variant="ghost-light">
-              For business
-            </Button>
-          </div>
-
-          {/* Stats row — serif figures, tracked labels, one hairline above. */}
-          <ul className="rise mt-12 grid max-w-2xl grid-cols-3 gap-4 border-t border-white/15 pt-6 md:mt-16" style={{ animationDelay: "0.36s" }} aria-label="Network highlights">
-            {proofPoints.map((p) => (
-              <li key={p.label}>
-                <p className="display text-[2rem] leading-none text-white md:text-5xl">{p.value}</p>
-                <p className="mt-2 text-[0.62rem] font-medium uppercase tracking-[0.16em] text-white/55 md:text-[0.68rem]">{p.label}</p>
-              </li>
+              {/* Stats row — serif figures, tracked labels, one hairline above. */}
+              <ul className="rise mt-12 grid max-w-2xl grid-cols-3 gap-4 border-t border-white/15 pt-6 md:mt-16" style={{ animationDelay: "0.36s" }} aria-label="Network highlights">
+                {proofPoints.map((p) => (
+                  <li key={p.label}>
+                    <p className="display text-[2rem] leading-none text-white md:text-5xl">{p.value}</p>
+                    <p className="mt-2 text-[0.62rem] font-medium uppercase tracking-[0.16em] text-white/55 md:text-[0.68rem]">{p.label}</p>
+                  </li>
+                ))}
+              </ul>
+            </Container>
+        }
+        steps={
+          <>
+            {storySteps.map((s, i) => (
+              <div key={s.title} className={`hs-cap hs-cap-${i + 1}`}>
+                <div className="hs-cap-in">
+                  <div className="max-w-[34rem]">
+                    <p className="eyebrow eyebrow-rule">{s.eyebrow}</p>
+                    <h2 className="display mt-5 text-[2.3rem] leading-[1] text-white sm:text-5xl md:text-6xl">
+                      {s.title} <span className="accent-word">{s.accent}</span>
+                    </h2>
+                    <p className="mt-5 text-base leading-relaxed text-white/75 md:text-lg">{s.body}</p>
+                    {i === 2 && (
+                      <>
+                        <p className="mt-6 flex items-baseline gap-2 text-white">
+                          <span data-hs-count="" className="display text-6xl leading-none md:text-7xl">1000</span>
+                          <span className="text-lg text-white/70">Mbps to your door</span>
+                        </p>
+                        <div className="cta-pair mt-7 max-w-md sm:max-w-none">
+                          <Button href={site.selfcare.onboard} external variant="accent" magnetic>
+                            Check coverage <Arrow />
+                          </Button>
+                          <Button href="/plans" variant="ghost-light">
+                            See home plans
+                          </Button>
+                        </div>
+                      </>
+                    )}
+                  </div>
+                </div>
+              </div>
             ))}
-          </ul>
-        </Container>
-
-        {/* Scroll indicator — desktop only (phones have the action bar) */}
-        <div className="absolute bottom-8 right-10 hidden flex-col items-center gap-3 opacity-60 lg:flex" aria-hidden="true">
-          <div className="relative h-10 w-px bg-white/25">
-            <div className="absolute left-1/2 top-0 h-1.5 w-1.5 -translate-x-1/2 rounded-full bg-[var(--accent)] animate-[scroll-dot_1.6s_ease-in-out_infinite]" />
-          </div>
-        </div>
-      </section>
+          </>
+        }
+      />
 
       {/* ── WHO IT'S FOR — editorial split, routes homes vs business ─── */}
-      <section className="border-b border-[var(--color-hairline)]">
+      <section id="after-hero" className="scroll-mt-20 border-b border-[var(--color-hairline)]">
         <div className="mx-auto grid max-w-6xl md:grid-cols-2">
           {audienceCards.map((c, i) => (
             <a

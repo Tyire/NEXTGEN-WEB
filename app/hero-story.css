@@ -1,0 +1,99 @@
+/* ============================================================
+   HOME HERO STORY (components/sections/HeroStory.tsx)
+   Default = STATIC: a normal hero with a still globe, and the three story
+   steps listed under it (no JS, or reduced motion). With JS and motion
+   allowed, the section grows tall and the stage sticks; HeroStory.tsx then
+   drives opacity/transform and the --d1..--d3 draw values every frame.
+   Only opacity, transform and stroke-dashoffset animate.
+   ============================================================ */
+.hs-stage { position: relative; }
+.hs-visual { position: absolute; z-index: -20; inset: 4rem 0 auto 0; height: 56svh; pointer-events: none; }
+.hs-globe { position: absolute; inset: 0; display: grid; place-items: center; transform-origin: 50% 50%; will-change: transform, opacity; }
+.hs-l { position: absolute; inset: 0; width: 100%; height: 100%; display: none; overflow: visible; }
+.hs-scrim { background: linear-gradient(to top, #000 34%, rgba(0, 0, 0, 0.6) 58%, rgba(0, 0, 0, 0)); }
+.hs-hero { position: relative; display: flex; min-height: 100svh; align-items: flex-end; }
+.hs-steps { position: relative; display: grid; gap: 2.5rem; max-width: 72rem; margin: 0 auto; padding: 0 1.25rem 5rem; }
+.hs-cap-in { max-width: 34rem; }
+.hs-rail, .hs-skip { display: none; }
+[data-hs-count] { font-variant-numeric: tabular-nums; }
+
+@media (min-width: 768px) {
+  .hs-visual { inset: 0 0 0 auto; width: 62%; height: 100%; }
+  .hs-scrim { background: linear-gradient(90deg, #000 12%, rgba(0, 0, 0, 0.78) 38%, rgba(0, 0, 0, 0) 64%); }
+  .hs-hero { align-items: center; }
+  .hs-steps { grid-template-columns: repeat(3, 1fr); padding: 0 2.5rem 6rem; }
+}
+
+/* ── LIVE: scroll-locked story ─────────────────────────────────── */
+@media (prefers-reduced-motion: no-preference) {
+  html.js .hs { height: 300svh; }
+  html.js .hs-stage { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+  html.js .hs-hero { position: absolute; inset: 0; will-change: opacity, transform; }
+  html.js .hs-l { display: block; opacity: 0; visibility: hidden; }
+  html.js .hs-steps { position: absolute; inset: 0; display: block; max-width: none; margin: 0; padding: 0; pointer-events: none; }
+  html.js .hs-cap {
+    position: absolute; inset: 0; display: flex; align-items: flex-end;
+    opacity: 0; visibility: hidden; pointer-events: auto; will-change: opacity, transform;
+  }
+  html.js .hs-cap > .hs-cap-in { width: 100%; max-width: 72rem; margin: 0 auto; padding: 0 1.25rem 6.5rem; }
+  html.js .hs-rail { display: flex; position: absolute; right: 1.25rem; top: 50%; transform: translateY(-50%); flex-direction: column; gap: 0.6rem; }
+  .hs-dot { width: 3px; height: 1.4rem; border-radius: 2px; background: rgba(255, 255, 255, 0.22); transition: background-color 0.3s, transform 0.3s; }
+  .hs-dot[data-on] { background: var(--sun-orange); transform: scaleY(1.35); }
+  html.js .hs-skip {
+    display: inline-flex; position: absolute; left: 50%; bottom: 1.1rem; transform: translateX(-50%);
+    min-height: 44px; align-items: center; gap: 0.4rem; padding: 0 1rem; border-radius: 999px;
+    font-size: 0.8rem; font-weight: 600; color: rgba(255, 255, 255, 0.78);
+    background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.14);
+    opacity: 0; transition: opacity 0.3s;
+  }
+  html.js .hs-skip:hover { color: #fff; }
+  @media (min-width: 768px) {
+    html.js .hs { height: 420svh; }
+    html.js .hs-cap { align-items: center; }
+    html.js .hs-cap > .hs-cap-in { padding: 0 2.5rem; }
+    html.js .hs-skip { left: auto; right: 2.5rem; transform: none; bottom: 2rem; }
+  }
+}
+
+/* ── SVG scene styling ─────────────────────────────────────────── */
+.hs-draw { fill: none; stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--dv, 1)); }
+.hs-coast { fill: none; stroke: rgba(255, 255, 255, 0.35); stroke-width: 1.4; }
+.hs-lagoon { fill: none; stroke: rgba(120, 170, 220, 0.25); stroke-width: 10; stroke-linecap: round; }
+.hs-cable { stroke: url(#hs-sun); stroke-width: 2.4; stroke-linecap: round; }
+.hs-backhaul { stroke: #ffb020; stroke-width: 2; stroke-dasharray: 1; stroke-linecap: round; }
+.hs-pkt { fill: none; stroke: #fff4e6; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 0.04 2; stroke-dashoffset: 0.04; opacity: 0.9; }
+.hs-tag { fill: rgba(255, 255, 255, 0.62); font: 600 15px var(--font-dm, system-ui); letter-spacing: 0.04em; }
+.hs-tag-strong { fill: #fff; font-size: 17px; }
+.hs-station { fill: #000; stroke: #ffb020; stroke-width: 2.4; }
+.hs-ripple { fill: none; stroke: #ff6b2c; stroke-width: 1.6; opacity: 0; transform-box: fill-box; transform-origin: center; }
+.hs-grid line { stroke: rgba(255, 255, 255, 0.06); stroke-width: 1; }
+.hs-grid .hs-road { stroke: rgba(255, 255, 255, 0.14); stroke-width: 5; }
+.hs-ring { stroke: #ff6b2c; stroke-width: 3.2; }
+.hs-ring-glow { fill: none; stroke: #ff6b2c; stroke-width: 18; opacity: calc(var(--d2, 0) * 0.14); }
+.hs-ring-pkt { fill: none; stroke: #fff4e6; stroke-width: 3.4; stroke-linecap: round; stroke-dasharray: 0.03 0.22; opacity: calc(var(--d2, 0) * 0.9); }
+.hs-node { opacity: clamp(0, calc((var(--d2, 0) - var(--k)) * 10), 1); }
+.hs-pop { fill: #ffb020; stroke: #000; stroke-width: 2.4; }
+.hs-branch { stroke: rgba(255, 176, 32, 0.6); stroke-width: 1.6; }
+.hs-bldg { fill: rgba(255, 255, 255, 0.1); stroke: rgba(255, 255, 255, 0.35); }
+.hs-house { fill: rgba(255, 255, 255, 0.05); stroke: rgba(255, 255, 255, 0.55); stroke-width: 2; stroke-linejoin: round; }
+.hs-win { fill: rgba(255, 255, 255, 0.07); }
+.hs-home .hs-win { fill: rgba(255, 176, 32, clamp(0.07, calc(var(--d3, 0) * 1.6 - 0.6), 0.85)); }
+.hs-office .hs-win { fill: rgba(255, 176, 32, clamp(0.07, calc((var(--d3, 0) - 0.5 - var(--w) * 0.45) * 8), 0.8)); }
+.hs-router { fill: #111; stroke: rgba(255, 255, 255, 0.6); }
+.hs-led { fill: #ffb020; opacity: clamp(0.2, calc(var(--d3, 0) * 2 - 0.6), 1); }
+.hs-wifi { fill: none; stroke: #ffb020; stroke-width: 2; stroke-linecap: round; opacity: clamp(0, calc(var(--d3, 0) * 2 - 1), 1); }
+
+@media (prefers-reduced-motion: no-preference) {
+  html.js .hs-pkt { animation: hs-pkt 2.6s cubic-bezier(0.45, 0, 0.25, 1) infinite; }
+  html.js .hs-l1 g:nth-of-type(2) .hs-pkt { animation-delay: 0.6s; }
+  html.js .hs-l1 g:nth-of-type(3) .hs-pkt { animation-delay: 1.2s; }
+  html.js .hs-l1 g:nth-of-type(4) .hs-pkt { animation-delay: 1.8s; }
+  html.js .hs-ripple { animation: hs-ripple 2.8s ease-out infinite; }
+  html.js .hs-ripple-2 { animation-delay: 1.4s; }
+  html.js .hs-ring-pkt { animation: hs-ring 6s linear infinite; }
+  html.js .hs-wifi { animation: hs-blink 1.6s ease-in-out infinite; }
+}
+@keyframes hs-pkt { from { stroke-dashoffset: 0.04; } to { stroke-dashoffset: -0.98; } }
+@keyframes hs-ripple { from { opacity: 0.7; transform: scale(1); } 70%, to { opacity: 0; transform: scale(4.5); } }
+@keyframes hs-ring { to { stroke-dashoffset: -1; } }
+@keyframes hs-blink { 50% { stroke-opacity: 0.35; } }

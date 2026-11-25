@@ -142,7 +142,10 @@ export function ActionDock() {
       raf = 0;
       const footer = document.querySelector("footer");
       const nearFooter = footer ? footer.getBoundingClientRect().top < window.innerHeight - 40 : false;
-      setVisible(window.scrollY > window.innerHeight * 0.75 && !nearFooter);
+      // Stay out of the way while the home scroll story plays.
+      const story = document.querySelector("[data-hero-story]");
+      const inStory = story ? story.getBoundingClientRect().bottom > window.innerHeight * 0.6 : false;
+      setVisible(window.scrollY > window.innerHeight * 0.75 && !nearFooter && !inStory);
     };
     const on = () => {
       if (!raf) raf = requestAnimationFrame(check);

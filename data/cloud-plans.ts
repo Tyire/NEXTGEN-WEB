@@ -70,17 +70,34 @@ export const cloudProducts: CloudProduct[] = [
     name: "Email",
     short: "Email that reaches the inbox — SPF, DKIM and DMARC set up automatically on every domain.",
     benefit: "Works in Outlook and on your phone. Free mailboxes come with any hosting plan.",
+    // ₦600 per 10 GB mailbox (deck). Packs are that price × mailboxes; the
+    // "Team" pack is the model's average account (~6 mailboxes ≈ ₦3,600).
+    // Migration fee from the March 2026 mail-migration proposal (₦75,000 flat).
     tiers: [
       {
-        name: "Per mailbox",
+        name: "Solo",
         priceNgn: 600,
         unit: "/ month",
-        includes: [
-          "10 GB per mailbox",
-          "Works in Outlook, Mail and phone apps",
-          "SPF, DKIM, DMARC configured for you",
-          "5–15 mailboxes free with any hosting plan",
-        ],
+        includes: ["1 mailbox, 10 GB", "you@yourcompany.com", "Webmail, Outlook and phone apps", "SPF, DKIM and DMARC set up for you"],
+      },
+      {
+        name: "Team",
+        priceNgn: 3600,
+        unit: "/ month",
+        includes: ["6 mailboxes, 10 GB each", "Shared inboxes: info@, sales@, support@", "Aliases and group addresses", "Spam and phishing filtering", "Admin panel for your team"],
+      },
+      {
+        name: "Business",
+        priceNgn: 9000,
+        unit: "/ month",
+        includes: ["15 mailboxes, 10 GB each", "Everything in Team", "Priority support from our Lagos team", "Free mailboxes with any hosting plan"],
+      },
+      {
+        name: "Move my email",
+        priceNgn: 75000,
+        priceFrom: true,
+        unit: "one-off",
+        includes: ["We move old mail, folders and contacts", "DNS cut-over with no lost mail", "Up to 30 mailboxes", "Done after hours"],
       },
     ],
   },
@@ -152,7 +169,35 @@ export const cloudProducts: CloudProduct[] = [
   },
 ];
 
-export const cloudProductsLive = cloudProducts.filter((p) => !p.comingSoon);
+/** VPS sizes for the configurator (same numbers as the vps tiers above). */
+export const vpsSizes = [
+  { ram: 2, vcpu: 1, disk: 40, price: 14000, fits: "A small site, a bot or a staging server" },
+  { ram: 4, vcpu: 2, disk: 80, price: 26000, fits: "A busy WordPress site or a small app with its database" },
+  { ram: 8, vcpu: 4, disk: 160, price: 48000, fits: "A production app, an ERP or several client sites" },
+  { ram: 16, vcpu: 8, disk: 320, price: 92000, fits: "Heavy databases, fintech back ends, many workloads" },
+] as const;
+export const VPS_MANAGED_NGN = 15000;
+export const MAILBOX_NGN = 600;
+
+/**
+ * Market comparison, from the business model's "Market Prices" sheet
+ * (collected Oct 2026, ex-VAT, ≈₦1,380/$). Generic labels only — no
+ * competitor names on the site.
+ */
+export const vpsMarket = [
+  { size: "1 vCPU · 2 GB · 40 GB", ours: 14000, lagos: 21950 },
+  { size: "2 vCPU · 4 GB · 80 GB", ours: 26000, lagos: 42400 },
+  { size: "4 vCPU · 8 GB · 160 GB", ours: 48000, lagos: 83300 },
+  { size: "8 vCPU · 16 GB · 320 GB", ours: 92000, lagos: 165100 },
+] as const;
+
+export const emailMarket = [
+  { who: "NextGen Business Email", price: "₦600", storage: "10 GB", naira: true, note: "Set up for you, local support" },
+  { who: "Typical Naira email host", price: "₦650 – ₦3,141", storage: "5 – 30 GB", naira: true, note: "Often limited accounts on entry plans" },
+  { who: "Global office suites", price: "₦1,650 – ₦11,550", storage: "5 – 30 GB", naira: false, note: "Dollar card needed; price moves with the exchange rate" },
+] as const;
+
+export const cloudProductsLive =cloudProducts.filter((p) => !p.comingSoon);
 export const cloudProductsComingSoon = cloudProducts.filter((p) => p.comingSoon);
 
 export const cloudReasons = [

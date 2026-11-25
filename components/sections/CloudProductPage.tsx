@@ -20,7 +20,10 @@ export function CloudProductPage({
   faqs,
   ctaTitle,
   ctaLede,
+  extra,
 }: {
+  /** Product-specific sections (configurator, features, market compare), shown after the plans. */
+  extra?: React.ReactNode;
   slug: string;
   heroTitle: React.ReactNode;
   /** Unused since Nov 2026 (ghost watermarks only on Plans and Cloud heroes). */
@@ -66,6 +69,8 @@ export function CloudProductPage({
           </div>
         </Container>
       </section>
+
+      {extra}
 
       <section className="relative overflow-hidden py-20 md:py-28" id="waitlist">
         <Container className="max-w-2xl">
