@@ -45,20 +45,19 @@
   height: 2px;
 }
 
-/* Primary button: sunset fill, black text (>= 6:1 on every stop). */
+/* Primary button: a soft orange-only gradient (owner, 25 Nov: "reduce the
+   gradients on those buttons"). Black text >= 6:1 on both stops. */
 .btn-accent {
-  background: var(--grad-sunset);
-  background-size: 140% 100%;
-  background-position: 0% 50%;
+  --btn-grad: linear-gradient(100deg, #ff7a33 0%, #ff5f2a 100%);
+  background: var(--btn-grad);
   color: #000;
   border-color: transparent;
-  transition: background-position 0.5s var(--ease-out), transform 0.2s var(--ease-out);
+  transition: filter 0.25s var(--ease-out), transform 0.2s var(--ease-out);
 }
 @media (hover: hover) and (pointer: fine) {
   .btn-accent:hover {
-    background: var(--grad-sunset);
-    background-size: 140% 100%;
-    background-position: 100% 50%;
+    background: var(--btn-grad);
+    filter: brightness(1.06);
   }
 }
 

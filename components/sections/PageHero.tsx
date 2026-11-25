@@ -30,7 +30,7 @@ export function PageHero({
   children?: React.ReactNode;
 }) {
   return (
-    <section className="on-dark relative isolate flex min-h-[62svh] items-end overflow-hidden pt-28 md:min-h-[58svh] md:pt-32">
+    <section className="on-dark relative isolate flex min-h-[44svh] items-end overflow-hidden pt-24 md:min-h-[40svh] md:pt-28">
       {image ? (
         <>
           {/* Banner image — <picture> with avif/webp at 3 widths, eager (it IS the LCP). */}
@@ -73,18 +73,18 @@ export function PageHero({
         </>
       )}
 
-      <Container className="relative w-full pb-12 pt-10 md:pb-14">
+      <Container className="relative w-full pb-10 pt-8 md:pb-12">
         {ghost && (
-<span aria-hidden="true" className="ghost absolute -bottom-6 right-0 text-[22vw] md:text-[12rem]" style={{ WebkitTextStroke: "1px rgba(255,255,255,0.14)" }}>
+<span aria-hidden="true" className="ghost absolute -bottom-6 right-0 text-[18vw] md:text-[9rem]" style={{ WebkitTextStroke: "1px rgba(255,255,255,0.14)" }}>
           {ghost}
         </span>
 )}
         <div className="max-w-3xl">
           <Eyebrow className="rise !text-white/65">{eyebrow}</Eyebrow>
-          <h1 className="display rise-slide text-[2.9rem] leading-[0.98] text-white sm:text-6xl md:text-[5.2rem]" style={{ animationDelay: "0.08s" }}>
+          <h1 className="display rise-slide text-[2.4rem] leading-[1] text-white sm:text-5xl md:text-[3.75rem]" style={{ animationDelay: "0.08s" }}>
             {title}
           </h1>
-          <p className="rise mt-6 max-w-xl text-base leading-relaxed text-white/70 md:text-lg" style={{ animationDelay: "0.16s" }}>
+          <p className="rise mt-4 max-w-xl text-base leading-relaxed text-white/70 md:text-[1.05rem]" style={{ animationDelay: "0.16s" }}>
             {lede}
           </p>
           {children && (

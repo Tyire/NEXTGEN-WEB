@@ -6,7 +6,7 @@ import "./hero-network.css";
 import { site } from "@/lib/site";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
-import { MobileActionBar } from "@/components/MobileActionBar";
+import { ActionDock } from "@/components/ActionDock";
 import { MagneticFX } from "@/components/MagneticFX";
 import { OrganizationJsonLd, WebsiteJsonLd } from "@/components/JsonLd";
 import { RegisterSW } from "@/components/RegisterSW";
@@ -154,7 +154,7 @@ try{if(!localStorage.getItem('ng-visited')){document.documentElement.setAttribut
         <Header />
         <main id="main" className="flex-1">{children}</main>
         <Footer />
-        <MobileActionBar />
+        <ActionDock />
         <MagneticFX />
         <CinemaMount />
         <script dangerouslySetInnerHTML={{ __html: enhance }} />
