@@ -109,14 +109,17 @@ export function HeroStory({ hero, steps }: { hero: React.ReactNode; steps: React
       if (lift) node.style.transform = `translate3d(0, ${((1 - o) * lift).toFixed(1)}px, 0)`;
     };
 
+    const progress = () => {
+      const r = el.getBoundingClientRect();
+      return clamp(-r.top / Math.max(1, r.height - window.innerHeight));
+    };
+
+    // Globe: turn to Lagos, then dive in. Runs every frame for the idle sway.
     const frame = () => {
       raf = requestAnimationFrame(frame);
       if (!visible) return;
       t += 0.016;
-      const r = el.getBoundingClientRect();
-      const p = clamp(-r.top / Math.max(1, r.height - window.innerHeight));
-
-      // 0 — the world: turn to Lagos, then dive in.
+      const p = progress();
       const g = ease(span(p, 0, 0.22));
       const z = ease(span(p, 0.18, 0.32));
       if (z < 1) {
@@ -125,11 +128,17 @@ export function HeroStory({ hero, steps }: { hero: React.ReactNode; steps: React
           theta: 0.45 + (0.12 - 0.45) * g,
         });
       }
-      globeBox.style.opacity = (1 - z).toFixed(3);
-      globeBox.style.transform = `scale(${(1 + z * 2.6).toFixed(3)})`;
+      scenes();
+    };
 
+    // Scenes 1–3: driven by scroll position (also called from scroll events).
+    const scenes = () => {
+      const p = progress();
       if (p === lastP) return;
       lastP = p;
+      const z = ease(span(p, 0.18, 0.32));
+      globeBox.style.opacity = (1 - z).toFixed(3);
+      globeBox.style.transform = `scale(${(1 + z * 2.6).toFixed(3)})`;
       show(hero, 1 - span(p, 0.06, 0.16), -30);
 
       const win: [number, number, number, number][] = [
@@ -152,9 +161,12 @@ export function HeroStory({ hero, steps }: { hero: React.ReactNode; steps: React
       skip.style.opacity = p > 0.03 && p < 0.9 ? "1" : "0";
     };
     raf = requestAnimationFrame(frame);
+    window.addEventListener("scroll", scenes, { passive: true });
+    scenes();
 
     return () => {
       cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", scenes);
       io.disconnect();
       window.removeEventListener("resize", onResize);
       globe.destroy();
