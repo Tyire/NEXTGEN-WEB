@@ -53,7 +53,7 @@ export function Header() {
               key={item.href}
               href={item.href}
               suppressHydrationWarning
-              className="nav-link text-[14px] font-medium text-[var(--color-fg-muted)] transition-colors hover:text-[var(--color-fg)] data-[active]:text-[var(--color-fg)]"
+              className="nav-link whitespace-nowrap text-[14px] font-medium text-[var(--color-fg-muted)] transition-colors hover:text-[var(--color-fg)] data-[active]:text-[var(--color-fg)]"
             >
               {item.label}
             </a>
@@ -66,11 +66,11 @@ export function Header() {
             href={site.selfcare.onboard}
             target="_blank"
             rel="noopener noreferrer"
-            className="px-3 text-[14px] font-medium text-[var(--color-fg-muted)] transition-colors hover:text-[var(--color-fg)]"
+            className="hidden whitespace-nowrap px-3 text-[14px] font-medium text-[var(--color-fg-muted)] transition-colors hover:text-[var(--color-fg)] xl:inline"
           >
             Check coverage
           </a>
-          <a href={site.selfcare.login} target="_blank" rel="noopener noreferrer" data-magnetic="" className="group btn btn-accent !min-h-[2.75rem] !px-5 !text-[14px]">
+          <a href={site.selfcare.login} target="_blank" rel="noopener noreferrer" data-magnetic="" className="group btn btn-accent !min-h-[2.75rem] whitespace-nowrap !px-5 !text-[14px]">
             <UserIcon className="h-4 w-4" /> Customer login
           </a>
         </div>
