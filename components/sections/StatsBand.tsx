@@ -33,7 +33,7 @@ export function StatsBand() {
         </div>
 
         <div className="sr-pop relative">
-          <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[var(--radius)] border border-[var(--color-hairline)] sm:aspect-[4/3]">
+          <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[var(--radius)] bg-[#d8cfc6] sm:aspect-[4/3]">
             <picture>
               <source type="image/avif" srcSet="/images/people/why-640.avif 640w, /images/people/why-1024.avif 1024w" sizes="(min-width:1024px) 45vw, 92vw" />
               <source type="image/webp" srcSet="/images/people/why-640.webp 640w, /images/people/why-1024.webp 1024w" sizes="(min-width:1024px) 45vw, 92vw" />

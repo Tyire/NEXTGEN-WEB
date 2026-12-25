@@ -118,4 +118,5 @@ h2.display.mis-title { margin-top: 0.75rem; font-size: clamp(2.7rem, 1.2rem + 6.
 
 /* ── Warm paper behind the price cards ──────────────────────────────── */
 .paper { background: #fff1e2; }
+:root:not([data-theme="dark"]) .paper { --color-fg-faint: #665c53; --accent-text: #b5360a; --color-brand-orange: #b5360a; }
 [data-theme="dark"] .paper { background: var(--color-surface); }
