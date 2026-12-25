@@ -107,6 +107,8 @@ body {
   transition: background-color 0.3s ease, color 0.3s ease;
 }
 
+main p, footer p { text-wrap: pretty; } /* no lone last word */
+
 a, button, [role="button"], select, summary, label {
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;

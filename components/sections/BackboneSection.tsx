@@ -33,7 +33,7 @@ export function BackboneSection() {
           </div>
           <div className="sr-pop relative mx-auto w-full max-w-[560px]">
             <BackboneGlobe />
-            <p className="pointer-events-none absolute bottom-2 left-1/2 -translate-x-1/2 text-xs uppercase tracking-[0.2em] text-white/30">
+            <p className="pointer-events-none absolute bottom-2 left-1/2 -translate-x-1/2 text-xs uppercase tracking-[0.2em] text-white/65">
               Drag to spin
             </p>
           </div>

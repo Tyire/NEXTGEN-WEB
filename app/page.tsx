@@ -116,7 +116,7 @@ export default function Home() {
           </div>
           <p className="sr mt-8 text-sm text-[var(--color-fg-muted)]">
             Installation fees vary by estate —{" "}
-            <a href="/plans#coverage" className="font-semibold text-[var(--color-brand-orange)] underline underline-offset-2 hover:text-[var(--color-brand-red)]">
+            <a href="#coverage" className="font-semibold text-[var(--color-brand-orange)] underline underline-offset-2 hover:text-[var(--color-brand-red)]">
               check your estate below
             </a>
             .

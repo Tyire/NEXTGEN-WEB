@@ -25,8 +25,8 @@ export function StatsBand() {
           <dl className="mt-10 grid grid-cols-3 gap-4 border-t border-[var(--color-hairline)] pt-6">
             {trustStats.map((s, i) => (
               <div key={s.label} className="sr-pop flex flex-col-reverse" style={{ animationDelay: `${i * 0.07}s` }}>
-                <dt className="mt-2 text-[0.75rem] font-medium uppercase tracking-[0.1em] text-[var(--color-fg-faint)]">{s.label}</dt>
-                <dd data-count="" className="display text-[2rem] leading-none sm:text-5xl">{s.value}</dd>
+                <dt className="mt-2 text-[0.75rem] font-medium text-[var(--color-fg-muted)]">{s.label}</dt>
+                <dd data-count="" className="display whitespace-nowrap text-[1.45rem] leading-none sm:text-4xl xl:text-5xl">{s.value}</dd>
               </div>
             ))}
           </dl>
@@ -50,7 +50,7 @@ export function StatsBand() {
           {/* sticker stat */}
           <p className="absolute bottom-4 left-4 flex items-center gap-3 rounded-full bg-black/55 py-2 pl-3 pr-4 text-white backdrop-blur-md">
             <span className="live-dot" aria-hidden="true" />
-            <span className="text-[0.7rem] font-medium uppercase tracking-[0.1em]">3 days · survey to online</span>
+            <span className="text-[0.8125rem] font-medium">Survey to online in 3 days</span>
           </p>
         </div>
       </Container>

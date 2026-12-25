@@ -99,7 +99,7 @@ export function ServicesGrid() {
             <Photo id="life-owner" alt="" position="50% 22%" sizes="(min-width:768px) 288px, 86vw" />
           </div>
           <div className="max-w-2xl md:flex-1">
-            <p className="eyebrow">New · Pre-launch</p>
+            <p className="eyebrow !text-[var(--color-fg-muted)]">New · Pre-launch</p>
             <h3 className="display mt-3 text-2xl font-bold md:text-3xl">
               NextGen <span className="text-[var(--color-brand-orange)]">Cloud.</span>
             </h3>

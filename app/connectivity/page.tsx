@@ -78,8 +78,8 @@ export default function ConnectivityPage() {
                       </div>
                     </div>
                     <div className="flex w-full items-center justify-between gap-4 pl-[4.75rem] sm:w-auto sm:pl-0">
-                      <span className="display text-xl font-extrabold md:text-2xl">{t.speed}</span>
-                      <span className="chip hidden capitalize sm:inline-flex">
+                      <span className="display whitespace-nowrap text-lg sm:text-xl md:text-2xl">{t.speed}</span>
+                      <span className="chip capitalize max-sm:!hidden">
                         {t.tier}
                       </span>
                       <svg

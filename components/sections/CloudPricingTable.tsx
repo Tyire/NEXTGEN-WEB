@@ -13,7 +13,7 @@ export function CloudPricingTable({ product }: { product: CloudProduct }) {
           Indicative pricing — confirmed at launch
         </p>
       )}
-      <ul className={`grid gap-6 sm:grid-cols-2 ${product.tiers.length === 4 ? "xl:grid-cols-4" : "lg:grid-cols-3"}`}>
+      <ul className={`grid gap-6 sm:grid-cols-2 ${product.tiers.length === 4 ? "xl:grid-cols-4" : product.tiers.length === 5 ? "sm:max-lg:[&>li:last-child]:col-span-2 lg:grid-cols-6 lg:[&>li]:col-span-2 lg:[&>li:nth-child(n+4)]:col-span-3" : "lg:grid-cols-3"}`}>
         {product.tiers.map((t, i) => (
           <li
             key={t.name}

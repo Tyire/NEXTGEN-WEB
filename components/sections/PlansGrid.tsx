@@ -69,7 +69,7 @@ export function PlansGrid({
   const list = include === "residential" ? plans.filter((p) => p.priceNgn != null) : plans;
   return (
     <>
-      <ul className={carousel ? "plans-carousel" : "grid gap-6 sm:grid-cols-2 lg:grid-cols-3"}>
+      <ul className={carousel ? "plans-carousel" : "grid gap-6 sm:grid-cols-2 sm:max-lg:[&>li:last-child]:col-span-2 lg:grid-cols-6 lg:[&>li]:col-span-2 lg:[&>li:nth-child(n+4)]:col-span-3"}>
         {list.map((p, i) => (
           <PlanCard key={p.id} p={p} i={i} />
         ))}

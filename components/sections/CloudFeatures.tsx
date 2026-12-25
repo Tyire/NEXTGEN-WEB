@@ -54,8 +54,8 @@ export function MarketTable({
         <table className="w-full text-left text-[0.8125rem] sm:text-sm">
           <thead className="bg-[var(--color-surface-2)] text-xs text-[var(--color-fg-muted)]">
             <tr>
-              {head.map((h) => (
-                <th key={h} scope="col" className="px-2.5 py-3 align-bottom font-semibold sm:px-5 sm:py-4">{h}</th>
+              {head.map((h, i) => (
+                <th key={h} scope="col" className={`${i > 3 ? "max-sm:hidden" : ""} px-2.5 py-3 align-bottom font-semibold sm:px-5 sm:py-4`}>{h}</th>
               ))}
             </tr>
           </thead>
@@ -63,7 +63,7 @@ export function MarketTable({
             {rows.map((r, i) => (
               <tr key={i} className="border-t border-[var(--color-hairline)]">
                 {r.map((c, j) => (
-                  <td key={j} className={`px-2.5 py-3.5 sm:px-5 sm:py-4 ${j === 1 ? "font-semibold text-[var(--color-fg)]" : "text-[var(--color-fg-muted)]"}`}>{c}</td>
+                  <td key={j} className={`${j > 3 ? "max-sm:hidden" : ""} px-2.5 py-3.5 sm:px-5 sm:py-4 ${j === 1 ? "font-semibold text-[var(--color-fg)]" : "text-[var(--color-fg-muted)]"}`}>{c}</td>
                 ))}
               </tr>
             ))}
