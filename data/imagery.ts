@@ -211,6 +211,46 @@ export const imagery: Record<string, ImageSlot> = {
     "avgColor": "#808080",
     "photographer": "Diva Plavalaguna",
     "photographerUrl": "https://www.pexels.com/@diva-plavalaguna"
+  },
+  "home-couple": {
+    "id": "home-couple",
+    "query": "https://www.pexels.com/video/a-couple-having-fun-watching-through-the-laptop-5664068/",
+    "orientation": "landscape",
+    "src": "/images/people/home-couple",
+    "alt": "A couple laughing together at a laptop on an orange sofa.",
+    "avgColor": "#d9a878",
+    "photographer": "Diva Plavalaguna",
+    "photographerUrl": "https://www.pexels.com/@diva-plavalaguna"
+  },
+  "home-lagos": {
+    "id": "home-lagos",
+    "query": "https://www.pexels.com/photo/portrait-of-a-happy-woman-in-lagos-using-smartphone-30689110/",
+    "orientation": "landscape",
+    "src": "/images/people/home-lagos",
+    "alt": "A woman in Lagos smiling at her phone.",
+    "avgColor": "#d9a878",
+    "photographer": "Ninthgrid",
+    "photographerUrl": "https://www.pexels.com/@ninthgrid-2149521550"
+  },
+  "home-friends": {
+    "id": "home-friends",
+    "query": "https://www.pexels.com/photo/happy-men-in-t-shirts-on-football-pitch-19859801/",
+    "orientation": "landscape",
+    "src": "/images/people/home-friends",
+    "alt": "Two friends laughing at a phone on a football pitch.",
+    "avgColor": "#d9a878",
+    "photographer": "Victor Chijioke",
+    "photographerUrl": "https://www.pexels.com/@victor-chijioke-350220031"
+  },
+  "home-family": {
+    "id": "home-family",
+    "query": "https://www.pexels.com/photo/happy-family-in-traditional-nigerian-attire-38600703/",
+    "orientation": "landscape",
+    "src": "/images/people/home-family",
+    "alt": "A Nigerian family in matching orange agbada laughing together.",
+    "avgColor": "#d9a878",
+    "photographer": "Lanre Agboola",
+    "photographerUrl": "https://www.pexels.com/@lanre-agboola-2161553331"
   }
 };
 

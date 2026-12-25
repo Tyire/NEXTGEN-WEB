@@ -413,18 +413,18 @@ h3.display { font-size: clamp(1.15rem, 1.05rem + 0.4vw, 1.35rem); line-height: 1
   backdrop-filter: saturate(160%) blur(14px);
   transition: background-color 0.35s ease, border-color 0.35s ease;
 }
-html[data-at-top] .site-pill {
+html[data-at-top]:not(:has([data-light-hero])) .site-pill {
   background: rgba(0, 0, 0, 0.22);
   border-color: rgba(255, 255, 255, 0.16);
 }
-html[data-at-top] .nav-bar {
+html[data-at-top]:not(:has([data-light-hero])) .nav-bar {
   --color-fg: #ffffff;
   --color-fg-muted: rgba(255, 255, 255, 0.78);
   --color-hairline: rgba(255, 255, 255, 0.22);
   --color-surface: rgba(255, 255, 255, 0.08);
 }
-html[data-at-top]:not([data-theme="dark"]) .nav-bar img[src="/brand/logo-full.webp"] { display: none; }
-html[data-at-top]:not([data-theme="dark"]) .nav-bar img[src="/brand/logo-full-dark.webp"] { display: block; }
+html[data-at-top]:not(:has([data-light-hero])):not([data-theme="dark"]) .nav-bar img[src="/brand/logo-full.webp"] { display: none; }
+html[data-at-top]:not(:has([data-light-hero])):not([data-theme="dark"]) .nav-bar img[src="/brand/logo-full-dark.webp"] { display: block; }
 /* Active nav link: a small accent dot under it. */
 .nav-link { position: relative; }
 .nav-link[data-active]::after {

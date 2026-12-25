@@ -9,6 +9,7 @@ export function Photo({
   sizes,
   position,
   className = "",
+  priority = false,
 }: {
   id: string;
   alt: string;
@@ -16,6 +17,8 @@ export function Photo({
   /** CSS object-position, e.g. "50% 20%", to keep faces in frame. */
   position?: string;
   className?: string;
+  /** Above the fold: load at once. */
+  priority?: boolean;
 }) {
   const set = (ext: string) => [640, 1024, 1600].map((w) => `/images/people/${id}-${w}.${ext} ${w}w`).join(", ");
   return (
@@ -25,7 +28,8 @@ export function Photo({
       <img
         src={`/images/people/${id}-1024.webp`}
         alt={alt}
-        loading="lazy"
+        loading={priority ? "eager" : "lazy"}
+        fetchPriority={priority ? "high" : undefined}
         decoding="async"
         className={`h-full w-full object-cover ${className}`}
         style={position ? { objectPosition: position } : undefined}

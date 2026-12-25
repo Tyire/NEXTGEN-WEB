@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * HOME HERO — "Sea to your door", a scroll-locked story (owner choice, 25 Nov
+ * NETWORK STORY (on /connectivity) — "Sea to your door", a scroll-locked story (owner choice, 25 Nov
  * 2026; animations library: scroll-locked hero + Backbone globe).
  *
  *  0  The world   cobe globe turns from the Atlantic to Lagos, cable arcs lit
@@ -199,8 +199,8 @@ export function HeroStory({ hero, steps }: { hero: React.ReactNode; steps: React
             <span key={i} className="hs-dot" data-on={i === 0 ? "" : undefined} />
           ))}
         </div>
-        <a href="#after-hero" className="hs-skip">
-          Skip intro <span aria-hidden="true">↓</span>
+        <a href="#after-story" className="hs-skip">
+          Skip story <span aria-hidden="true">↓</span>
         </a>
       </div>
     </section>

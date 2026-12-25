@@ -1,5 +1,5 @@
 import { Container, Button, Arrow, SectionHead } from "@/components/ui";
-import { HeroStory } from "@/components/sections/HeroStory";
+import { PeopleHero } from "@/components/sections/PeopleHero";
 import { LifeOpener } from "@/components/sections/LifeOpener";
 import { DayPanels } from "@/components/sections/DayPanels";
 import { PhotoDrift } from "@/components/sections/PhotoDrift";
@@ -11,36 +11,7 @@ import { FiberVsWireless } from "@/components/sections/FiberVsWireless";
 import { CtaBanner } from "@/components/sections/CtaBanner";
 import { Testimonials } from "@/components/sections/Testimonials";
 import { CoverageChecker } from "@/components/CoverageChecker";
-import { site, purpose } from "@/lib/site";
-
-// Hero proof points (from Kimi's design)
-const proofPoints = [
-  { value: "99.9%", label: "Network uptime" },
-  { value: "3 days", label: "Survey to online" },
-  { value: "24/7", label: "NOC support" },
-];
-
-// Scroll-story captions (scenes 1-3). Cable names from data/backbone.ts.
-const storySteps = [
-  {
-    eyebrow: "01 · Landfall",
-    title: "Nigeria, wired",
-    accent: "to the world.",
-    body: "Equiano, MainOne, SAT-3 and WACS bring the world's traffic ashore. NextGen connects to them with automated failover, so one cut does not take you offline.",
-  },
-  {
-    eyebrow: "02 · The metro ring",
-    title: "Our own fibre ring.",
-    accent: "No shared air.",
-    body: "Glass, not radio. A NextGen-owned metro core carries your traffic across the city, on a ring that can route around a break.",
-  },
-  {
-    eyebrow: "03 · Your door",
-    title: "Fibre to your door",
-    accent: "in about 3 days.",
-    body: "From survey to online in about three days. Unlimited, symmetrical, and backed by a 24/7 operations team.",
-  },
-];
+import { purpose } from "@/lib/site";
 
 // Audience split cards (from Kimi's design)
 const audienceCards = [
@@ -71,93 +42,7 @@ const audienceCards = [
 export default function Home() {
   return (
     <>
-      {/* ── HERO: "Sea to your door" scroll story (HeroStory.tsx) ── */}
-      <HeroStory
-        hero={
-            <Container className="relative pb-28 pt-32 md:pb-24 md:pt-40 lg:pb-24">
-              <p className="rise eyebrow eyebrow-rule">
-                <span className="live-dot" aria-hidden="true" />
-                <span className="sm:hidden">GPON fibre · Homes &amp; business</span>
-                <span className="hidden sm:inline">GPON fibre · Voice · Metro Ethernet · Cloud</span>
-              </p>
-
-              <h1
-                className="display rise-slide mt-6 max-w-[900px] text-[3.15rem] leading-[0.96] text-white sm:text-7xl lg:text-[6.4rem]"
-                style={{ animationDelay: "0.08s" }}
-              >
-                Fibre for homes.
-                <br />
-                Resilient connectivity
-                <br />
-                <span className="accent-word">for business.</span>
-              </h1>
-
-              <p className="rise mt-7 max-w-[34rem] text-[1.05rem] leading-relaxed text-white/70 md:text-xl" style={{ animationDelay: "0.18s" }}>
-                Truly unlimited fibre broadband, dedicated enterprise links, voice and data
-                infrastructure that goes where you are — backed by a 24/7 operations team.
-              </p>
-
-              <p className="rise mt-7 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-white/80" style={{ animationDelay: "0.24s" }}>
-                <span style={{ background: "var(--grad-sunset)" }} className="rounded-full px-3 py-1 text-xs font-bold uppercase tracking-[0.12em] text-black">No contract</span>
-                <span>
-                  Unlimited fibre from <strong className="display text-lg text-white">₦1,500</strong>/day
-                </span>
-              </p>
-
-              <div className="rise cta-pair mt-6 max-w-md sm:max-w-none" style={{ animationDelay: "0.28s" }}>
-                <Button href={site.selfcare.onboard} external variant="accent" magnetic>
-                  Check coverage <Arrow />
-                </Button>
-                <Button href="/enterprise" variant="ghost-light">
-                  For business
-                </Button>
-              </div>
-
-              {/* Stats row — serif figures, tracked labels, one hairline above. */}
-              <ul className="rise mt-12 grid max-w-2xl grid-cols-3 gap-4 border-t border-white/15 pt-6 md:mt-16" style={{ animationDelay: "0.36s" }} aria-label="Network highlights">
-                {proofPoints.map((p) => (
-                  <li key={p.label}>
-                    <p className="display text-[2rem] leading-none text-white md:text-5xl">{p.value}</p>
-                    <p className="mt-2 text-[0.62rem] font-medium uppercase tracking-[0.16em] text-white/55 md:text-[0.68rem]">{p.label}</p>
-                  </li>
-                ))}
-              </ul>
-            </Container>
-        }
-        steps={
-          <>
-            {storySteps.map((s, i) => (
-              <div key={s.title} className={`hs-cap hs-cap-${i + 1}`}>
-                <div className="hs-cap-in">
-                  <div className="max-w-[34rem]">
-                    <p className="eyebrow eyebrow-rule">{s.eyebrow}</p>
-                    <h2 className="display mt-5 text-[2.3rem] leading-[1] text-white sm:text-5xl md:text-6xl">
-                      {s.title} <span className="accent-word">{s.accent}</span>
-                    </h2>
-                    <p className="mt-5 text-base leading-relaxed text-white/75 md:text-lg">{s.body}</p>
-                    {i === 2 && (
-                      <>
-                        <p className="mt-6 flex items-baseline gap-2 text-white">
-                          <span data-hs-count="" className="display text-6xl leading-none md:text-7xl">1000</span>
-                          <span className="text-lg text-white/70">Mbps to your door</span>
-                        </p>
-                        <div className="cta-pair mt-7 max-w-md sm:max-w-none">
-                          <Button href={site.selfcare.onboard} external variant="accent" magnetic>
-                            Check coverage <Arrow />
-                          </Button>
-                          <Button href="/plans" variant="ghost-light">
-                            See home plans
-                          </Button>
-                        </div>
-                      </>
-                    )}
-                  </div>
-                </div>
-              </div>
-            ))}
-          </>
-        }
-      />
+      <PeopleHero />
 
       {/* ── PEOPLE: photo opener, then a day in five panels ── */}
       <LifeOpener />

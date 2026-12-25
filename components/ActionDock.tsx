@@ -142,9 +142,10 @@ export function ActionDock() {
       raf = 0;
       const footer = document.querySelector("footer");
       const nearFooter = footer ? footer.getBoundingClientRect().top < window.innerHeight - 40 : false;
-      // Stay out of the way while the home scroll story plays.
+      // Stay out of the way while the network scroll story plays.
       const story = document.querySelector("[data-hero-story]");
-      const inStory = story ? story.getBoundingClientRect().bottom > window.innerHeight * 0.6 : false;
+      const r = story?.getBoundingClientRect();
+      const inStory = r ? r.top < window.innerHeight * 0.4 && r.bottom > window.innerHeight * 0.6 : false;
       setVisible(window.scrollY > window.innerHeight * 0.75 && !nearFooter && !inStory);
     };
     const on = () => {

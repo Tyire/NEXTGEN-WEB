@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Container, Button, Arrow, SectionHead } from "@/components/ui";
 import { PageHero } from "@/components/sections/PageHero";
+import { BackboneSection } from "@/components/sections/BackboneSection";
 import { CtaBanner } from "@/components/sections/CtaBanner";
 import { BreadcrumbJsonLd, ServiceJsonLd } from "@/components/JsonLd";
 import { services } from "@/lib/site";
@@ -85,6 +86,8 @@ export default function EnterprisePage() {
           </p>
         </Container>
       </section>
+
+      <BackboneSection />
 
       <CtaBanner
         title={

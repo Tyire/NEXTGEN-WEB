@@ -2,7 +2,7 @@ import { Container } from "@/components/ui";
 import { BackboneGlobe } from "@/components/sections/BackboneGlobe";
 import { backboneLandings } from "@/data/backbone";
 
-/** The backbone globe and cable landings. Moved here from the home page, where the scroll story now tells it. */
+/** The backbone globe and cable landings. Lives on /enterprise; /connectivity tells it as a scroll story. */
 export function BackboneSection() {
   return (
       <section className="on-dark relative isolate overflow-hidden py-20 md:py-28" aria-labelledby="backbone-title">
