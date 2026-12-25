@@ -10,7 +10,7 @@ import { site, speedTiers, services } from "@/lib/site";
 const svc = services.find((s) => s.slug === "connectivity")!;
 
 export const metadata: Metadata = {
-  title: "Fiber Internet — GPON Broadband in Lagos",
+  title: "Fibre Internet — GPON Broadband in Lagos",
   description: svc.short,
   alternates: { canonical: "/connectivity" },
 };
@@ -18,32 +18,34 @@ export const metadata: Metadata = {
 export default function ConnectivityPage() {
   return (
     <>
-      <BreadcrumbJsonLd items={[{ name: "Home", href: "/" }, { name: "Fiber Internet", href: "/connectivity" }]} />
+      <BreadcrumbJsonLd items={[{ name: "Home", href: "/" }, { name: "Fibre Internet", href: "/connectivity" }]} />
       <ServiceJsonLd slug="connectivity" />
 
       <PageHero
         eyebrow={svc.eyebrow}
         title={
           <>
-            Fiber that hits
+            Fibre that hits
             <br />
             <span className="text-flow">different.</span>
           </>
         }
-        lede="True GPON fiber to your door — symmetrical speeds, low latency, and bandwidth that doesn’t fold at 9pm. From 2 Mbps starter lines to 2.5 Gbps carrier tiers."
-        image="banner-connectivity"
-        video="/videos/banner-connectivity.vid"
+        lede="Real fibre to your door. Upload as fast as you download, with speed that holds at 9pm. From 2 Mbps for one home to 2.5 Gbps for a carrier."
+        image="life-movie"
+        imageAlt="A family of four watching a film together on their sofa."
+        imagePosition="50% 35%"
+        clip="banner-connectivity"
       >
         <Button variant="accent" href={site.selfcare.onboard} external>
-          Check Coverage <Arrow />
+          Check coverage <Arrow />
         </Button>
-        <a href="/plans" className="group btn btn-ghost-light">
+        <a href="/plans" className="group btn btn-ghost">
           See plans <Arrow />
         </a>
       </PageHero>
 
       {/* Speed tiers */}
-      <section className="relative overflow-hidden py-20 md:py-28">
+      <section className="relative overflow-hidden py-14 md:py-24">
         <Container>
           <SectionHead
             eyebrow="Speed tiers"
@@ -52,9 +54,9 @@ export default function ConnectivityPage() {
                 From starter to <span className="text-[var(--color-brand-orange)]">STM-16.</span>
               </>
             }
-            lede="One network, every scale — the same fiber that feeds a studio apartment can feed a data center."
+            lede="One network, every scale — the same fibre that feeds a studio apartment can feed a data centre."
           />
-          <ul className="mt-12 grid gap-4 md:mt-16">
+          <ul className="mt-8 grid gap-4 md:mt-12">
             {speedTiers.map((t, i) => (
               <li key={t.name} className="sr" style={{ animationDelay: `${i * 0.04}s` }}>
                 {/* Native <details>: expands with zero JS, keyboard-accessible out of the box. */}
@@ -75,9 +77,9 @@ export default function ConnectivityPage() {
                         <p className="mt-1 text-sm text-[var(--color-fg-muted)]">{t.use}</p>
                       </div>
                     </div>
-                    <div className="flex items-center gap-4">
+                    <div className="flex w-full items-center justify-between gap-4 pl-[4.75rem] sm:w-auto sm:pl-0">
                       <span className="display text-xl font-extrabold md:text-2xl">{t.speed}</span>
-                      <span className="display rounded-full border border-[var(--color-hairline)] px-3 py-1.5 text-[0.6rem] font-semibold uppercase tracking-[0.16em] text-[var(--color-fg-faint)]">
+                      <span className="chip hidden capitalize sm:inline-flex">
                         {t.tier}
                       </span>
                       <svg
@@ -132,7 +134,7 @@ export default function ConnectivityPage() {
       </section>
 
       {/* Why GPON */}
-      <section className="wash relative overflow-hidden py-20 md:py-28">
+      <section className="wash relative overflow-hidden py-14 md:py-24">
         <Container className="relative grid items-center gap-12 lg:grid-cols-2">
           <div className="sr-pop relative order-2 lg:order-1">
             <picture>
@@ -140,7 +142,7 @@ export default function ConnectivityPage() {
               <source type="image/webp" srcSet="/images/people/fiber-640.webp 640w, /images/people/fiber-1024.webp 1024w" sizes="(min-width:1024px) 45vw, 92vw" />
               <img
                 src="/images/people/fiber-1024.webp"
-                alt="Fiber optic strands lit up"
+                alt="A family of five laughing together on their sofa."
                 loading="lazy"
                 className="aspect-[4/3] w-full rounded-[var(--radius)] border border-[var(--color-hairline)] object-cover shadow-[var(--shadow-pop)]"
               />
@@ -165,12 +167,12 @@ export default function ConnectivityPage() {
       </section>
 
       {/* Light speed — the one line this page exists to say. */}
-      <section data-theme="dark" className="relative isolate overflow-hidden">
+      <section data-theme="dark" className="relative isolate overflow-hidden bg-black">
         <div className="absolute inset-0 -z-10">
           <LightSpeed speed={2.2} particleCount={380} />
         </div>
         <Container className="relative flex min-h-[40svh] flex-col items-center justify-center py-20 text-center md:py-28">
-          <p className="eyebrow mb-4 text-white/70">GPON fiber</p>
+          <p className="eyebrow mb-4 text-white/70">GPON fibre</p>
           <h2 className="display text-4xl font-extrabold text-white sm:text-5xl md:text-6xl">
             Speed isn&rsquo;t a feature.
             <br />
@@ -190,7 +192,7 @@ export default function ConnectivityPage() {
             could be next.
           </>
         }
-        lede="Check coverage now — if we’re lit in your estate, you’re 3 days from full-speed fiber."
+        lede="Check coverage now — if we’re lit in your estate, you’re 3 days from full-speed fibre."
       />
     </>
   );

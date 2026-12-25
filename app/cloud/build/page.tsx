@@ -12,7 +12,6 @@ export default function CloudBuildPage() {
   return (
     <CloudProductPage
       slug="build"
-      heroGhost="BUILD"
       heroTitle={
         <>
           We&rsquo;ll build it.

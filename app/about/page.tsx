@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Container, Button, Arrow, SectionHead } from "@/components/ui";
 import { PageHero } from "@/components/sections/PageHero";
+import { IconGrid, PhotoPoints, type Point } from "@/components/sections/Points";
 import { CtaBanner } from "@/components/sections/CtaBanner";
 import { BreadcrumbJsonLd } from "@/components/JsonLd";
 import { site, trustStats, purpose } from "@/lib/site";
@@ -8,23 +9,23 @@ import { site, trustStats, purpose } from "@/lib/site";
 export const metadata: Metadata = {
   title: "About NextGen Telecoms — The NextGen Telecom Company",
   description:
-    "We're changing the way leading brands and consumers communicate. GPON fiber, Metro Ethernet, VoIP — built and owned by NextGen across Lagos and Nigeria.",
+    "We're changing the way leading brands and consumers communicate. GPON fibre, Metro Ethernet, VoIP — built and owned by NextGen across Lagos and Nigeria.",
   alternates: { canonical: "/about" },
 };
 
-const pillars = [
-  {
-    title: "Built, not resold",
-    body: "NextGen runs its own GPON fiber and metro core. When you subscribe, you're on our glass end-to-end — not a reseller hop away from whoever actually owns the network.",
-  },
-  {
-    title: "Estates first",
-    body: "We light estates, not just streets. Working with estate managers and business owners, we bring fiber to the gate and then to every door — so whole communities upgrade at once.",
-  },
-  {
-    title: "Engineers who pick up",
-    body: "Support here means a Lagos-based engineer on WhatsApp or the phone — someone who can actually read your line, not a script. It's the single thing customers mention most.",
-  },
+const pillars: Point[] = [
+  { icon: "link", t: "Built, not resold", d: "We run our own fibre and our own city network. Your connection stays on it from end to end, with no reseller in between." },
+  { icon: "home", t: "Estates first", d: "We work with estate managers and business owners to bring fibre to the gate, then to every door. Whole communities upgrade at once." },
+  { icon: "chat", t: "Engineers who pick up", d: "Support means an engineer on WhatsApp or on the phone who can read your line, not a script." },
+];
+
+const services: Point[] = [
+  { icon: "phone", t: "Voice and data", d: "Clear calls on 01-640 numbers and unlimited data plans, for homes and for companies of every size." },
+  { icon: "server", t: "Everything on one network", d: "Voice, internet, IPTV, Metro Ethernet and custom networks, all on equipment that we own and operate." },
+  { icon: "team", t: "Shaped to your needs", d: "We bring your calls and data together, and we design a solution that fits how you work." },
+  { icon: "shield", t: "Reliable by design", d: "Backup paths across the network and an experienced team on duty 24 hours a day, every day of the year." },
+  { icon: "pin", t: "Built for Nigeria", d: "Prices in Naira, local support teams, and coverage in cities and estates that other providers pass by." },
+  { icon: "bolt", t: "No limits", d: "Unlimited data, clear prices and no lock-in. We prefer customers who stay because they want to." },
 ];
 
 export default function AboutPage() {
@@ -41,77 +42,47 @@ export default function AboutPage() {
             <span className="text-flow">Telecom Company.</span>
           </>
         }
-        lede="We're changing the way leading brands and consumers communicate. A forward-thinking telecoms company fueled by our commitment to addressing the specific needs of our customers."
+        lede="We build and run our own fibre network, and we answer when you call. Homes and businesses across Nigeria use it to work, learn and stay in touch."
         image="fiber"
+        imageAlt="A family of five laughing together on their sofa."
+        imagePosition="50% 30%"
       >
         <Button variant="accent" href="/contact">
           Work with us <Arrow />
         </Button>
         <a
           href="/careers"
-          className="group btn btn-ghost-light"
+          className="group btn btn-ghost"
         >
           Join our team <Arrow />
         </a>
       </PageHero>
 
       {/* ── WHO WE ARE ──────────────────────────────────────────── */}
-      <section className="relative overflow-hidden py-20 md:py-28">
-        <Container className="grid gap-14 lg:grid-cols-[1fr_1fr] lg:gap-20">
-          <div className="sr">
-            <p className="eyebrow mb-4">Who we are</p>
-            <h2 className="display text-3xl font-extrabold sm:text-4xl md:text-5xl">
-              Fiber that keeps up{" "}
-              <span className="text-[var(--color-brand-orange)]">with Nigeria.</span>
-            </h2>
-            <div className="mt-6 space-y-4 text-base leading-relaxed text-[var(--color-fg-muted)]">
-              <p>
-                We are a forward-thinking telecoms company fueled by our commitment to addressing the
-                specific needs of our customers. Our technological solutions are entirely
-                customer-driven.
-              </p>
-              <p>
-                Our broadband services offer high-speed, highly reliable, and cost-effective
-                connectivity options tailored for various sectors, including households, enterprise
-                businesses, educational institutions, carriers, cloud service providers, and content
-                companies.
-              </p>
-            </div>
-            <ul className="mt-8 grid gap-3">
-              {pillars.map((p, i) => (
-                <li key={p.title} className="sr flex gap-4" style={{ animationDelay: `${i * 0.07}s` }}>
-                  <span className="display mt-0.5 shrink-0 text-xl font-extrabold text-[var(--color-brand-orange)]">
-                    0{i + 1}
-                  </span>
-                  <div>
-                    <p className="display font-bold">{p.title}</p>
-                    <p className="mt-1 text-sm leading-relaxed text-[var(--color-fg-muted)]">{p.body}</p>
-                  </div>
-                </li>
-              ))}
-            </ul>
+      <section className="relative overflow-hidden py-14 md:py-24">
+        <Container>
+          <SectionHead
+            eyebrow="Who we are"
+            title={<>Fibre that keeps up <span className="accent-word">with Nigeria.</span></>}
+            lede="We serve households, businesses, schools, carriers, cloud providers and content companies. What our customers need decides what we build."
+          />
+          <div className="mt-8 md:mt-12">
+            <PhotoPoints photo="banner-contact" alt="An engineer with a laptop beside server racks." position="78% 40%" points={pillars} />
           </div>
-
-          {/* Stats */}
-          <div className="sr-pop flex flex-col justify-center gap-5">
+          <dl className="mt-10 grid grid-cols-3 gap-4 border-t border-[var(--color-hairline)] pt-7 md:mt-14 md:gap-8 md:pt-10">
             {trustStats.map((s) => (
-              <div
-                key={s.label}
-                className="lift rounded-[var(--radius)] border border-[var(--color-hairline)] bg-[var(--color-surface)] p-7"
-              >
-                <p data-count="" className="display text-5xl font-extrabold text-[var(--color-brand-orange)]">
-                  {s.value}
-                </p>
-                <p className="mt-2 text-sm text-[var(--color-fg-muted)]">{s.label}</p>
+              <div key={s.label} className="flex flex-col-reverse justify-end gap-2">
+                <dt className="text-sm leading-snug text-[var(--color-fg-muted)]">{s.label}</dt>
+                <dd data-count="" className="display text-[1.5rem] leading-none sm:text-4xl md:text-5xl">{s.value}</dd>
               </div>
             ))}
-          </div>
+          </dl>
         </Container>
       </section>
 
       {/* ── MISSION & VISION ────────────────────────────────────── */}
-      <section className="wash relative overflow-hidden py-20 md:py-28">
-        <Container className="relative grid gap-10 md:grid-cols-2">
+      <section className="wash relative overflow-hidden py-14 md:py-24">
+        <Container className="relative grid gap-4 md:grid-cols-2 md:gap-6">
           {/* Mission */}
           <div className="sr-pop edge-top rounded-[var(--radius)] border border-[var(--color-hairline)] bg-[var(--color-surface)] p-8 md:p-10">
             <span className="display block text-xs font-bold uppercase tracking-[0.22em] text-[var(--color-brand-orange)]">
@@ -148,10 +119,10 @@ export default function AboutPage() {
       </section>
 
       {/* ── BRAND MESSAGE ───────────────────────────────────────── */}
-      <section className="relative overflow-hidden py-20 md:py-28">
+      <section className="relative overflow-hidden py-14 md:py-24">
         <Container className="relative">
           <SectionHead
-            eyebrow="Our brand message"
+            eyebrow="What we do"
             title={
               <>
                 One network.{" "}
@@ -159,73 +130,9 @@ export default function AboutPage() {
               </>
             }
           />
-          <div className="mt-12 grid gap-8 md:mt-16 md:grid-cols-2 lg:grid-cols-3">
-            {[
-              {
-                icon: "📡",
-                title: "Voice & Data",
-                body: "From seamlessly integrated voice services, ensuring crystal-clear calls to numbers within the 01-640xxxx range for homes, corporations, small and large businesses, to user-friendly unlimited data plans — we continuously introduce innovative and budget-friendly solutions.",
-              },
-              {
-                icon: "🔗",
-                title: "What we provide",
-                body: "By utilising our network, we provide: Voice, Data (Internet), IPTV, Metro Ethernet, and customised network solutions — all running on infrastructure we own and operate.",
-              },
-              {
-                icon: "🎯",
-                title: "Unified communications",
-                body: "Our focus lies in providing unified communications and comprehensive solutions. We prioritise flexibility and offer tailor-made solutions to accommodate your specific communication needs.",
-              },
-              {
-                icon: "🛡️",
-                title: "Carrier-class reliability",
-                body: "Our team of experienced and dedicated professionals and a fully redundant network guarantees carrier-class reliability. We provide 24/7/365 support to ensure uninterrupted service.",
-              },
-              {
-                icon: "🇳🇬",
-                title: "Built for Nigeria",
-                body: "Naira pricing. Local support teams. Coverage in cities and estates that most ISPs ignore. Built for the Nigerian market, not just aimed at it.",
-              },
-              {
-                icon: "⚡",
-                title: "No limits",
-                body: "Unlimited data, transparent pricing, no lock-in tricks. We build long-term relationships with our customers, not short-term revenue extraction.",
-              },
-            ].map((item, i) => (
-              <div
-                key={item.title}
-                className="sr-pop lift rounded-[var(--radius)] border border-[var(--color-hairline)] bg-[var(--color-surface)] p-7"
-                style={{ animationDelay: `${i * 0.05}s` }}
-              >
-                <span className="mb-4 block text-3xl" aria-hidden="true">{item.icon}</span>
-                <h3 className="display text-lg font-bold">{item.title}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-[var(--color-fg-muted)]">{item.body}</p>
-              </div>
-            ))}
+          <div className="mt-8 md:mt-12">
+            <IconGrid points={services} />
           </div>
-        </Container>
-      </section>
-
-      {/* ── COVERAGE ────────────────────────────────────────────── */}
-      <section className="wash relative overflow-hidden py-20 md:py-24">
-        <Container className="relative">
-          <SectionHead
-            eyebrow="Where we operate"
-            title={
-              <>
-                We go where{" "}
-                <span className="text-[var(--color-brand-orange)]">you are.</span>
-              </>
-            }
-            lede="Homes, estates, offices and branch sites — we survey, build and light fibre where our customers need it."
-          />
-          <p className="mt-8 text-sm text-[var(--color-fg-muted)]">
-            Need fibre at a new site?{" "}
-            <a href="/contact" className="font-semibold text-[var(--color-brand-orange)] hover:underline">
-              Contact us →
-            </a>{" "}
-            We survey your location for the next build.
-          </p>
         </Container>
       </section>
 

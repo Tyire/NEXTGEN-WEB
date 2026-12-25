@@ -9,7 +9,7 @@ const tilePhoto: Record<string, { id: string; position: string }> = {
 
 /**
  * Bento service grid (phone-first: one column, then 3 columns at md).
- *  - Fiber is the lead tile: 2×2, photo behind a dark scrim.
+ *  - Fibre is the lead tile: 2×2, photo behind a dark scrim.
  *  - Voice and Custom Network sit stacked on the right.
  *  - NextGen Cloud closes the grid as a full-width band (replaces the old
  *    standalone Cloud section on the home page).
@@ -23,7 +23,7 @@ export function ServicesGrid() {
       <li className="sr-pop md:col-span-2 md:row-span-2">
         <a
           href={lead.href}
-          className="lift on-dark group relative isolate flex h-full min-h-[24rem] flex-col justify-end overflow-hidden rounded-[var(--radius)] border border-[var(--color-hairline)] p-7 md:min-h-[30rem] md:p-10"
+          className="lift on-dark group relative isolate flex h-full min-h-[31rem] flex-col justify-end overflow-hidden rounded-[var(--radius)] border border-[var(--color-hairline)] p-7 md:min-h-[30rem] md:p-10"
         >
           <picture>
             <source
@@ -41,11 +41,10 @@ export function ServicesGrid() {
               alt=""
               aria-hidden="true"
               loading="lazy"
-              className="absolute inset-0 -z-20 h-full w-full object-cover transition-transform duration-700 ease-[var(--ease-out)] group-hover:scale-[1.03]"
+              className="absolute inset-0 -z-20 h-full w-full object-cover object-[50%_0%] transition-transform duration-700 ease-[var(--ease-out)] group-hover:scale-[1.03]"
             />
           </picture>
-          <div aria-hidden="true" className="absolute inset-0 -z-10 bg-black/35 mix-blend-saturation" />
-          <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(to_top,#000_30%,rgba(0,0,0,0.72)_65%,rgba(0,0,0,0.35))] md:bg-[linear-gradient(to_top,#000_12%,rgba(0,0,0,0.6)_50%,rgba(0,0,0,0.15))]" />
+          <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(to_top,#000_34%,rgba(0,0,0,0.78)_58%,rgba(0,0,0,0)_80%)] md:bg-[linear-gradient(to_top,#000_14%,rgba(0,0,0,0.72)_46%,rgba(0,0,0,0)_78%)]" />
 
           <p className="eyebrow text-white/75">{lead.eyebrow}</p>
           <h3 className="display mt-3 text-3xl font-bold text-white md:text-5xl">{lead.name}</h3>
@@ -56,7 +55,7 @@ export function ServicesGrid() {
               <span className="ml-2 text-xs uppercase tracking-wider text-white/65">{lead.stat.label}</span>
             </p>
             <span className="inline-flex min-h-11 items-center gap-2 text-sm font-bold text-white">
-              Explore fiber <Arrow />
+              Explore fibre <Arrow />
             </span>
           </div>
         </a>

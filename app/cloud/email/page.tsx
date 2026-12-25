@@ -37,10 +37,10 @@ export default function CloudEmailPage() {
       detail="A @yourbusiness.com address looks more serious than a free inbox, but only if it lands where it should. Every mailbox we set up comes with SPF, DKIM and DMARC configured for you, so your invoices and newsletters stop landing in spam."
       extra={
         <>
-          <section className="relative overflow-hidden py-20 md:py-28" id="calculate">
+          <section className="relative overflow-hidden py-14 md:py-24" id="calculate">
             <Container>
               <SectionHead eyebrow="Price your team" title={<>₦600 a mailbox. <span className="accent-word">That is it.</span></>} lede="Move the slider to your team size. You pay in Naira, with no dollar card." />
-              <div className="sr-pop mt-12 md:mt-16">
+              <div className="sr-pop mt-8 md:mt-12">
                 <MailboxCalculator />
               </div>
             </Container>

@@ -1,19 +1,17 @@
-import { site, waLink } from "@/lib/site";
 import { cloudProducts } from "@/data/cloud-plans";
 import { Field, inputCls, labelCls } from "@/components/ContactForm";
-import { Arrow } from "@/components/ui";
-import { BotTrap } from "@/components/BotTrap";
+import { LeadForm } from "@/components/LeadForm";
 
-// INTERIM lead capture: static-export site has no server yet, so — same as
-// ContactForm — this composes a mailto the visitor's own mail client sends.
-// A real backend (server endpoint + email notification) is a follow-up phase
-// once the site moves off static hosting; see docs/CONTEXT.md.
-//
+// Static site: <LeadForm> sends the answers as a WhatsApp message or an email.
 // `product` pre-selects one checkbox when the form is embedded on a specific
 // /cloud/* page (e.g. "vps"); omit it on the /cloud hub for a blank picker.
 export function CloudWaitlistForm({ product }: { product?: string }) {
   return (
-    <form action={`mailto:${site.email}`} method="post" encType="text/plain" className="grid gap-5">
+    <LeadForm
+      intro="Hi NextGen, I would like to know more about NextGen Cloud."
+      subject="NextGen Cloud enquiry"
+      note="NextGen Cloud is in pre-launch. We onboard a small pilot group first and reply on WhatsApp or email."
+    >
       <div className="grid gap-5 sm:grid-cols-2">
         <Field label="Full name" name="name" required autoComplete="name" placeholder="e.g. Ada Obi…" />
         <Field label="Business name" name="business" autoComplete="organization" placeholder="e.g. Ada Fashion House…" />
@@ -29,7 +27,7 @@ export function CloudWaitlistForm({ product }: { product?: string }) {
           {cloudProducts.map((p) => (
             <label
               key={p.slug}
-              className="flex items-center gap-2.5 rounded-2xl border-2 border-[var(--color-hairline)] bg-[var(--color-ink)] px-4 py-3 text-sm text-[var(--color-fg)] has-[:checked]:border-[var(--color-brand-orange)]"
+              className="flex items-center gap-2.5 rounded-2xl border-2 border-[var(--color-hairline)] bg-[var(--color-ink)] min-h-12 px-4 py-2 text-sm text-[var(--color-fg)] has-[:checked]:border-[var(--color-brand-orange)]"
             >
               <input type="checkbox" name="interest" value={p.name} defaultChecked={product === p.slug} className="h-4 w-4 accent-[var(--color-brand-orange)]" />
               {p.name}
@@ -41,11 +39,11 @@ export function CloudWaitlistForm({ product }: { product?: string }) {
       <fieldset>
         <legend className={labelCls}>Existing NextGen customer?</legend>
         <div className="flex gap-3">
-          <label className="flex items-center gap-2 rounded-full border-2 border-[var(--color-hairline)] bg-[var(--color-ink)] px-5 py-2.5 text-sm has-[:checked]:border-[var(--color-brand-orange)]">
+          <label className="flex items-center gap-2 rounded-full border-2 border-[var(--color-hairline)] bg-[var(--color-ink)] min-h-12 px-5 text-sm has-[:checked]:border-[var(--color-brand-orange)]">
             <input type="radio" name="existing_customer" value="Yes" className="h-4 w-4 accent-[var(--color-brand-orange)]" />
             Yes
           </label>
-          <label className="flex items-center gap-2 rounded-full border-2 border-[var(--color-hairline)] bg-[var(--color-ink)] px-5 py-2.5 text-sm has-[:checked]:border-[var(--color-brand-orange)]">
+          <label className="flex items-center gap-2 rounded-full border-2 border-[var(--color-hairline)] bg-[var(--color-ink)] min-h-12 px-5 text-sm has-[:checked]:border-[var(--color-brand-orange)]">
             <input type="radio" name="existing_customer" value="No" defaultChecked className="h-4 w-4 accent-[var(--color-brand-orange)]" />
             No
           </label>
@@ -59,26 +57,6 @@ export function CloudWaitlistForm({ product }: { product?: string }) {
         <textarea id="cwf-message" name="message" rows={4} placeholder="Optional…" className={inputCls} />
       </div>
 
-      <BotTrap />
-      <div className="mt-1 flex flex-wrap items-center gap-4">
-        <button
-          type="submit"
-          className="btn btn-accent"
-        >
-          Join the waitlist
-        </button>
-        <a
-          href={waLink(`Hi NextGen, I'm interested in NextGen Cloud${product ? `: ${product}` : ""}.`)}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="group btn btn-ghost"
-        >
-          WhatsApp us instead <Arrow />
-        </a>
-      </div>
-      <p className="text-xs text-[var(--color-fg-faint)]">
-        We&rsquo;ll reply on WhatsApp or email — NextGen Cloud is pre-launch, with a small pilot group onboarding first.
-      </p>
-    </form>
+    </LeadForm>
   );
 }

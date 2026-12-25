@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { Container, SectionHead } from "@/components/ui";
+import { Arrow, Button, Container, SectionHead } from "@/components/ui";
+import { Icon, type IconName } from "@/components/Icon";
 import { PageHero } from "@/components/sections/PageHero";
 import { ContactForm } from "@/components/ContactForm";
 import { BreadcrumbJsonLd } from "@/components/JsonLd";
@@ -7,7 +8,7 @@ import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Contact — Talk to NextGen",
-  description: `Call ${site.phoneDisplay}, WhatsApp ${site.whatsapp}, or send an enquiry — fiber, voice and enterprise connectivity across Lagos.`,
+  description: `Call ${site.phoneDisplay}, WhatsApp ${site.whatsapp}, or send an enquiry — fibre, voice and enterprise connectivity across Lagos.`,
   alternates: { canonical: "/contact" },
 };
 
@@ -15,11 +16,11 @@ const wa = `https://wa.me/${site.whatsapp.replace(/\D/g, "")}?text=${encodeURICo
   "Hi NextGen, I'd like to get connected."
 )}`;
 
-const channels = [
-  { t: "Call us", v: site.phoneDisplay, s: `also ${site.phoneDisplayAlt}`, href: `tel:${site.phoneHref}` },
-  { t: "WhatsApp", v: "+234 916 640 5000", s: "fastest response", href: wa, external: true },
-  { t: "Email", v: site.email, s: "quotes & partnerships", href: `mailto:${site.email}` },
-  { t: "Self-care portal", v: "selfcare.nextgen.ng", s: "manage your account", href: site.selfcare.login, external: true },
+const channels: { icon: IconName; t: string; v: string; s: string; href: string }[] = [
+  { icon: "chat", t: "WhatsApp", v: "+234 916 640 5000", s: "The fastest way to reach us", href: wa },
+  { icon: "phone", t: "Call us", v: site.phoneDisplay, s: `Second line: ${site.phoneDisplayAlt}`, href: `tel:${site.phoneHref}` },
+  { icon: "mail", t: "Email", v: site.email, s: "Quotes and partnerships", href: `mailto:${site.email}` },
+  { icon: "user", t: "Customer login", v: "selfcare.nextgen.ng", s: "Pay, renew or change your plan", href: site.selfcare.login },
 ];
 
 export default function ContactPage() {
@@ -36,33 +37,43 @@ export default function ContactPage() {
             <span className="text-flow">human.</span>
           </>
         }
-        lede="Sales, support, surveys, partnerships — real people, on channels you actually use."
-        image="banner-contact"
-        video="/videos/banner-contact.vid"
-      />
+        lede="Sales, support or a site survey. Real people answer, on the channel you prefer."
+        image="life-support"
+        imageAlt="A smiling support agent wearing a headset."
+        imagePosition="60% 35%"
+        clip="banner-contact"
+      >
+        <Button variant="accent" href={wa} external>
+          WhatsApp us <Arrow />
+        </Button>
+        <a href={`tel:${site.phoneHref}`} className="btn btn-ghost">
+          Call {site.phoneDisplay}
+        </a>
+      </PageHero>
 
-      <section className="relative overflow-hidden py-20 md:py-28">
-        <Container className="grid gap-14 lg:grid-cols-[1fr_1.2fr]">
+      <section className="relative overflow-hidden py-14 md:py-24">
+        <Container className="grid gap-10 lg:grid-cols-[1fr_1.2fr] lg:gap-16">
           <div>
             <SectionHead eyebrow="Channels" title={<>Reach us <span className="text-[var(--color-brand-orange)]">anywhere.</span></>} />
-            <ul className="mt-10 grid gap-4">
-              {channels.map((c, i) => (
-                <li key={c.t} className="sr" style={{ animationDelay: `${i * 0.05}s` }}>
+            <ul className="mt-6 divide-y divide-[var(--color-hairline)] md:mt-8">
+              {channels.map((c) => (
+                <li key={c.t}>
                   <a
                     href={c.href}
-                    {...(c.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                    className="lift flex items-baseline justify-between gap-4 rounded-[var(--radius)] border border-[var(--color-hairline)] bg-[var(--color-surface)] px-6 py-5"
+                    {...(c.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                    className="group flex items-center gap-4 py-5"
                   >
-                    <div className="min-w-0">
-                      <p className="eyebrow">{c.t}</p>
-                      <p className="display mt-1.5 truncate text-lg font-bold text-[var(--color-fg)]">{c.v}</p>
-                    </div>
-                    <span className="shrink-0 text-xs text-[var(--color-fg-faint)]">{c.s}</span>
+                    <span className="ico"><Icon name={c.icon} /></span>
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-sm text-[var(--color-fg-muted)]">{c.t}</span>
+                      <span className="block break-words text-lg font-semibold">{c.v}</span>
+                      <span className="block text-sm text-[var(--color-fg-muted)]">{c.s}</span>
+                    </span>
+                    <Arrow className="shrink-0" />
                   </a>
                 </li>
               ))}
             </ul>
-            <p className="mt-6 text-sm text-[var(--color-fg-faint)]">{site.address.region}, Nigeria</p>
           </div>
 
           <div className="sr-pop">

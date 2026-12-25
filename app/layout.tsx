@@ -5,6 +5,7 @@ import "./colour-layer.css";
 import "./hero-story.css";
 import "./life.css";
 import "./people-hero.css";
+import "./inner.css";
 import { site } from "@/lib/site";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
@@ -25,7 +26,7 @@ const dmSans = DM_Sans({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} — GPON Fiber, VoIP & Metro Ethernet in Nigeria`,
+    default: `${site.name} — GPON Fibre, VoIP & Metro Ethernet in Nigeria`,
     template: `%s — ${site.name}`,
   },
   description: site.description,
@@ -45,14 +46,14 @@ export const metadata: Metadata = {
     locale: "en_NG",
     siteName: site.name,
     url: site.url,
-    title: `${site.name} — Fiber that keeps up with you`,
+    title: `${site.name} — Fibre that keeps up with you`,
     description: site.description,
     images: [{ url: "/og.png", width: 1200, height: 630, alt: site.name }],
   },
   twitter: {
     card: "summary_large_image",
     site: site.social.twitter,
-    title: `${site.name} — GPON Fiber, VoIP & Metro Ethernet`,
+    title: `${site.name} — GPON Fibre, VoIP & Metro Ethernet`,
     description: site.description,
     images: ["/og.png"],
   },
@@ -141,7 +142,7 @@ try{if(!localStorage.getItem('ng-visited')){document.documentElement.setAttribut
       </head>
       {/* suppressHydrationWarning: browser extensions mutate <body> before React
           hydrates — harmless. */}
-      <body id="top" className="has-action-bar flex min-h-full flex-col" suppressHydrationWarning>
+      <body id="top" className="flex min-h-full flex-col" suppressHydrationWarning>
         <Preloader />
         <div className="progress-beam" aria-hidden="true" />
         <a

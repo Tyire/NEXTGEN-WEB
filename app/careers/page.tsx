@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Container, SectionHead, Button, Arrow } from "@/components/ui";
 import { PageHero } from "@/components/sections/PageHero";
+import { LeadForm } from "@/components/LeadForm";
+import { PhotoPoints, type Point } from "@/components/sections/Points";
 import { CtaBanner } from "@/components/sections/CtaBanner";
 import { BreadcrumbJsonLd } from "@/components/JsonLd";
 import { site } from "@/lib/site";
@@ -12,15 +14,15 @@ export const metadata: Metadata = {
   alternates: { canonical: "/careers" },
 };
 
-const perks = [
-  { icon: "⚡", title: "Work on real infrastructure", body: "Not a reseller. Not a startup with a deck. We build and run the actual network — fiber in the ground, hardware in the field, engineers on the line." },
-  { icon: "🇳🇬", title: "Built for Nigeria", body: "Every product decision, every hire, every expansion is about serving Nigerians better. You'll feel the impact of your work every single day." },
-  { icon: "🌱", title: "Grow with us", body: "There's still plenty to shape. The people who join now help decide the culture, the systems, and where we take the company next." },
-  { icon: "🛠️", title: "Solve real problems", body: "Power outages, terrain challenges, last-mile complexity — Nigerian telecoms is genuinely hard. We like it that way." },
+const perks: Point[] = [
+  { icon: "tools", t: "Work on a real network", d: "We are not a reseller. We build and run the network: fibre in the ground, equipment in the field and engineers on the line." },
+  { icon: "pin", t: "Build for Nigeria", d: "Every product and every hire is there to serve Nigerians better. You see the result of your work every day." },
+  { icon: "grow", t: "Grow with the company", d: "People who join now help to decide how we work and where we go next." },
+  { icon: "route", t: "Solve hard problems", d: "Power cuts, difficult terrain and the last mile to the door. Telecoms here is hard, and we like it that way." },
 ];
 
 const openRoles = [
-  { title: "Field Fiber Technician", team: "Network Operations", location: "Lagos", type: "Full-time" },
+  { title: "Field Fibre Technician", team: "Network Operations", location: "Lagos", type: "Full-time" },
   { title: "Customer Support Engineer", team: "Support", location: "Lagos", type: "Full-time" },
   { title: "Network Operations Engineer (NOC)", team: "Network Operations", location: "Lagos", type: "Full-time" },
   { title: "Sales & Business Development", team: "Sales", location: "Lagos", type: "Full-time" },
@@ -45,8 +47,9 @@ export default function CareersPage() {
             <span className="text-flow">magnificent.</span>
           </>
         }
-        lede="Do you want to join the team running one of the best fiber networks in Nigeria? We're looking for people who are obsessed with reliability, honest with customers, and ready to get their hands dirty."
+        lede="Help us run a fibre network that people rely on every day. We look for people who are careful, honest with customers and happy to work in the field."
         image="life-team"
+        imageAlt="Two colleagues talking across a meeting table with a laptop open."
         imagePosition="50% 35%"
       >
         <Button variant="accent" href="#apply">
@@ -55,7 +58,7 @@ export default function CareersPage() {
       </PageHero>
 
       {/* ── WHY NEXTGEN ─────────────────────────────────────────── */}
-      <section className="relative overflow-hidden py-20 md:py-28">
+      <section className="relative overflow-hidden py-14 md:py-24">
         <Container>
           <SectionHead
             eyebrow="Why work here"
@@ -67,24 +70,14 @@ export default function CareersPage() {
             }
             lede="Reliable internet changes everything — how people work, study, build businesses and stay connected to each other. That's what we come in for."
           />
-          <div className="mt-12 grid gap-6 sm:grid-cols-2 md:mt-16">
-            {perks.map((p, i) => (
-              <div
-                key={p.title}
-                className="sr-pop lift rounded-[var(--radius)] border border-[var(--color-hairline)] bg-[var(--color-surface)] p-8"
-                style={{ animationDelay: `${i * 0.06}s` }}
-              >
-                <span className="mb-4 block text-3xl" aria-hidden="true">{p.icon}</span>
-                <h3 className="display text-xl font-bold">{p.title}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-[var(--color-fg-muted)]">{p.body}</p>
-              </div>
-            ))}
+          <div className="mt-8 md:mt-12">
+            <PhotoPoints photo="life-engineer" alt="A network engineer checking a server rack with a laptop." position="65% 30%" points={perks} flip />
           </div>
         </Container>
       </section>
 
       {/* ── OPEN ROLES ──────────────────────────────────────────── */}
-      <section className="wash relative overflow-hidden py-20 md:py-28" id="apply">
+      <section className="wash relative overflow-hidden py-14 md:py-24" id="apply">
         <Container className="relative">
           <SectionHead
             eyebrow="Open positions"
@@ -96,7 +89,7 @@ export default function CareersPage() {
             }
             lede="We're always interested in talented people. If your role isn't listed, apply anyway — tell us what you'd bring."
           />
-          <ul className="mt-12 grid gap-3 md:mt-16">
+          <ul className="mt-8 grid gap-3 md:mt-12">
             {openRoles.map((role, i) => (
               <li
                 key={role.title}
@@ -105,11 +98,11 @@ export default function CareersPage() {
               >
                 <div>
                   <p className="display font-bold">{role.title}</p>
-                  <p className="mt-1 text-xs text-[var(--color-fg-faint)]">
+                  <p className="mt-1 text-sm text-[var(--color-fg-muted)]">
                     {role.team} · {role.location}
                   </p>
                 </div>
-                <span className="rounded-full border border-[var(--color-hairline)] px-3 py-1 text-[0.65rem] font-semibold uppercase tracking-wider text-[var(--color-fg-muted)]">
+                <span className="chip">
                   {role.type}
                 </span>
               </li>
@@ -125,11 +118,10 @@ export default function CareersPage() {
                 Tell us who you are and what role you're interested in. We read every application and
                 respond to everyone who applies.
               </p>
-              <form
-                action={`mailto:${site.email}?subject=Career Application`}
-                method="post"
-                encType="text/plain"
-                className="grid gap-5"
+              <LeadForm
+                intro="Hi NextGen, I would like to apply for a job."
+                subject="Career application"
+                note={<>You can also email your CV to <a href={`mailto:${site.email}`} className="font-semibold text-[var(--color-fg)] underline underline-offset-4">{site.email}</a>.</>}
               >
                 <div className="grid gap-5 sm:grid-cols-2">
                   <div>
@@ -190,35 +182,19 @@ export default function CareersPage() {
                     className={inputCls}
                   />
                 </div>
-                <div className="flex flex-wrap items-center gap-4">
-                  <button
-                    type="submit"
-                    className="btn btn-accent"
-                  >
-                    Send Application
-                  </button>
-                  <p className="text-xs text-[var(--color-fg-faint)]">
-                    Or email us directly at{" "}
-                    <a href={`mailto:${site.email}`} className="text-[var(--color-brand-orange)] hover:underline">
-                      {site.email}
-                    </a>
-                  </p>
-                </div>
-              </form>
+              </LeadForm>
             </div>
           </div>
         </Container>
       </section>
 
       <CtaBanner
-        title={
-          <>
-            Ready to
-            <br />
-            join the mission?
-          </>
-        }
-        lede="Apply above or email us. We're a small, fast team — you'll hear back quickly."
+        title={<>Ready to <span className="accent-word">join us?</span></>}
+        lede="Send your application above, or ask us a question on WhatsApp first."
+        primaryHref="#application-form"
+        primaryLabel="Apply now"
+        primaryExternal={false}
+        whatsappText="Hi NextGen, I have a question about working with you."
       />
     </>
   );

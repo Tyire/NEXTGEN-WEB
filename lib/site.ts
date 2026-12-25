@@ -8,9 +8,9 @@ export const site = {
   shortName: "NextGen",
   domain: "nextgen.ng",
   url: "https://nextgen.ng",
-  tagline: "Fiber that keeps up with you.",
+  tagline: "Fibre that keeps up with you.",
   description:
-    "GPON fiber broadband, business VoIP and Metro Ethernet for homes and enterprises across Lagos and Nigeria. Speeds from 2 Mbps to 2.5 Gbps, 99.9% uptime, 3-day install.",
+    "GPON fibre broadband, business VoIP and Metro Ethernet for homes and enterprises across Lagos and Nigeria. Speeds from 2 Mbps to 2.5 Gbps, 99.9% uptime, 3-day install.",
   email: "info@nextgen.ng",
   phoneDisplay: "0201 640 0001",
   phoneDisplayAlt: "0201 640 0010",
@@ -37,7 +37,7 @@ export const site = {
 } as const;
 
 export const nav = [
-  { label: "Fiber Internet", href: "/connectivity" },
+  { label: "Fibre Internet", href: "/connectivity" },
   { label: "Voice", href: "/voice" },
   { label: "Enterprise", href: "/enterprise" },
   { label: "Cloud", href: "/cloud" },
@@ -67,7 +67,8 @@ export function waLink(text: string) {
 // Secondary links — footer only.
 export const footerLinks = [
   { label: "Careers", href: "/careers" },
-  { label: "FAQ", href: "/faq" },
+  { label: "Help and FAQ", href: "/faq" },
+  { label: "Check your address", href: "/plans#coverage" },
   { label: "Privacy Policy", href: "/legal/privacy" },
   { label: "Terms of Service", href: "/legal/terms" },
   { label: "Fair Usage Policy", href: "/legal/fair-usage" },
@@ -90,22 +91,22 @@ export const services: Service[] = [
     slug: "connectivity",
     href: "/connectivity",
     eyebrow: "GPON / FTTx",
-    name: "Fiber Internet",
-    short: "Dedicated fiber broadband built on GPON — symmetrical, low-latency, and steady at peak hours.",
-    benefit: "True fiber to the home and premises, not shared cabinet copper.",
+    name: "Fibre Internet",
+    short: "Dedicated fibre broadband built on GPON — symmetrical, low-latency, and steady at peak hours.",
+    benefit: "True fibre to the home and premises, not shared cabinet copper.",
     stat: { value: "2.5 Gbps", label: "top tier (STM-16)" },
     audience: ["Homes", "Enterprise", "Education", "Carriers", "Cloud & content"],
-    keywords: ["GPON internet Nigeria", "GPON fiber Lagos", "fiber broadband Lagos", "1Gbps internet Nigeria price"],
+    keywords: ["GPON internet Nigeria", "GPON fibre Lagos", "fibre broadband Lagos", "1Gbps internet Nigeria price"],
   },
   {
     slug: "voice",
     href: "/voice",
     eyebrow: "VoIP",
     name: "Voice",
-    short: "Crystal-clear calling over fiber for home and business, on the 01-640xxxx Lagos number range.",
-    benefit: "HD voice that rides your fiber line — no separate copper, no dropouts.",
+    short: "Crystal-clear calling over fibre for home and business, on the 01-640xxxx Lagos number range.",
+    benefit: "HD voice that rides your fibre line — no separate copper, no dropouts.",
     stat: { value: "01-640", label: "Lagos number range" },
-    audience: ["Homes", "SMEs", "Call centers", "Corporate PBX"],
+    audience: ["Homes", "SMEs", "Call centres", "Corporate PBX"],
     keywords: ["business VoIP Nigeria", "VoIP Lagos", "hosted PBX Nigeria"],
   },
   {
@@ -123,11 +124,11 @@ export const services: Service[] = [
 
 export const trustStats = [
   { value: "99.9%", label: "Network uptime" },
-  { value: "2.5 Gbps", label: "Top fiber tier" },
+  { value: "2.5 Gbps", label: "Top fibre tier" },
   { value: "3-day", label: "Install after survey" },
 ] as const;
 
-// Fiber speed tiers — 2 Mbps up to STM-16 (2.5 Gbps).
+// Fibre speed tiers — 2 Mbps up to STM-16 (2.5 Gbps).
 // `detail` + `points` power the expandable cards on /connectivity.
 export const speedTiers = [
   {
@@ -136,8 +137,8 @@ export const speedTiers = [
     use: "Light browsing, email, single home",
     tier: "home",
     detail:
-      "An affordable true-fiber line for a single household that mostly browses, emails and streams music. Same GPON glass as every other tier — you upgrade with a plan change, not a re-install.",
-    points: ["Unlimited data, no fair-usage fine print", "Symmetrical upload and download", "Installed in about 3 days in lit estates"],
+      "An affordable true-fibre line for a single household that mostly browses, emails and streams music. Same GPON glass as every other tier — you upgrade with a plan change, not a re-install.",
+    points: ["Unlimited data, no caps", "Symmetrical upload and download", "Installed in about 3 days in lit estates"],
   },
   {
     name: "Home Pro",
@@ -170,10 +171,10 @@ export const speedTiers = [
   {
     name: "Carrier STM",
     speed: "Up to 2.5 Gbps (STM-16)",
-    use: "Carriers, data centers, large campuses",
+    use: "Carriers, data centres, large campuses",
     tier: "business",
     detail:
-      "Carrier-grade transport for ISPs, data centers and large campuses — STM-16 capacity delivered over our own metro core, engineered with headroom and monitored around the clock.",
+      "Carrier-grade transport for ISPs, data centres and large campuses — STM-16 capacity delivered over our own metro core, engineered with headroom and monitored around the clock.",
     points: ["Up to 2.5 Gbps over our own metro core", "24/7 NOC monitoring", "Custom engineering and redundant paths on request"],
   },
 ] as const;

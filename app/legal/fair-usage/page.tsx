@@ -3,7 +3,7 @@ import { LegalShell } from "@/components/sections/LegalShell";
 
 export const metadata: Metadata = {
   title: "Fair Usage Policy",
-  description: "What unlimited means on NextGen fiber — and the narrow cases where we intervene.",
+  description: "What unlimited means on NextGen fibre — and the narrow cases where we intervene.",
   alternates: { canonical: "/legal/fair-usage" },
 };
 

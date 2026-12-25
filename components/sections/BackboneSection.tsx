@@ -5,7 +5,7 @@ import { backboneLandings } from "@/data/backbone";
 /** The backbone globe and cable landings. Lives on /enterprise; /connectivity tells it as a scroll story. */
 export function BackboneSection() {
   return (
-      <section className="on-dark relative isolate overflow-hidden py-20 md:py-28" aria-labelledby="backbone-title">
+      <section className="on-dark relative isolate overflow-hidden py-14 md:py-24" aria-labelledby="backbone-title">
         <div aria-hidden="true" className="sun-glow" />
         <Container className="relative grid items-center gap-10 lg:grid-cols-[1fr_1.1fr] lg:gap-6">
           <div className="sr">
@@ -29,11 +29,11 @@ export function BackboneSection() {
                 </li>
               ))}
             </ul>
-            <p className="mt-4 text-[11px] text-white/65">Illustrative: arcs mark where each cable system lands, not exact routes.</p>
+            <p className="mt-4 text-xs text-white/65">Illustrative: arcs mark where each cable system lands, not exact routes.</p>
           </div>
           <div className="sr-pop relative mx-auto w-full max-w-[560px]">
             <BackboneGlobe />
-            <p className="pointer-events-none absolute bottom-2 left-1/2 -translate-x-1/2 text-[10px] uppercase tracking-[0.2em] text-white/30">
+            <p className="pointer-events-none absolute bottom-2 left-1/2 -translate-x-1/2 text-xs uppercase tracking-[0.2em] text-white/30">
               Drag to spin
             </p>
           </div>

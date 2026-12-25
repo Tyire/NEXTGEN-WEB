@@ -78,7 +78,7 @@ export default function Home() {
       </section>
 
       {/* ── SERVICES — Kimi-style asymmetric layout ──────────────────── */}
-      <section className="relative overflow-hidden bg-[var(--color-ink)] py-20 md:py-28">
+      <section className="relative overflow-hidden bg-[var(--color-ink)] py-14 md:py-24">
         <Container>
           <SectionHead
             eyebrow="What we offer"
@@ -89,16 +89,16 @@ export default function Home() {
                 <span className="text-[var(--color-brand-orange)]">every need.</span>
               </>
             }
-            lede="Home fiber, business voice, and carrier-grade transport — all running on infrastructure we own and operate ourselves."
+            lede="Home fibre, business voice, and carrier-grade transport — all running on infrastructure we own and operate ourselves."
           />
-          <div className="mt-12 md:mt-16">
+          <div className="mt-8 md:mt-12">
             <ServicesGrid />
           </div>
         </Container>
       </section>
 
       {/* ── PLANS ────────────────────────────────────────────────────── */}
-      <section className="relative overflow-hidden bg-[var(--color-surface)] py-20 md:py-28" id="plans">
+      <section className="relative overflow-hidden bg-[var(--color-surface)] py-14 md:py-24" id="plans">
         <Container className="relative">
           <SectionHead
             eyebrow="Broadband plans"
@@ -111,7 +111,7 @@ export default function Home() {
             }
             lede="Unlimited data. No hidden caps. Real prices from the onboarding portal — what you see is what you pay."
           />
-          <div className="mt-12 md:mt-16">
+          <div className="mt-8 md:mt-12">
             <PlansGrid carousel />
           </div>
           <p className="sr mt-8 text-sm text-[var(--color-fg-muted)]">
@@ -125,7 +125,7 @@ export default function Home() {
       </section>
 
       {/* ── WHY NEXTGEN — carrier intro, then mission/vision and six proofs ── */}
-      <section className="wash relative overflow-hidden py-20 md:py-28" aria-labelledby="why-title">
+      <section className="wash relative overflow-hidden py-14 md:py-24" aria-labelledby="why-title">
         <StatsBand />
         <Container className="relative mt-16 md:mt-24">
           <p className="eyebrow">Our driving force</p>
@@ -173,7 +173,7 @@ export default function Home() {
       </section>
 
       {/* ── COVERAGE ──────────────────────────────────────────────── */}
-      <section className="relative overflow-hidden bg-[var(--color-surface)] py-20 md:py-28" id="coverage">
+      <section className="relative overflow-hidden bg-[var(--color-surface)] py-14 md:py-24" id="coverage">
         <Container className="relative">
           <SectionHead
             eyebrow="Coverage"
@@ -185,7 +185,7 @@ export default function Home() {
             }
             lede="We build where our customers are — homes, estates, offices and branch sites. Pick your estate to see live plans and the exact installation cost, or ask us to build to you."
           />
-          <div className="sr-pop mt-12 md:mt-16">
+          <div className="sr-pop mt-8 md:mt-12">
             <CoverageChecker />
           </div>
 
@@ -197,7 +197,7 @@ export default function Home() {
                   <span className="text-[var(--color-brand-orange)]">your estate?</span>
                 </h3>
                 <p className="mt-3 text-sm leading-relaxed text-[var(--color-fg-muted)] md:text-base">
-                  Estate manager, resident committee, or a business that needs serious fiber — tell
+                  Estate manager, resident committee, or a business that needs serious fibre — tell
                   us where you are and we&rsquo;ll survey your location for the next build.
                 </p>
               </div>

@@ -12,7 +12,7 @@ function PlanCard({ p, i }: { p: Plan; i: number }) {
   const external = p.checkoutUrl.startsWith("http");
   return (
     <li
-      className={`sr-pop lift relative flex flex-col rounded-[var(--radius)] p-7 md:p-8 ${
+      className={`sr-pop lift relative flex flex-col rounded-[var(--radius)] p-6 md:p-8 ${
         p.featured
           ? "grad-border bg-[var(--color-surface)]"
           : "border border-[var(--color-hairline)] bg-[var(--color-surface)]"
@@ -20,7 +20,7 @@ function PlanCard({ p, i }: { p: Plan; i: number }) {
       style={{ animationDelay: `${i * 0.05}s` }}
     >
       {p.featured && (
-        <span className="absolute -top-3 left-7 rounded-full bg-[var(--accent)] px-3 py-1 text-[0.6rem] font-semibold uppercase tracking-[0.16em] text-black">
+        <span className="absolute -top-3 left-7 rounded-full bg-[var(--accent)] px-3 py-1 text-[0.75rem] font-semibold uppercase tracking-[0.1em] text-black">
           Most popular
         </span>
       )}

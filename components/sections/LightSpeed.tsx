@@ -3,13 +3,13 @@
 // Hyperspace warp-streak backdrop — "nothing says Fibre like this." Inspired
 // by chamaac's 21st.dev "Light Speed" (a full WebGL/three.js/@react-three
 // hyperspace tunnel), but hand-built in plain canvas 2D rather than pulling
-// in three.js + @react-three/fiber + @react-three/postprocessing: that's
+// in three.js + @react-three/fibre + @react-three/postprocessing: that's
 // three new, sizeable dependencies this site has never needed (it's 100%
 // canvas-2D/CSS so far, deliberately light for slow connections), and the
 // same classic "streaks flying past a vanishing point" look doesn't need a
 // 3D scene graph — it's a perspective-divide projection, which canvas 2D
 // does natively. Recolored to NextGen's brand gradient instead of the
-// original's purple/neon, since this is meant to say "fiber", not "sci-fi".
+// original's purple/neon, since this is meant to say "fibre", not "sci-fi".
 //
 // Pure decoration: aria-hidden, respects prefers-reduced-motion by drawing
 // one static frame and stopping.
@@ -75,9 +75,14 @@ export function LightSpeed({
       canvas.height = height * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       seed();
+      // A resize clears the canvas: repaint the black ground at once.
+      ctx.fillStyle = "#000000";
+      ctx.fillRect(0, 0, width, height);
+      if (reduceMotion) drawFrame();
     };
 
-    const drawFrame = () => {
+    function drawFrame() {
+      if (!ctx) return;
       ctx.fillStyle = "rgba(0, 0, 0, 0.32)"; // trail fade, not a hard clear — motion blur
       ctx.fillRect(0, 0, width, height);
 
@@ -106,7 +111,7 @@ export function LightSpeed({
         ctx.lineTo(sx, sy);
         ctx.stroke();
       }
-    };
+    }
 
     let animId = 0;
     const loop = () => {
@@ -117,14 +122,7 @@ export function LightSpeed({
     const ro = new ResizeObserver(resize);
     ro.observe(canvas);
     resize();
-    ctx.fillStyle = "#000000";
-    ctx.fillRect(0, 0, width, height);
-
-    if (reduceMotion) {
-      drawFrame();
-    } else {
-      animId = requestAnimationFrame(loop);
-    }
+    if (!reduceMotion) animId = requestAnimationFrame(loop);
 
     return () => {
       cancelAnimationFrame(animId);

@@ -4,7 +4,7 @@ import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Terms of Service",
-  description: "The terms that govern NextGen Telecoms fiber, voice and enterprise services.",
+  description: "The terms that govern NextGen Telecoms fibre, voice and enterprise services.",
   alternates: { canonical: "/legal/terms" },
 };
 

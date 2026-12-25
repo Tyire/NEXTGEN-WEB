@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Container, Button, Arrow, SectionHead } from "@/components/ui";
 import { PageHero } from "@/components/sections/PageHero";
+import { FaqList } from "@/components/sections/Faq";
 import { CtaBanner } from "@/components/sections/CtaBanner";
 import { BreadcrumbJsonLd, FaqJsonLd } from "@/components/JsonLd";
 import { site } from "@/lib/site";
@@ -8,7 +9,7 @@ import { site } from "@/lib/site";
 export const metadata: Metadata = {
   title: "FAQ — NextGen Help Center",
   description:
-    "Answers on activation, billing, coverage and troubleshooting for NextGen fiber, voice and enterprise services — plus how to reach a real engineer fast.",
+    "Answers on activation, billing, coverage and troubleshooting for NextGen fibre, voice and enterprise services — plus how to reach a real engineer fast.",
   alternates: { canonical: "/faq" },
 };
 
@@ -22,7 +23,7 @@ export const groups: { title: string; faqs: { q: string; a: string }[] }[] = [
       },
       {
         q: "How long does installation take?",
-        a: "About 3 days after a successful survey in a lit estate. The engineer confirms your ONT placement, runs the drop fiber, and tests speeds with you before leaving.",
+        a: "About 3 days after a successful survey in a lit estate. The engineer confirms your ONT placement, runs the drop fibre, and tests speeds with you before leaving.",
       },
       {
         q: "Is there an installation fee?",
@@ -89,7 +90,7 @@ export default function FaqPage() {
       <FaqJsonLd faqs={groups.flatMap((g) => g.faqs)} />
 
       <PageHero
-        eyebrow="Help center"
+        eyebrow="Help centre"
         title={
           <>
             Answers,
@@ -97,22 +98,23 @@ export default function FaqPage() {
             <span className="text-flow">then engineers.</span>
           </>
         }
-        lede="Most questions are answered below in a minute. Everything else goes straight to a real engineer on WhatsApp — no ticket purgatory."
-        image="banner-contact"
-        video="/videos/banner-contact.vid"
+        lede="Find most answers below. For anything else, message an engineer on WhatsApp."
+        image="life-call"
+        imageAlt="A man on his sofa waving into his phone on a video call."
+        imagePosition="60% 40%"
       >
         <Button variant="accent" href={wa} external>
           WhatsApp support <Arrow />
         </Button>
         <a
           href={`tel:${site.phoneHref}`}
-          className="group btn btn-ghost-light"
+          className="group btn btn-ghost"
         >
           Call {site.phoneDisplay} <Arrow />
         </a>
       </PageHero>
 
-      <section className="relative overflow-hidden py-20 md:py-28">
+      <section className="relative overflow-hidden py-14 md:py-24">
         <Container>
           <SectionHead
             eyebrow="FAQ"
@@ -123,36 +125,11 @@ export default function FaqPage() {
             }
             lede="Activation, billing, coverage and troubleshooting — the questions every new subscriber asks."
           />
-          <div className="mt-12 grid gap-12 md:mt-16">
+          <div className="mt-8 grid gap-10 md:mt-12 md:gap-14">
             {groups.map((g) => (
-              <div key={g.title}>
-                <h3 className="eyebrow mb-5">{g.title}</h3>
-                <ul className="grid gap-3">
-                  {g.faqs.map((f) => (
-                    <li key={f.q} className="sr">
-                      <details className="group rounded-[var(--radius)] border border-[var(--color-hairline)] bg-[var(--color-surface)]">
-                        <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-6 py-5 [&::-webkit-details-marker]:hidden">
-                          <span className="display text-base font-bold">{f.q}</span>
-                          <svg
-                            viewBox="0 0 16 16"
-                            aria-hidden="true"
-                            className="h-4 w-4 shrink-0 text-[var(--color-fg-faint)] transition-transform duration-300 ease-[var(--ease-out)] group-open:rotate-180"
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth="2"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                          >
-                            <path d="m3 6 5 5 5-5" />
-                          </svg>
-                        </summary>
-                        <p className="border-t border-[var(--color-hairline)] px-6 pb-6 pt-4 text-sm leading-relaxed text-[var(--color-fg-muted)]">
-                          {f.a}
-                        </p>
-                      </details>
-                    </li>
-                  ))}
-                </ul>
+              <div key={g.title} className="grid gap-4 lg:grid-cols-[1fr_1.9fr] lg:gap-14">
+                <h3 className="display">{g.title}</h3>
+                <FaqList faqs={g.faqs} />
               </div>
             ))}
           </div>

@@ -17,7 +17,7 @@ export function CloudPricingTable({ product }: { product: CloudProduct }) {
         {product.tiers.map((t, i) => (
           <li
             key={t.name}
-            className={`sr-pop lift relative flex flex-col rounded-[var(--radius)] p-7 md:p-8 ${
+            className={`sr-pop lift relative flex flex-col rounded-[var(--radius)] p-6 md:p-8 ${
               i === featuredIndex && product.tiers.length > 1
                 ? "grad-border bg-[var(--color-surface)]"
                 : "border border-[var(--color-hairline)] bg-[var(--color-surface)]"

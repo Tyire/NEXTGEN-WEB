@@ -12,7 +12,6 @@ export default function CloudHostingPage() {
   return (
     <CloudProductPage
       slug="hosting"
-      heroGhost="HOSTING"
       heroTitle={
         <>
           Fast hosting.

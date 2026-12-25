@@ -142,8 +142,8 @@ h3.display { font-size: clamp(1.15rem, 1.05rem + 0.4vw, 1.35rem); line-height: 1
 .eyebrow {
   font-family: var(--font-sans);
   font-weight: 500;
-  font-size: 0.7rem;
-  letter-spacing: 0.18em;
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--color-fg-faint);
 }
@@ -505,11 +505,6 @@ html.js .footer-word:not(.is-in) span { transform: translateY(108%); opacity: 0;
 /* The action bar steps aside while the phone menu is open. */
 .action-bar { transition: transform 0.25s var(--ease-out), opacity 0.2s ease; }
 html[data-menu-open] .action-bar { transform: translateY(120%); opacity: 0; }
-
-/* Mobile bottom action bar clearance. */
-@media (max-width: 1023px) {
-  .has-action-bar { padding-bottom: calc(5.25rem + env(safe-area-inset-bottom)); }
-}
 
 /* ── Scroll progress — a 2px accent hairline ────────────────────────── */
 .progress-beam {

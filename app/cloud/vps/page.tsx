@@ -39,10 +39,10 @@ export default function CloudVpsPage() {
       detail="Root access on a Lagos virtual server, peered at IXPN on NextGen's own network. You do not need a dollar card, and your data never has to leave Nigeria. Add managed support if you want us to patch and monitor it for you."
       extra={
         <>
-          <section className="relative overflow-hidden py-20 md:py-28" id="configure">
+          <section className="relative overflow-hidden py-14 md:py-24" id="configure">
             <Container>
               <SectionHead eyebrow="Build your server" title={<>Configure it in <span className="accent-word">30 seconds.</span></>} lede="Pick a size, a system and the support you want. The price updates as you go." />
-              <div className="sr-pop mt-12 md:mt-16">
+              <div className="sr-pop mt-8 md:mt-12">
                 <VpsConfigurator />
               </div>
             </Container>

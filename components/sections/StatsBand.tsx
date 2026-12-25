@@ -18,14 +18,14 @@ export function StatsBand() {
             Priced like a neighbour.
           </h2>
           <p className="mt-6 max-w-lg text-base leading-relaxed text-[var(--color-fg-muted)] md:text-lg">
-            NextGen runs its own GPON fiber network — no resold capacity, no cabinet copper. That&rsquo;s
+            NextGen runs its own GPON fibre network — no resold capacity, no cabinet copper. That&rsquo;s
             why the speeds are symmetrical, the latency stays low at 9pm, and an engineer who actually
             knows your estate picks up when you call.
           </p>
           <dl className="mt-10 grid grid-cols-3 gap-4 border-t border-[var(--color-hairline)] pt-6">
             {trustStats.map((s, i) => (
               <div key={s.label} className="sr-pop flex flex-col-reverse" style={{ animationDelay: `${i * 0.07}s` }}>
-                <dt className="mt-2 text-[0.62rem] font-medium uppercase tracking-[0.16em] text-[var(--color-fg-faint)]">{s.label}</dt>
+                <dt className="mt-2 text-[0.75rem] font-medium uppercase tracking-[0.1em] text-[var(--color-fg-faint)]">{s.label}</dt>
                 <dd data-count="" className="display text-[2rem] leading-none sm:text-5xl">{s.value}</dd>
               </div>
             ))}
@@ -50,7 +50,7 @@ export function StatsBand() {
           {/* sticker stat */}
           <p className="absolute bottom-4 left-4 flex items-center gap-3 rounded-full bg-black/55 py-2 pl-3 pr-4 text-white backdrop-blur-md">
             <span className="live-dot" aria-hidden="true" />
-            <span className="text-[0.7rem] font-medium uppercase tracking-[0.16em]">3 days · survey to online</span>
+            <span className="text-[0.7rem] font-medium uppercase tracking-[0.1em]">3 days · survey to online</span>
           </p>
         </div>
       </Container>

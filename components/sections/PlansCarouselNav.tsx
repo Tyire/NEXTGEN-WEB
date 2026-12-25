@@ -44,7 +44,7 @@ export function PlansCarouselNav({ total }: { total: number }) {
 
   return (
     <div className="mt-6 flex items-center justify-between gap-4 px-1">
-      <p className="display text-xs font-semibold uppercase tracking-[0.18em] text-[var(--color-fg-faint)]">
+      <p className="display whitespace-nowrap text-xs font-semibold uppercase tracking-[0.1em] text-[var(--color-fg-faint)]">
         {active + 1} <span className="text-[var(--color-fg-faint)]">of</span> {total}
       </p>
       <div ref={dotsRef} className="flex items-center" role="tablist" aria-label="Plan navigation">
@@ -70,9 +70,6 @@ export function PlansCarouselNav({ total }: { total: number }) {
           </button>
         ))}
       </div>
-      <p className="display text-[0.65rem] font-semibold uppercase tracking-[0.16em] text-[var(--color-fg-faint)]">
-        Swipe →
-      </p>
     </div>
   );
 }

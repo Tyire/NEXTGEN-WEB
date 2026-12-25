@@ -93,7 +93,7 @@ export function PlansJsonLd() {
             "@context": "https://schema.org",
             "@type": "Product",
             name: `${site.shortName} ${p.name}`,
-            description: `${p.speed} fiber broadband. ${p.highlights.join(". ")}.`,
+            description: `${p.speed} fibre broadband. ${p.highlights.join(". ")}.`,
             brand: { "@type": "Brand", name: site.name },
             offers: {
               "@type": "Offer",

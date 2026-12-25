@@ -12,7 +12,6 @@ export default function CloudSeoScanPage() {
   return (
     <CloudProductPage
       slug="seo-scan"
-      heroGhost="SEO"
       heroTitle={
         <>
           What&rsquo;s wrong,

@@ -2,22 +2,18 @@ import { Container, Button, Arrow } from "@/components/ui";
 import { site, waLink } from "@/lib/site";
 
 /**
- * Closing CTA — deep ink-navy band, giant type, orange accent line.
- * Defaults are the fiber/connectivity CTA; pass the override props for a
- * different product (e.g. NextGen Cloud) without touching existing callers.
+ * Closing banner in the warm family (app/inner.css). The black footer follows
+ * it, so each page ends with one clear action.
  */
 export function CtaBanner({
   title = (
     <>
-      Ready when
-      <br />
-      you are.
+      Ready when <span className="accent-word">you are.</span>
     </>
   ),
-  lede = "Check your estate, pick a plan, and be streaming in 3 days.",
-  ghost,
+  lede = "Check your estate, pick a plan and stream in about 3 days.",
   primaryHref = site.selfcare.onboard,
-  primaryLabel = "Check Coverage",
+  primaryLabel = "Check coverage",
   primaryExternal = true,
   whatsappText = "Hi NextGen, I'd like to get connected.",
   media,
@@ -26,35 +22,30 @@ export function CtaBanner({
   media?: React.ReactNode;
   title?: React.ReactNode;
   lede?: string;
-  ghost?: string;
   primaryHref?: string;
   primaryLabel?: React.ReactNode;
   primaryExternal?: boolean;
   whatsappText?: string;
 }) {
   return (
-    <section data-theme="dark" className="relative isolate overflow-hidden bg-[var(--color-void)]">
-      <div aria-hidden="true" className="grain absolute inset-0" />
-      <div aria-hidden="true" className="rising-glow" />
-      {ghost && (
-<span aria-hidden="true" className="ghost absolute -bottom-8 left-0 text-[24vw] md:text-[14rem]" style={{ WebkitTextStroke: "1px rgba(255,255,255,0.12)" }}>
-        {ghost}
-      </span>
-)}
+    <section className="warm">
       {media}
-      <Container className="relative py-20 text-center md:py-28">
-        <h2 className="display sr mx-auto max-w-3xl text-[2.9rem] leading-[1] text-white sm:text-6xl md:text-[5.5rem]">{title}</h2>
-        <p className="sr mx-auto mt-6 max-w-md text-base text-white/75 md:text-lg">{lede}</p>
-        <div className="sr cta-pair mx-auto mt-10 max-w-md justify-center sm:max-w-none">
+      <Container className="relative py-14 text-center md:py-24">
+        <h2 className="display cta-title sr mx-auto max-w-3xl">{title}</h2>
+        <p className="sr mx-auto mt-4 max-w-md text-base leading-relaxed text-[var(--color-fg-muted)] md:text-lg">{lede}</p>
+        <div className="sr cta-pair mx-auto mt-8 max-w-md justify-center sm:max-w-none">
           <Button href={primaryHref} external={primaryExternal} variant="accent" magnetic>
             {primaryLabel} <Arrow />
           </Button>
-          <a href={waLink(whatsappText)} target="_blank" rel="noopener noreferrer" className="group btn btn-ghost-light">
+          <a href={waLink(whatsappText)} target="_blank" rel="noopener noreferrer" className="group btn btn-ghost">
             WhatsApp us <Arrow />
           </a>
         </div>
-        <p className="display sr mt-8 text-xs font-semibold uppercase tracking-[0.2em] text-white/80">
-          or call {site.phoneDisplay}
+        <p className="sr mt-4 text-sm text-[var(--color-fg-muted)]">
+          Or call{" "}
+          <a href={`tel:${site.phoneHref}`} className="inline-flex min-h-11 items-center font-semibold text-[var(--color-fg)] underline underline-offset-4">
+            {site.phoneDisplay}
+          </a>
         </p>
       </Container>
     </section>

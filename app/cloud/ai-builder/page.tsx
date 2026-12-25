@@ -12,7 +12,6 @@ export default function CloudAiBuilderPage() {
   return (
     <CloudProductPage
       slug="ai-builder"
-      heroGhost="AI BUILD"
       heroTitle={
         <>
           You talk.

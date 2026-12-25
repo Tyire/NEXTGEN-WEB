@@ -20,7 +20,7 @@ export function FooterWordmark({ word = "NEXTGEN" }: { word?: string }) {
           io.disconnect();
         }
       },
-      { threshold: 0.35 }
+      { threshold: 0.2 }
     );
     io.observe(el);
     return () => io.disconnect();

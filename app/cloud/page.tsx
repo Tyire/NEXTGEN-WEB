@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
-import { Container, SectionHead } from "@/components/ui";
+import { Arrow, Container, SectionHead } from "@/components/ui";
 import { PageHero } from "@/components/sections/PageHero";
 import { CloudProductGrid } from "@/components/sections/CloudProductGrid";
 import { CloudReasons } from "@/components/sections/CloudReasons";
 import { CloudHowItWorks } from "@/components/sections/CloudHowItWorks";
 import { ParticleField } from "@/components/sections/ParticleField";
+import { FaqSection } from "@/components/sections/Faq";
 import { CtaBanner } from "@/components/sections/CtaBanner";
 import { CloudWaitlistForm } from "@/components/CloudWaitlistForm";
 import { BreadcrumbJsonLd, FaqJsonLd } from "@/components/JsonLd";
@@ -46,18 +47,22 @@ export default function CloudPage() {
         eyebrow="NextGen Cloud"
         title={
           <>
-            Everything your business
-            <br />
-            <span className="text-flow">needs online.</span>
+            Everything your business <span className="text-flow">needs online.</span>
           </>
         }
-        lede="Hosting, email, VPS and done-for-you websites — hosted on NextGen's own network in Lagos, billed in Naira. Pre-launch: a small pilot group is onboarding now."
+        lede="Hosting, email, servers and websites that we set up for you. Hosted in Nigeria on our own network and billed in Naira. A small pilot group is onboarding now."
         ghost="CLOUD"
-        image="life-engineer"
-        imagePosition="60% 30%"
-      />
+        image="life-owner"
+        imageAlt="A tailor in his shop with a tablet in his hands."
+        imagePosition="50% 25%"
+      >
+        <a href="#products" className="group btn btn-accent">
+          See products <Arrow />
+        </a>
+        <a href="#waitlist" className="btn btn-ghost">Join the waitlist</a>
+      </PageHero>
 
-      <section className="relative overflow-hidden py-20 md:py-28">
+      <section className="relative overflow-hidden py-14 md:py-24">
         <Container>
           <SectionHead
             eyebrow="Why NextGen Cloud"
@@ -70,16 +75,16 @@ export default function CloudPage() {
             }
             lede="Set up over WhatsApp by people you can call — not a dashboard you have to learn."
           />
-          <div className="mt-12 md:mt-16">
+          <div className="mt-8 md:mt-12">
             <CloudReasons />
           </div>
         </Container>
       </section>
 
-      <section className="wash relative overflow-hidden py-20 md:py-28">
+      <section className="wash relative overflow-hidden py-14 md:py-24" id="products">
         <Container>
           <SectionHead eyebrow="What we offer" title={<>Pick what you need.</>} lede="Each product has its own plans and detail page." />
-          <div className="mt-12 md:mt-16">
+          <div className="mt-8 md:mt-12">
             <CloudProductGrid />
           </div>
           <p className="sr mt-10 text-sm text-[var(--color-fg-muted)]">
@@ -88,7 +93,7 @@ export default function CloudPage() {
         </Container>
       </section>
 
-      <section className="relative overflow-hidden py-20 md:py-28">
+      <section className="relative overflow-hidden py-14 md:py-24">
         {/* Ambient "network" backdrop — fits the connectivity theme, quiet enough not to fight the content above it. */}
         <ParticleField density={2.5} pull={140} color="var(--color-fg-faint)" className="opacity-50" />
         <Container className="relative">
@@ -97,13 +102,13 @@ export default function CloudPage() {
             title={<>Three steps. No dashboards to learn.</>}
             lede="Tell us what you need, we configure it, you're online — usually inside 48 hours."
           />
-          <div className="mt-12 md:mt-16">
+          <div className="mt-8 md:mt-12">
             <CloudHowItWorks />
           </div>
         </Container>
       </section>
 
-      <section className="wash relative overflow-hidden py-20 md:py-28" id="waitlist">
+      <section className="wash relative overflow-hidden py-14 md:py-24" id="waitlist">
         <Container className="max-w-2xl">
           <SectionHead
             eyebrow="Join the waitlist"
@@ -116,35 +121,7 @@ export default function CloudPage() {
         </Container>
       </section>
 
-      <section className="relative overflow-hidden py-20 md:py-28" id="faq">
-        <Container>
-          <SectionHead eyebrow="Common questions" title={<>Cloud <span className="text-[var(--color-brand-orange)]">FAQ.</span></>} />
-          <div className="mt-12 grid gap-3 md:mt-16">
-            {cloudFaqs.map((f) => (
-              <div key={f.q} className="sr">
-                <details className="group rounded-[var(--radius)] border border-[var(--color-hairline)] bg-[var(--color-surface)]">
-                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-6 py-5 [&::-webkit-details-marker]:hidden">
-                    <span className="display text-base font-bold">{f.q}</span>
-                    <svg
-                      viewBox="0 0 16 16"
-                      aria-hidden="true"
-                      className="h-4 w-4 shrink-0 text-[var(--color-fg-faint)] transition-transform duration-300 ease-[var(--ease-out)] group-open:rotate-180"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    >
-                      <path d="m3 6 5 5 5-5" />
-                    </svg>
-                  </summary>
-                  <p className="border-t border-[var(--color-hairline)] px-6 pb-6 pt-4 text-sm leading-relaxed text-[var(--color-fg-muted)]">{f.a}</p>
-                </details>
-              </div>
-            ))}
-          </div>
-        </Container>
-      </section>
+      <FaqSection title={<>Cloud <span className="accent-word">FAQ.</span></>} faqs={cloudFaqs} />
 
       <CtaBanner
         title={<>Let&rsquo;s get you online.</>}

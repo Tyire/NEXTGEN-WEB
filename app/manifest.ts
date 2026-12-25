@@ -5,7 +5,7 @@ export const dynamic = "force-static";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: `${site.name} — Fiber, VoIP & Metro Ethernet`,
+    name: `${site.name} — Fibre, VoIP & Metro Ethernet`,
     short_name: site.shortName,
     description: site.description,
     start_url: "/",

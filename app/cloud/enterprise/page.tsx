@@ -12,7 +12,6 @@ export default function CloudEnterprisePage() {
   return (
     <CloudProductPage
       slug="enterprise"
-      heroGhost="ENTERPRISE"
       heroTitle={
         <>
           Your data,

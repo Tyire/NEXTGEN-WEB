@@ -95,7 +95,7 @@ export function CoverageChecker() {
                 </strong>
               </span>
               {estate.firstMonthFree && (
-                <span className="rounded-full bg-[var(--accent)] px-3 py-1 text-[0.6rem] font-semibold uppercase tracking-[0.14em] text-black">
+                <span className="rounded-full bg-[var(--accent)] px-3 py-1 text-[0.75rem] font-semibold uppercase tracking-[0.14em] text-black">
                   1st month free
                 </span>
               )}
