@@ -4,7 +4,7 @@ import { PageHero } from "@/components/sections/PageHero";
 import { IconGrid, PhotoPoints, type Point } from "@/components/sections/Points";
 import { CtaBanner } from "@/components/sections/CtaBanner";
 import { BreadcrumbJsonLd } from "@/components/JsonLd";
-import { site, trustStats, purpose } from "@/lib/site";
+import { trustStats, purpose } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "About NextGen Telecoms — The NextGen Telecom Company",

@@ -170,7 +170,7 @@ export const speedTiers = [
   },
   {
     name: "Carrier STM",
-    speed: "Up to 2.5 Gbps (STM-16)",
+    speed: "Up to 2.5 Gbps",
     use: "Carriers, data centres, large campuses",
     tier: "business",
     detail:

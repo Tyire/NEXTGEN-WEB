@@ -115,7 +115,7 @@ export default function CareersPage() {
               <p className="eyebrow mb-2">Apply now</p>
               <h2 className="display mb-1 text-2xl font-bold md:text-3xl">Reach out to us</h2>
               <p className="mb-8 text-sm leading-relaxed text-[var(--color-fg-muted)]">
-                Tell us who you are and what role you're interested in. We read every application and
+                Tell us who you are and what role you&rsquo;re interested in. We read every application and
                 respond to everyone who applies.
               </p>
               <LeadForm

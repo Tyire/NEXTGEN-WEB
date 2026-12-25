@@ -130,6 +130,8 @@ a, button, [role="button"], select, summary, label {
   line-height: 1.06;
   text-wrap: balance;
 }
+/* text-wrap above also resets white-space, so restore the utility. */
+.whitespace-nowrap { white-space: nowrap; }
 /* Calm, zoomed-out scale (Modish #6 — "the way Mo'Afrique looks zoomed out").
    One place caps every heading, whatever size utility the markup carries. */
 h1.display { font-size: clamp(2.35rem, 1.55rem + 3.4vw, 4rem); line-height: 1.04; }
