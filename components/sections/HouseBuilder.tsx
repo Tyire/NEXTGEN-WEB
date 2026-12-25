@@ -18,7 +18,7 @@ const ACTIVITIES: { id: RoomId; label: string; mbps: number }[] = [
   { id: "call", label: "Work call", mbps: 4 },
   { id: "study", label: "Online class", mbps: 4 },
   { id: "phone", label: "Phones", mbps: 5 },
-  { id: "game", label: "Online game", mbps: 6 },
+  { id: "game", label: "Gaming", mbps: 6 },
   { id: "cctv", label: "CCTV", mbps: 4 },
 ];
 const DEMO: RoomId[] = ["film", "phone", "study", "call"];

@@ -101,6 +101,7 @@ export function HouseScene({ on, onToggle }: { on: RoomId[]; onToggle: (id: Room
 
   return (
     <svg viewBox="0 0 720 520" className="hb-svg" aria-hidden="true" focusable="false">
+      <defs><linearGradient id="hb-road" x1="-40" x2="60" y1="0" y2="0" gradientUnits="userSpaceOnUse"><stop stopColor="#1c0a20" stopOpacity="0" /><stop offset="1" stopColor="#1c0a20" /></linearGradient></defs>
       {/* sky */}
       <g fill="#fff"><circle cx="90" cy="70" r="1.6" /><circle cx="210" cy="34" r="1.3" /><circle cx="330" cy="58" r="1.6" /><circle cx="520" cy="30" r="1.3" /><circle cx="690" cy="96" r="1.6" /><circle cx="455" cy="70" r="1.2" /></g>
       <circle cx="630" cy="66" r="25" fill="#ffe2b0" />
@@ -119,7 +120,7 @@ export function HouseScene({ on, onToggle }: { on: RoomId[]; onToggle: (id: Room
       <path d="M126 156L380 72l254 84z" fill="#c23a1c" /><path d="M126 156L380 72l254 84v9H126z" fill="none" stroke="#ff8a4c" strokeWidth="3" strokeLinejoin="round" />
       <rect x="150" y="156" width="460" height="324" fill="#fff3e6" />
       <rect x="150" y="305" width="460" height="17" fill="#f3d9bd" />
-      <rect x="0" y="478" width="720" height="42" fill="#1c0a20" /><path d="M0 500h720" stroke="#ffbf63" strokeOpacity="0.4" strokeWidth="2.5" strokeDasharray="26 20" />
+      <path d="M720 480v-84h70v-40h64v66h90v-38h70v96z" fill="#2a1030" /><rect x="-40" y="478" width="1500" height="42" fill="url(#hb-road)" /><path d="M20 500h1440" stroke="#ffbf63" strokeOpacity="0.4" strokeWidth="2.5" strokeDasharray="26 20" />
 
       {(Object.keys(ROOMS) as (keyof typeof ROOMS)[]).map((id) => {
         const r = ROOMS[id];

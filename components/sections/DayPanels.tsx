@@ -40,7 +40,7 @@ const panels: Panel[] = [
  */
 export function DayPanels() {
   return (
-    <section className="relative overflow-hidden pb-20 md:pb-28" aria-labelledby="day-title">
+    <section className="relative overflow-hidden py-16 md:py-24" aria-labelledby="day-title">
       <Container>
         <div className="flex flex-wrap items-end justify-between gap-6">
           <SectionHead

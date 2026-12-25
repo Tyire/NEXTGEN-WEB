@@ -19,10 +19,10 @@
 h2.display.hb-title { font-size: clamp(2.5rem, 1.5rem + 4vw, 4.25rem); line-height: 1.02; }
 .hb-scene { position: relative; margin-inline: -1.25rem; }
 .hb-scene::before {
-  content: ""; position: absolute; inset: -30% -40% -20%; pointer-events: none;
-  background: radial-gradient(50% 46% at 50% 74%, rgba(255, 107, 44, 0.75), rgba(224, 54, 143, 0.4) 48%, transparent 100%);
+  content: ""; position: absolute; inset: -20% -35%; pointer-events: none;
+  background: radial-gradient(50% 42% at 50% 58%, rgba(255, 107, 44, 0.75), rgba(224, 54, 143, 0.4) 48%, transparent 100%);
 }
-.hb-svg { position: relative; display: block; width: 100%; height: auto; }
+.hb-svg { position: relative; overflow: visible; display: block; width: 100%; height: auto; }
 .hb-panel { position: relative; }
 .hb-chips { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
 .hb-chip {
