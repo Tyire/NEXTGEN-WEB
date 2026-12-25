@@ -37,12 +37,12 @@ export const site = {
 } as const;
 
 export const nav = [
+  { label: "About", href: "/about" },
   { label: "Fibre Internet", href: "/connectivity" },
   { label: "Voice", href: "/voice" },
   { label: "Enterprise", href: "/enterprise" },
   { label: "Cloud", href: "/cloud" },
   { label: "Plans", href: "/plans" },
-  { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
 ] as const;
 
