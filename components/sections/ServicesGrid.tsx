@@ -79,7 +79,7 @@ export function ServicesGrid() {
             <p className="mt-3 flex-1 text-sm leading-relaxed text-[var(--color-fg-muted)]">{s.short}</p>
             <div className="mt-6 flex items-end justify-between gap-4 border-t border-[var(--color-hairline)] pt-5">
               <p>
-                <span className="display text-2xl font-extrabold text-[var(--color-brand-orange)]">{s.stat.value}</span>
+                <span className="display whitespace-nowrap text-2xl font-extrabold text-[var(--color-brand-orange)]">{s.stat.value}</span>
                 <span className="ml-2 text-xs uppercase tracking-wider text-[var(--color-fg-faint)]">{s.stat.label}</span>
               </p>
               <span aria-hidden="true" className="text-[var(--color-brand-orange)] transition-transform duration-300 group-hover:translate-x-1">

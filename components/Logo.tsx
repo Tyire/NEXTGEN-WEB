@@ -3,7 +3,7 @@ import { site } from "@/lib/site";
 
 /** Isolated icon mark (transparent, works on any surface). */
 export function LogoIcon({ className = "h-9 w-9" }: { className?: string }) {
-  return <img src="/brand/logo-icon.png" alt={site.name} width={286} height={280} className={className} />;
+  return <img src="/brand/logo-icon.webp" alt={site.name} width={286} height={280} className={className} />;
 }
 
 /**
@@ -29,7 +29,7 @@ export function Logo({
     <>
       {/* black wordmark — light theme, only when not forcing white */}
       <img
-        src="/brand/logo-full.png"
+        src="/brand/logo-full.webp"
         alt={`${site.name} logo`}
         width={1119}
         height={280}
@@ -37,7 +37,7 @@ export function Logo({
       />
       {/* white wordmark — dark theme, or when forcing white over the hero */}
       <img
-        src="/brand/logo-full-dark.png"
+        src="/brand/logo-full-dark.webp"
         alt={`${site.name} logo`}
         width={1119}
         height={280}

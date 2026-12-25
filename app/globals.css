@@ -423,8 +423,8 @@ html[data-at-top] .nav-bar {
   --color-hairline: rgba(255, 255, 255, 0.22);
   --color-surface: rgba(255, 255, 255, 0.08);
 }
-html[data-at-top]:not([data-theme="dark"]) .nav-bar img[src="/brand/logo-full.png"] { display: none; }
-html[data-at-top]:not([data-theme="dark"]) .nav-bar img[src="/brand/logo-full-dark.png"] { display: block; }
+html[data-at-top]:not([data-theme="dark"]) .nav-bar img[src="/brand/logo-full.webp"] { display: none; }
+html[data-at-top]:not([data-theme="dark"]) .nav-bar img[src="/brand/logo-full-dark.webp"] { display: block; }
 /* Active nav link: a small accent dot under it. */
 .nav-link { position: relative; }
 .nav-link[data-active]::after {
@@ -477,8 +477,8 @@ html[data-header-tucked]:not([data-menu-open]) .site-header { transform: transla
 /* Menu open: the pill goes clear over the black sheet so the X sits on it. */
 html[data-menu-open] .site-pill { background: transparent; border-color: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; }
 html[data-menu-open] .nav-bar { --color-fg: #ffffff; --color-fg-muted: rgba(255, 255, 255, 0.78); --color-hairline: rgba(255, 255, 255, 0.22); }
-html[data-menu-open]:not([data-theme="dark"]) .nav-bar img[src="/brand/logo-full.png"] { display: none; }
-html[data-menu-open]:not([data-theme="dark"]) .nav-bar img[src="/brand/logo-full-dark.png"] { display: block; }
+html[data-menu-open]:not([data-theme="dark"]) .nav-bar img[src="/brand/logo-full.webp"] { display: none; }
+html[data-menu-open]:not([data-theme="dark"]) .nav-bar img[src="/brand/logo-full-dark.webp"] { display: block; }
 
 /* Rising glow (library #15): the accent's one ambient appearance, at the
    foot of a true-black band. */

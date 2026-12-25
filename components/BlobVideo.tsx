@@ -50,7 +50,7 @@ export function BlobVideo({
       if (w.requestIdleCallback) w.requestIdleCallback(cb, { timeout: 1200 });
       else setTimeout(cb, 250);
     };
-    idle(() => {
+    const load = () => idle(() => {
       if (cancelled) return;
       fetch(chosen)
         .then((r) => r.blob())
@@ -64,9 +64,21 @@ export function BlobVideo({
         })
         .catch(() => {});
     });
+    // Only fetch when the clip is close: a video far down the page must not
+    // compete with the photos above it.
+    const near = new IntersectionObserver(
+      ([e]) => {
+        if (!e.isIntersecting) return;
+        near.disconnect();
+        load();
+      },
+      { rootMargin: "500px 0px" },
+    );
+    if (ref.current) near.observe(ref.current);
 
     return () => {
       cancelled = true;
+      near.disconnect();
       if (objectUrl.current) {
         URL.revokeObjectURL(objectUrl.current);
         objectUrl.current = null;

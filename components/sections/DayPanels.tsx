@@ -24,7 +24,7 @@ const panels: Panel[] = [
   {
     id: "match", photo: "life-cheer", position: "50% 40%", when: "8pm", title: "Match night", planId: "prepaid-50",
     alt: "An older man on his sofa raising both arms in celebration.",
-    body: "See the goal when it happens, in 4K, before the street starts to shout.",
+    body: "The match in 4K on the big screen, with room left for every phone in the house.",
   },
   {
     id: "play", photo: "life-game", position: "30% 30%", when: "11pm", title: "One more game", planId: "prepaid-50",
