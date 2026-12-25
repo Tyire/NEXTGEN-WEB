@@ -507,8 +507,8 @@ html.js .footer-word:not(.is-in) span { transform: translateY(108%); opacity: 0;
 }
 
 /* The action bar steps aside while the phone menu is open. */
-.action-bar { transition: transform 0.25s var(--ease-out), opacity 0.2s ease; }
-html[data-menu-open] .action-bar { transform: translateY(120%); opacity: 0; }
+.action-bar { transition: visibility 0.2s; }
+html[data-menu-open] .action-bar { visibility: hidden; }
 
 /* ── Scroll progress — a 2px accent hairline ────────────────────────── */
 .progress-beam {

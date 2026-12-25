@@ -2,10 +2,12 @@
 
 // Quick-action dock, the house pattern from HGA (action-dock.tsx), Modish and
 // Mo'Afrique. After Aceternity's "Floating Dock" (21st.dev): on wide screens the
-// icons grow as the pointer nears them, macOS style; phones get a compact
-// five-icon bar. It rises only after the hero has scrolled away, steps aside at
-// the footer and while the phone menu is open, and shows labels on hover and
-// keyboard focus. Replaces the old WhatsApp + "Check coverage" phone bar.
+// icons grow a little as the pointer nears them; phones get a compact four-icon
+// bar (the header already holds Login). It rises only after the hero has
+// scrolled away, steps aside at the footer and while the phone menu is open.
+// The chevron, or a swipe down, tucks it behind a small tab for the rest of the
+// visit (library #18). A back-to-top button sits in the corner beside it; the
+// footer has its own, so both step aside there.
 import { useEffect, useRef, useState } from "react";
 import {
   AnimatePresence,
@@ -15,6 +17,7 @@ import {
   useSpring,
   useTransform,
   type MotionValue,
+  type PanInfo,
 } from "motion/react";
 import { site, waLink } from "@/lib/site";
 
@@ -74,8 +77,18 @@ const ITEMS: Item[] = [
   { title: "Customer login", href: site.selfcare.login, icon: I.login, newTab: true },
 ];
 
-// The phone bar: five actions that fit a 360px screen with room to tap.
-const MOBILE_ITEMS: Item[] = [ITEMS[0], ITEMS[1], ITEMS[4], ITEMS[5], ITEMS[6]];
+const MOBILE_ITEMS: Item[] = [ITEMS[0], ITEMS[1], ITEMS[4], ITEMS[5]];
+
+const HIDE_KEY = "ng-dock-hidden";
+const SHADOW = "shadow-[0_10px_28px_-16px_rgb(0_0_0/0.5)]";
+
+function Chevron({ up = false }: { up?: boolean }) {
+  return (
+    <svg viewBox="0 0 24 24" {...stroke} strokeWidth={2} className="size-4" aria-hidden="true">
+      <path d={up ? "m6 15 6-6 6 6" : "m6 9 6 6 6-6"} />
+    </svg>
+  );
+}
 
 const toneClass = (t?: Item["tone"]) =>
   t === "accent" ? "text-[var(--accent)]" : t === "wa" ? "text-[#25d366]" : "text-[var(--color-fg)]";
@@ -92,17 +105,18 @@ function DockIcon({ mouseX, item, reduce }: { mouseX: MotionValue<number>; item:
     return x - b.x - b.width / 2;
   });
   const spring = { mass: 0.1, stiffness: 150, damping: 12 };
-  const size = useSpring(useTransform(distance, [-150, 0, 150], [44, reduce ? 44 : 68, 44]), spring);
-  const iconSize = useSpring(useTransform(distance, [-150, 0, 150], [20, reduce ? 20 : 30, 20]), spring);
+  const size = useSpring(useTransform(distance, [-110, 0, 110], [36, reduce ? 36 : 50, 36]), spring);
+  const iconSize = useSpring(useTransform(distance, [-110, 0, 110], [18, reduce ? 18 : 24, 18]), spring);
 
   return (
     <a
       href={item.href}
       {...linkProps(item)}
       aria-label={item.title}
+      draggable={false}
       onFocus={() => setShow(true)}
       onBlur={() => setShow(false)}
-      className="rounded-full outline-offset-4"
+      className="rounded-full p-1"
     >
       <motion.span
         ref={ref}
@@ -135,6 +149,11 @@ export function ActionDock() {
   const reduce = !!useReducedMotion();
   const mouseX = useMotionValue(Infinity);
   const [visible, setVisible] = useState(false);
+  const [farDown, setFarDown] = useState(false);
+  const [hidden, setHidden] = useState(false);
+  const moveFocus = useRef(false);
+  const dragged = useRef(false);
+  const touchY = useRef(0);
 
   useEffect(() => {
     let raf = 0;
@@ -146,76 +165,195 @@ export function ActionDock() {
       const story = document.querySelector("[data-hero-story]");
       const r = story?.getBoundingClientRect();
       const inStory = r ? r.top < window.innerHeight * 0.4 && r.bottom > window.innerHeight * 0.6 : false;
-      setVisible(window.scrollY > window.innerHeight * 0.75 && !nearFooter && !inStory);
+      const clear = !nearFooter && !inStory;
+      setVisible(window.scrollY > window.innerHeight * 0.75 && clear);
+      setFarDown(window.scrollY > window.innerHeight * 1.5 && clear);
     };
     const on = () => {
       if (!raf) raf = requestAnimationFrame(check);
     };
-    check();
+    // Read the visitor's choice after hydration, before the dock first rises.
+    const first = requestAnimationFrame(() => {
+      try {
+        setHidden(sessionStorage.getItem(HIDE_KEY) === "1");
+      } catch {}
+      check();
+    });
     window.addEventListener("scroll", on, { passive: true });
     window.addEventListener("resize", on);
     return () => {
       window.removeEventListener("scroll", on);
       window.removeEventListener("resize", on);
+      cancelAnimationFrame(first);
       if (raf) cancelAnimationFrame(raf);
     };
   }, []);
 
+  // Keyboard users keep their place: focus follows from chevron to tab and back.
+  useEffect(() => {
+    if (!moveFocus.current) return;
+    moveFocus.current = false;
+    const next = [...document.querySelectorAll<HTMLElement>(`[data-dock="${hidden ? "show" : "hide"}"]`)].find(
+      (el) => el.offsetWidth > 0,
+    );
+    next?.focus({ preventScroll: true });
+  }, [hidden]);
+
+  const tuck = (value: boolean, viaButton = false) => {
+    moveFocus.current = viaButton;
+    mouseX.set(Infinity);
+    setHidden(value);
+    try {
+      sessionStorage.setItem(HIDE_KEY, value ? "1" : "0");
+    } catch {}
+  };
+
+  const slide = {
+    initial: reduce ? { opacity: 0 } : { y: 80, opacity: 0 },
+    animate: { y: 0, opacity: 1 },
+    exit: reduce ? { opacity: 0 } : { y: 80, opacity: 0 },
+    transition: { type: "spring", stiffness: 180, damping: 24 },
+  } as const;
+
+  // Swipe down to tuck. A drag must not also open the link under the finger.
+  const swipe = {
+    drag: "y",
+    dragConstraints: { top: 0, bottom: 0 },
+    dragElastic: { top: 0, bottom: 0.7 },
+    onDragStart: () => {
+      dragged.current = true;
+    },
+    onDragEnd: (_: unknown, info: PanInfo) => {
+      if (info.offset.y > 22 || info.velocity.y > 350) tuck(true);
+      setTimeout(() => {
+        dragged.current = false;
+      }, 80);
+    },
+    onClickCapture: (e: React.MouseEvent) => {
+      if (!dragged.current) return;
+      e.preventDefault();
+      e.stopPropagation();
+    },
+  } as const;
+
+  const hideButton = (
+    <button
+      type="button"
+      data-dock="hide"
+      onClick={() => tuck(true, true)}
+      aria-label="Hide quick actions"
+      title="Hide quick actions"
+      className="grid size-11 cursor-pointer place-items-center rounded-full text-[var(--color-fg-muted)] transition-colors hover:text-[var(--color-fg)]"
+    >
+      <Chevron />
+    </button>
+  );
+
   return (
     <>
-      {/* Phones and small tablets: five actions, thumb reach. */}
       <AnimatePresence>
-        {visible ? (
+        {/* Phones: four actions and the chevron, thumb reach. */}
+        {visible && !hidden ? (
           <motion.nav
+            key="phone"
             aria-label="Quick actions"
-            initial={reduce ? { opacity: 0 } : { y: 90, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            exit={reduce ? { opacity: 0 } : { y: 90, opacity: 0 }}
-            transition={{ type: "spring", stiffness: 170, damping: 22 }}
-            className="action-bar fixed inset-x-0 bottom-0 z-40 flex justify-center px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] md:hidden"
-          >
-            <ul className="site-pill flex items-center gap-1.5 rounded-[1.6rem] p-1.5 shadow-[0_16px_40px_-18px_rgb(0_0_0/0.55)]">
-              {MOBILE_ITEMS.map((item) => (
-                <li key={item.title}>
-                  <a
-                    href={item.href}
-                    {...linkProps(item)}
-                    aria-label={item.title}
-                    title={item.title}
-                    className={`grid size-12 place-items-center rounded-full transition-[background-color,transform] duration-150 active:scale-90 active:bg-[var(--color-surface-2)] ${toneClass(item.tone)}`}
-                  >
-                    <span className="block size-5" aria-hidden>
-                      {item.icon}
-                    </span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </motion.nav>
-        ) : null}
-      </AnimatePresence>
-
-      {/* Wide screens: the magnifying dock. */}
-      <AnimatePresence>
-        {visible ? (
-          <motion.nav
-            aria-label="Quick actions"
-            initial={reduce ? { opacity: 0 } : { y: 80, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            exit={reduce ? { opacity: 0 } : { y: 80, opacity: 0 }}
-            transition={{ type: "spring", stiffness: 160, damping: 20 }}
-            className="action-bar pointer-events-none fixed inset-x-0 bottom-5 z-40 hidden justify-center md:flex"
+            {...slide}
+            className="action-bar pointer-events-none fixed inset-x-0 bottom-0 z-40 flex justify-center px-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] max-[359px]:justify-start md:hidden"
           >
             <motion.div
+              {...swipe}
+              className={`site-pill pointer-events-auto flex items-center rounded-full px-1 ${SHADOW}`}
+            >
+              <ul className="flex items-center">
+                {MOBILE_ITEMS.map((item) => (
+                  <li key={item.title}>
+                    <a
+                      href={item.href}
+                      {...linkProps(item)}
+                      draggable={false}
+                      aria-label={item.title}
+                      title={item.title}
+                      className={`grid size-11 place-items-center rounded-full transition-[background-color,transform] duration-150 active:scale-90 active:bg-[var(--color-surface-2)] ${toneClass(item.tone)}`}
+                    >
+                      <span className="block size-[1.125rem]" aria-hidden>
+                        {item.icon}
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+              {hideButton}
+            </motion.div>
+          </motion.nav>
+        ) : null}
+
+        {/* Tablets and up: the magnifying dock. */}
+        {visible && !hidden ? (
+          <motion.nav
+            key="wide"
+            aria-label="Quick actions"
+            {...slide}
+            className="action-bar pointer-events-none fixed inset-x-0 bottom-3 z-40 hidden justify-center md:flex"
+          >
+            <motion.div
+              {...swipe}
               onMouseMove={(e) => mouseX.set(e.clientX)}
               onMouseLeave={() => mouseX.set(Infinity)}
-              className="site-pill pointer-events-auto flex h-[4.1rem] items-end gap-3 rounded-[1.6rem] px-3 pb-2.5 shadow-[0_16px_40px_-18px_rgb(0_0_0/0.5)]"
+              className={`site-pill pointer-events-auto flex h-[3.125rem] items-end rounded-full px-1.5 pb-0.5 ${SHADOW}`}
             >
               {ITEMS.map((item) => (
                 <DockIcon key={item.title} mouseX={mouseX} item={item} reduce={reduce} />
               ))}
+              {hideButton}
             </motion.div>
           </motion.nav>
+        ) : null}
+
+        {/* Tucked: a slim tab on the bottom edge brings it back (tap or swipe up). */}
+        {visible && hidden ? (
+          <motion.div
+            key="tab"
+            {...slide}
+            className="action-bar pointer-events-none fixed inset-x-0 bottom-0 z-40 flex justify-center pb-[env(safe-area-inset-bottom)]"
+          >
+            <button
+              type="button"
+              data-dock="show"
+              onClick={() => tuck(false, true)}
+              onTouchStart={(e) => {
+                touchY.current = e.touches[0].clientY;
+              }}
+              onTouchEnd={(e) => {
+                if (touchY.current - e.changedTouches[0].clientY > 14) tuck(false);
+              }}
+              aria-label="Show quick actions"
+              title="Show quick actions"
+              className="pointer-events-auto flex h-11 w-16 cursor-pointer touch-none items-end justify-center text-[var(--color-fg)]"
+            >
+              <span className={`site-pill grid h-6 w-14 place-items-center rounded-t-xl ${SHADOW}`}>
+                <Chevron up />
+              </span>
+            </button>
+          </motion.div>
+        ) : null}
+
+        {farDown ? (
+          <motion.div
+            key="top"
+            {...slide}
+            className="action-bar fixed bottom-0 right-2 z-40 pb-[max(0.5rem,env(safe-area-inset-bottom))] md:right-4 md:pb-3"
+          >
+            <a
+              href="#top"
+              aria-label="Back to top"
+              title="Back to top"
+              className={`site-pill grid size-11 place-items-center rounded-full text-[var(--color-fg)] transition-colors hover:text-[var(--accent)] ${SHADOW}`}
+            >
+              <svg viewBox="0 0 24 24" {...stroke} strokeWidth={2} className="size-[1.125rem]" aria-hidden="true">
+                <path d="M12 19V5.5M6 11l6-6 6 6" />
+              </svg>
+            </a>
+          </motion.div>
         ) : null}
       </AnimatePresence>
     </>

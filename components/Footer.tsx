@@ -108,7 +108,7 @@ export function Footer() {
           <p>
             © {year} {site.legalName}, {site.address.region}, Nigeria
           </p>
-          <a href="#top" className="inline-flex min-h-11 items-center font-semibold hover:text-[var(--color-fg)]">
+          <a href="#top" className="inline-flex min-h-11 items-center rounded-full border border-[var(--color-hairline)] px-4 font-semibold text-[var(--color-fg)] transition-colors hover:border-[var(--color-brand-orange)]">
             Back to top ↑
           </a>
         </div>
