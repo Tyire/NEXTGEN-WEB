@@ -49,7 +49,7 @@ export function CloudProductPage({
       <FaqJsonLd faqs={faqs} />
 
       <PageHero
-        eyebrow={`${product.eyebrow}${product.comingSoon && product.eyebrow !== "Coming soon" ? " · Coming soon" : ""}`}
+        eyebrow={`${product.eyebrow}${product.comingSoon ? " · Coming soon" : ""}`}
         title={heroTitle}
         lede={product.short}
         image={photo.id}

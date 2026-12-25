@@ -12,7 +12,7 @@ const SITES = [
 
 /** A small, honest preview of the AI builder: four ready examples, no live AI. */
 export function SiteBuilderDemo() {
-  const [i, setI] = useState(0);
+  const [i, setI] = useState(1);
   const s = SITES[i];
   return (
     <div className="sbd">

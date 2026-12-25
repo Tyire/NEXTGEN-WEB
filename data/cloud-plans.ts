@@ -71,7 +71,8 @@ const products: CloudProduct[] = [
   },
   {
     slug: "wordpress",
-    href: "/cloud/wordpress",
+    // Not "/cloud/wordpress": the probe guard returns 404 for that segment.
+    href: "/cloud/wordpress-hosting",
     eyebrow: "WordPress hosting",
     name: "WordPress",
     short: "WordPress installed, secured and backed up for you, on our own network in Lagos.",
@@ -179,7 +180,7 @@ const products: CloudProduct[] = [
   {
     slug: "ai-builder",
     href: "/cloud/ai-builder",
-    eyebrow: "Coming soon",
+    eyebrow: "AI website builder",
     name: "AI Site Builder",
     short: "Answer a few questions on WhatsApp and get a site built for you — free to build, pay to publish.",
     benefit: "No drag-and-drop editor to learn. You talk, it builds.",
@@ -189,7 +190,7 @@ const products: CloudProduct[] = [
   {
     slug: "seo-scan",
     href: "/cloud/seo-scan",
-    eyebrow: "Coming soon",
+    eyebrow: "SEO tool",
     name: "SEO Analyzer",
     short: "A free scan of your site, plus a plain-English list of what to fix.",
     benefit: "No jargon — just what's wrong and what to do about it.",

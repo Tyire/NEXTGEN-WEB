@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   title: "WordPress Hosting in Nigeria — Coming Soon on NextGen Cloud",
   description:
     "WordPress hosting on NextGen's own network in Lagos. Installed, secured and backed up for you, with mailboxes included. Coming soon. Join the list.",
-  alternates: { canonical: "/cloud/wordpress" },
+  alternates: { canonical: "/cloud/wordpress-hosting" },
 };
 
 const features = [

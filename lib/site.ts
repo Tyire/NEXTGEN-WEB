@@ -51,7 +51,7 @@ export const nav = [
 export const cloudRoutes = [
   "/cloud",
   "/cloud/hosting",
-  "/cloud/wordpress",
+  "/cloud/wordpress-hosting",
   "/cloud/domains",
   "/cloud/email",
   "/cloud/vps",
