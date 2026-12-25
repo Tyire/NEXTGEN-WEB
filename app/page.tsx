@@ -9,7 +9,6 @@ import { ServicesGrid } from "@/components/sections/ServicesGrid";
 import { StatsBand } from "@/components/sections/StatsBand";
 import { FiberVsWireless } from "@/components/sections/FiberVsWireless";
 import { CtaBanner } from "@/components/sections/CtaBanner";
-import { Testimonials } from "@/components/sections/Testimonials";
 import { CoverageChecker } from "@/components/CoverageChecker";
 import { purpose } from "@/lib/site";
 
@@ -212,7 +211,6 @@ export default function Home() {
         </Container>
       </section>
 
-      <Testimonials />
       <CtaBanner media={<PhotoDrift />} />
     </>
   );
