@@ -4,6 +4,7 @@ import { CloudPricingTable } from "@/components/sections/CloudPricingTable";
 import { CtaBanner } from "@/components/sections/CtaBanner";
 import { CloudWaitlistForm } from "@/components/CloudWaitlistForm";
 import { BreadcrumbJsonLd, FaqJsonLd, CloudServiceJsonLd, CloudOfferCatalogJsonLd } from "@/components/JsonLd";
+import { CloudSoon } from "@/components/sections/CloudSoon";
 import { Chips } from "@/components/sections/Points";
 import { FaqSection } from "@/components/sections/Faq";
 import { cloudProducts } from "@/data/cloud-plans";
@@ -48,7 +49,7 @@ export function CloudProductPage({
       <FaqJsonLd faqs={faqs} />
 
       <PageHero
-        eyebrow={`NextGen Cloud · ${product.eyebrow}`}
+        eyebrow={`${product.eyebrow}${product.comingSoon && product.eyebrow !== "Coming soon" ? " · Coming soon" : ""}`}
         title={heroTitle}
         lede={product.short}
         image={photo.id}
@@ -62,6 +63,7 @@ export function CloudProductPage({
           {product.comingSoon ? "Join the waitlist" : "Talk to sales"}
         </a>
       </PageHero>
+      {product.comingSoon && <CloudSoon />}
 
       <section className="relative overflow-hidden py-14 md:py-24">
         <Container className="grid gap-8 lg:grid-cols-[1.35fr_1fr] lg:items-center lg:gap-16">
@@ -76,7 +78,7 @@ export function CloudProductPage({
 
       <section className="wash relative overflow-hidden py-14 md:py-24" id="plans">
         <Container>
-          <SectionHead eyebrow="Plans" title={<>Pick a plan.</>} lede={product.comingSoon ? "These are the prices we plan to launch with. Join the waitlist to be first." : "Naira billing, no dollar-card limits."} />
+          <SectionHead eyebrow="Plans" title={product.comingSoon ? <>What we plan to offer.</> : <>Pick a plan.</>} lede={product.comingSoon ? "These are the plans we want to launch with. Join the list to be first." : "Naira billing, no dollar-card limits."} />
           <div className="mt-8 md:mt-12">
             <CloudPricingTable product={product} />
           </div>

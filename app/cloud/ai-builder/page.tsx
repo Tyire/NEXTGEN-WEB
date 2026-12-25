@@ -23,7 +23,7 @@ export default function CloudAiBuilderPage() {
       whoFor={["Small businesses", "First-time site owners", "Side hustles"]}
       detail="Answer a few questions on WhatsApp about your business and get a site built for you — no drag-and-drop editor, no blank-page panic. It's free to build; you only pay when you publish, and publishing includes hosting."
       faqs={[
-        { q: "When does this launch?", a: "It's not live yet. Join the waitlist and we'll let you know as soon as the pilot opens." },
+        { q: "When does this launch?", a: "It's not live yet. Join the waitlist and we'll let you know as soon as it opens." },
         { q: "Do I need to know anything technical?", a: "No — the whole point is that you describe your business in plain language and the site gets built for you." },
       ]}
       ctaTitle={
@@ -33,7 +33,7 @@ export default function CloudAiBuilderPage() {
           try it.
         </>
       }
-      ctaLede="Join the waitlist and we'll reach out when the pilot opens."
+      ctaLede="Join the waitlist and we'll reach out when it opens."
     />
   );
 }

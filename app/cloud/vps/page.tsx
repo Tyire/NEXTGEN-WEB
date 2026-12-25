@@ -6,7 +6,7 @@ import { Container, SectionHead } from "@/components/ui";
 import { vpsMarket } from "@/data/cloud-plans";
 
 export const metadata: Metadata = {
-  title: "VPS Lagos — Naira-Billed Virtual Servers on NextGen Cloud",
+  title: "VPS in Lagos, Billed in Naira — Coming Soon",
   description:
     "Lagos virtual private servers from ₦14,000 a month, billed in Naira and IXPN-peered on NextGen's own network. Full root access, managed add-on available.",
   alternates: { canonical: "/cloud/vps" },
@@ -17,7 +17,7 @@ const ngn = (n: number) => `₦${new Intl.NumberFormat("en-NG").format(n)}`;
 const features = [
   { t: "Full root access", d: "A real virtual server, not shared hosting. SSH in and install what you need." },
   { t: "Hosted in Lagos", d: "Your server sits on NextGen's own network, peered at IXPN. Local users get low latency." },
-  { t: "Billed in Naira", d: "Pay by transfer or a Naira card. No dollar-card limits, no exchange-rate surprises." },
+  { t: "Billed in Naira", d: "Pay by transfer or a Naira card. Your price does not move with the dollar." },
   { t: "Data stays in Nigeria", d: "Keep customer data in the country, with the NDPA in mind." },
   { t: "Scale up later", d: "Move to a larger size as you grow. No new sign-up and no migration project." },
   { t: "Managed if you want it", d: "Add our team for patching, monitoring and incident response, for ₦15,000 a month." },
@@ -36,7 +36,7 @@ export default function CloudVpsPage() {
       }
       benefitTitle={<>Yours to <span className="text-[var(--color-brand-orange)]">run.</span></>}
       whoFor={["Developers", "Startups", "Agencies", "Fintechs & data-sensitive apps", "Schools & ERPs"]}
-      detail="Root access on a Lagos virtual server, peered at IXPN on NextGen's own network. You do not need a dollar card, and your data never has to leave Nigeria. Add managed support if you want us to patch and monitor it for you."
+      detail="Root access on a Lagos virtual server, peered at IXPN on NextGen's own network. You pay in Naira, and your data never has to leave Nigeria. Add managed support if you want us to patch and monitor it for you."
       extra={
         <>
           <section className="relative overflow-hidden py-14 md:py-24" id="configure">
@@ -52,7 +52,7 @@ export default function CloudVpsPage() {
               caption="Compared with other Lagos VPS plans"
               head={["Size", "NextGen", "Typical Lagos VPS", "You save"]}
               rows={vpsMarket.map((r) => [r.size, ngn(r.ours), ngn(r.lagos), `${Math.round((1 - r.ours / r.lagos) * 100)}%`])}
-              note="Monthly prices, ex-VAT, collected October 2026 from public price lists. Overseas VPS plans can look cheaper, but need a dollar card, keep data abroad and add latency. NextGen prices are indicative until launch."
+              note="Monthly prices, ex-VAT, collected October 2026 from public price lists. Overseas VPS plans can look cheaper, but they keep your data abroad and your visitors wait longer. NextGen prices are indicative until launch."
             />
           </CloudFeatures>
         </>

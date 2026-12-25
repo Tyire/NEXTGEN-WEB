@@ -1,39 +1,31 @@
 import type { Metadata } from "next";
-import { Arrow, Container, SectionHead } from "@/components/ui";
-import { PageHero } from "@/components/sections/PageHero";
+import "./cloud.css";
+import { Container, SectionHead } from "@/components/ui";
+import { CloudHero } from "@/components/CloudHero";
+import { CloudPlanTabs } from "@/components/CloudPlanTabs";
+import { SiteBuilderDemo } from "@/components/SiteBuilderDemo";
+import { CloudSoon } from "@/components/sections/CloudSoon";
 import { CloudProductGrid } from "@/components/sections/CloudProductGrid";
 import { CloudReasons } from "@/components/sections/CloudReasons";
 import { CloudHowItWorks } from "@/components/sections/CloudHowItWorks";
-import { ParticleField } from "@/components/sections/ParticleField";
 import { FaqSection } from "@/components/sections/Faq";
 import { CtaBanner } from "@/components/sections/CtaBanner";
 import { CloudWaitlistForm } from "@/components/CloudWaitlistForm";
 import { BreadcrumbJsonLd, FaqJsonLd } from "@/components/JsonLd";
-import { cloudComingSoonAddOns } from "@/data/cloud-plans";
+import { CLOUD_LIVE, cloudComingSoonAddOns } from "@/data/cloud-plans";
 
 const cloudFaqs: { q: string; a: string }[] = [
-  {
-    q: "Is NextGen Cloud live yet?",
-    a: "NextGen Cloud is pre-launch. We're onboarding a small pilot group first, with public launch to follow. Join the waitlist and we'll reach out on WhatsApp.",
-  },
-  {
-    q: "Where is it hosted?",
-    a: "On NextGen's own network in Lagos, peered at IXPN. Your data stays in Nigeria and billing is in Naira.",
-  },
-  {
-    q: "Can I bundle this with my internet plan?",
-    a: "Yes — NextGen Cloud is designed to sit on one bill with your existing NextGen business connectivity.",
-  },
-  {
-    q: "How do I pay?",
-    a: "Naira billing via Paystack at launch. No live checkout yet while we're in pilot.",
-  },
+  { q: "Can I buy NextGen Cloud today?", a: "Not yet. We are still building it. Join the list and we will tell you on WhatsApp when it opens." },
+  { q: "I have no website. Where do I start?", a: "Start with the AI website builder, or ask us to build the site for you. Both come with hosting, and we help you to choose a name." },
+  { q: "Where will my website and email be stored?", a: "On NextGen's own servers and network in Nigeria." },
+  { q: "Can I put it on one bill with my internet?", a: "Yes, that is the plan. One company for your internet, your website and your email." },
+  { q: "How will I pay?", a: "In Naira, by card or bank transfer." },
 ];
 
 export const metadata: Metadata = {
-  title: "NextGen Cloud — Hosting, Email, VPS & More, Hosted in Lagos",
+  title: "NextGen Cloud — Domains, Hosting, WordPress, Email & VPS (Coming Soon)",
   description:
-    "Web hosting, business email, Naira-billed VPS, and done-for-you websites — hosted on NextGen's own Lagos network. Pre-launch, pilot onboarding now.",
+    "Domains, web hosting, WordPress, an AI website builder, business email and VPS, hosted in Nigeria on NextGen's own network and billed in Naira. Coming soon.",
   alternates: { canonical: "/cloud" },
 };
 
@@ -43,93 +35,73 @@ export default function CloudPage() {
       <BreadcrumbJsonLd items={[{ name: "Home", href: "/" }, { name: "Cloud", href: "/cloud" }]} />
       <FaqJsonLd faqs={cloudFaqs} />
 
-      <PageHero
-        eyebrow="NextGen Cloud"
-        title={
-          <>
-            Everything your business <span className="text-flow">needs online.</span>
-          </>
-        }
-        lede="Hosting, email, servers and websites that we set up for you. Hosted in Nigeria on our own network and billed in Naira. A small pilot group is onboarding now."
-        ghost="CLOUD"
-        image="life-owner"
-        imageAlt="A tailor in his shop with a tablet in his hands."
-        imagePosition="50% 25%"
-      >
-        <a href="#products" className="group btn btn-accent">
-          See products <Arrow />
-        </a>
-        <a href="#waitlist" className="btn btn-ghost">Join the waitlist</a>
-      </PageHero>
+      <CloudHero />
+      {!CLOUD_LIVE && <CloudSoon />}
 
-      <section className="relative overflow-hidden py-14 md:py-24">
+      <section className="relative py-14 md:py-24" id="plans">
         <Container>
-          <SectionHead
-            eyebrow="Why NextGen Cloud"
-            title={
-              <>
-                Done for you,
-                <br />
-                <span className="text-[var(--color-brand-orange)]">not DIY.</span>
-              </>
-            }
-            lede="Set up over WhatsApp by people you can call — not a dashboard you have to learn."
-          />
+          <SectionHead className="mx-auto text-center [&_.eyebrow]:justify-center [&_p]:mx-auto" eyebrow="Planned prices" title={<>Pick what your business needs.</>} />
+          <div className="mt-8 md:mt-10">
+            <CloudPlanTabs />
+          </div>
+        </Container>
+      </section>
+
+      <section className="sbd-band on-dark relative overflow-hidden py-14 md:py-24">
+        <Container>
+          <SectionHead eyebrow="AI website builder" title={<>Say what you do. <span className="accent-word">Get a website.</span></>} />
           <div className="mt-8 md:mt-12">
-            <CloudReasons />
+            <SiteBuilderDemo />
           </div>
         </Container>
       </section>
 
       <section className="wash relative overflow-hidden py-14 md:py-24" id="products">
         <Container>
-          <SectionHead eyebrow="What we offer" title={<>Pick what you need.</>} lede="Each product has its own plans and detail page." />
+          <SectionHead eyebrow="All products" title={<>Nine ways we can help.</>} lede="Open one to see the plan, the features and the answers to common questions." />
           <div className="mt-8 md:mt-12">
             <CloudProductGrid />
           </div>
-          <p className="sr mt-10 text-sm text-[var(--color-fg-muted)]">
-            Also coming soon: {cloudComingSoonAddOns.join(" · ")}.
-          </p>
+          <p className="sr mt-8 text-sm text-[var(--color-fg-muted)]">Later: {cloudComingSoonAddOns.join(" · ")}.</p>
         </Container>
       </section>
 
       <section className="relative overflow-hidden py-14 md:py-24">
-        {/* Ambient "network" backdrop — fits the connectivity theme, quiet enough not to fight the content above it. */}
-        <ParticleField density={2.5} pull={140} color="var(--color-fg-faint)" className="opacity-50" />
-        <Container className="relative">
-          <SectionHead
-            eyebrow="How it works"
-            title={<>Three steps. No dashboards to learn.</>}
-            lede="Tell us what you need, we configure it, you're online — usually inside 48 hours."
-          />
+        <Container>
+          <SectionHead eyebrow="Why NextGen" title={<>We already run <span className="accent-word">the network.</span></>} lede="Your internet, your website and your email can come from one company, with one bill and one number to call." />
+          <div className="mt-8 md:mt-12">
+            <CloudReasons />
+          </div>
+        </Container>
+      </section>
+
+      <section className="wash relative overflow-hidden py-14 md:py-24">
+        <Container>
+          <SectionHead eyebrow="How it will work" title={<>Three steps. No dashboards to learn.</>} />
           <div className="mt-8 md:mt-12">
             <CloudHowItWorks />
           </div>
         </Container>
       </section>
 
-      <section className="wash relative overflow-hidden py-14 md:py-24" id="waitlist">
+      <section className="relative overflow-hidden py-14 md:py-24" id="waitlist">
         <Container className="max-w-2xl">
-          <SectionHead
-            eyebrow="Join the waitlist"
-            title={<>Be first on NextGen Cloud.</>}
-            lede="We're onboarding a small pilot group now, with public launch to follow. Tell us what you need and we'll reach out."
-          />
-          <div className="sr-pop mt-12">
+          <SectionHead eyebrow="Join the list" title={<>Be first when it opens.</>} lede="Tell us what you need. We will write to you when NextGen Cloud opens." />
+          <div className="sr-pop mt-8 md:mt-12">
             <CloudWaitlistForm />
           </div>
         </Container>
       </section>
 
-      <FaqSection title={<>Cloud <span className="accent-word">FAQ.</span></>} faqs={cloudFaqs} />
+      <FaqSection title={<>Cloud <span className="accent-word">questions.</span></>} faqs={cloudFaqs} />
 
       <CtaBanner
-        title={<>Let&rsquo;s get you online.</>}
-        lede="Join the NextGen Cloud waitlist — we'll reach out on WhatsApp."
+        title={<>Your business, online soon.</>}
+        lede="Join the list and we will tell you when NextGen Cloud opens."
         primaryHref="/cloud#waitlist"
-        primaryLabel="Join the waitlist"
+        primaryLabel="Join the list"
         primaryExternal={false}
-        whatsappText="Hi NextGen, I'd like to know more about NextGen Cloud."
+        whatsappText="Hi NextGen, please tell me when NextGen Cloud opens."
       />
     </>
   );

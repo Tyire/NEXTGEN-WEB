@@ -99,17 +99,17 @@ export function ServicesGrid() {
             <Photo id="life-owner" alt="" position="50% 22%" sizes="(min-width:768px) 288px, 86vw" />
           </div>
           <div className="max-w-2xl md:flex-1">
-            <p className="eyebrow !text-[var(--color-fg-muted)]">New · Pre-launch</p>
+            <p className="eyebrow !text-[var(--color-fg-muted)]">Coming soon</p>
             <h3 className="display mt-3 text-2xl font-bold md:text-3xl">
               NextGen <span className="text-[var(--color-brand-orange)]">Cloud.</span>
             </h3>
             <p className="mt-3 text-sm leading-relaxed text-[var(--color-fg-muted)] md:text-base">
-              Hosting, business email, Naira-billed VPS and done-for-you websites — on our own Lagos
-              network. A small pilot group is onboarding now.
+              Domains, websites, WordPress, business email and servers, from the people who run your
+              internet. Join the list and be first when it opens.
             </p>
           </div>
           <span className="btn btn-ghost shrink-0 self-start md:mr-3 md:self-center">
-            Explore NextGen Cloud <Arrow />
+            See what is coming <Arrow />
           </span>
         </a>
       </li>

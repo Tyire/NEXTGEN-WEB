@@ -10,7 +10,7 @@ export function CloudPricingTable({ product }: { product: CloudProduct }) {
       {PRICING_STATUS === "proposal" && (
         <p className="sr mb-8 inline-flex items-center gap-2.5 rounded-full border border-[var(--color-hairline)] px-4 py-2 text-xs font-medium text-[var(--color-fg-muted)]">
           <span className="live-dot" aria-hidden="true" />
-          Indicative pricing — confirmed at launch
+          {product.comingSoon ? "Planned launch prices. Not on sale yet." : "Indicative pricing, confirmed at launch"}
         </p>
       )}
       <ul className={`grid gap-6 sm:grid-cols-2 ${product.tiers.length === 4 ? "xl:grid-cols-4" : product.tiers.length === 5 ? "sm:max-lg:[&>li:last-child]:col-span-2 lg:grid-cols-6 lg:[&>li]:col-span-2 lg:[&>li:nth-child(n+4)]:col-span-3" : "lg:grid-cols-3"}`}>

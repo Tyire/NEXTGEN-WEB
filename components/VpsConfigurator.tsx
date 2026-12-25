@@ -4,7 +4,7 @@
 // order over WhatsApp with the spec already written. Prices come from
 // data/cloud-plans.ts (proposal pricing until PRICING_STATUS is "live").
 import { useState } from "react";
-import { vpsSizes, VPS_MANAGED_NGN } from "@/data/cloud-plans";
+import { CLOUD_LIVE, vpsSizes, VPS_MANAGED_NGN } from "@/data/cloud-plans";
 import { waLink } from "@/lib/site";
 
 const ngn = (n: number) => `₦${new Intl.NumberFormat("en-NG").format(n)}`;
@@ -97,9 +97,9 @@ export function VpsConfigurator() {
             <span className="display text-5xl tabular-nums leading-none">{ngn(total)}</span>
             <span className="ml-2 text-sm text-white/60">/ month</span>
           </p>
-          <p className="mt-2 text-xs text-white/60">Billed in Naira, ex-VAT. No contract. Indicative pricing, confirmed at launch.</p>
+          <p className="mt-2 text-xs text-white/60">Billed in Naira, ex-VAT. No contract. {CLOUD_LIVE ? "" : "Planned launch price. Not on sale yet."}</p>
           <a href={waLink(msg)} target="_blank" rel="noopener noreferrer" className="btn btn-accent mt-6 w-full">
-            Order this server on WhatsApp
+            {CLOUD_LIVE ? "Order this server on WhatsApp" : "Tell me when it opens"}
           </a>
         </div>
       </div>

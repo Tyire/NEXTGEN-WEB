@@ -6,7 +6,7 @@ import { Container, SectionHead } from "@/components/ui";
 import { emailMarket } from "@/data/cloud-plans";
 
 export const metadata: Metadata = {
-  title: "Business Email Nigeria — ₦600 a Mailbox on NextGen Cloud",
+  title: "Business Email in Nigeria — Coming Soon on NextGen Cloud",
   description:
     "Business email on your own domain from ₦600 a mailbox a month, billed in Naira. 10 GB per mailbox, SPF, DKIM and DMARC set up for you, works in Outlook and on your phone.",
   alternates: { canonical: "/cloud/email" },
@@ -39,7 +39,7 @@ export default function CloudEmailPage() {
         <>
           <section className="relative overflow-hidden py-14 md:py-24" id="calculate">
             <Container>
-              <SectionHead eyebrow="Price your team" title={<>₦600 a mailbox. <span className="accent-word">That is it.</span></>} lede="Move the slider to your team size. You pay in Naira, with no dollar card." />
+              <SectionHead eyebrow="Price your team" title={<>₦600 a mailbox. <span className="accent-word">That is it.</span></>} lede="Move the slider to your team size. You pay in Naira." />
               <div className="sr-pop mt-8 md:mt-12">
                 <MailboxCalculator />
               </div>
@@ -49,7 +49,7 @@ export default function CloudEmailPage() {
             <MarketTable
               caption="How it compares"
               head={["Option", "Per mailbox / month", "Storage", "Naira billing", "Note"]}
-              rows={emailMarket.map((r) => [r.who, r.price, r.storage, r.naira ? "Yes" : "No", r.note])}
+              rows={emailMarket.map((r) => [r.who, r.price, r.storage, r.naira ? "Yes" : "Varies", r.note])}
               note="Monthly prices per mailbox, ex-VAT, collected 2026 from public price lists (≈₦1,380/$ for dollar plans). NextGen prices are indicative until launch."
             />
           </CloudFeatures>

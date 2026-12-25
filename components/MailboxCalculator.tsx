@@ -2,7 +2,7 @@
 
 // How many mailboxes? See the monthly and yearly Naira cost, then order.
 import { useId, useState } from "react";
-import { MAILBOX_NGN } from "@/data/cloud-plans";
+import { CLOUD_LIVE, MAILBOX_NGN } from "@/data/cloud-plans";
 import { waLink } from "@/lib/site";
 
 const ngn = (n: number) => `₦${new Intl.NumberFormat("en-NG").format(n)}`;
@@ -57,9 +57,9 @@ export function MailboxCalculator() {
           </p>
           <p className="mt-2 text-sm text-white/70">{ngn(monthly * 12)} a year · {n} × 10 GB · {ngn(MAILBOX_NGN)} per mailbox</p>
         </div>
-        <p className="text-xs text-white/60">Naira billing, ex-VAT. Hosting plans include 5–15 mailboxes free. Indicative pricing, confirmed at launch.</p>
+        <p className="text-xs text-white/60">Naira billing, ex-VAT. Hosting plans include 5–15 mailboxes free. {CLOUD_LIVE ? "" : "Planned launch price. Not on sale yet."}</p>
         <a href={waLink(msg)} target="_blank" rel="noopener noreferrer" className="btn btn-accent w-full">
-          Set up my email on WhatsApp
+          {CLOUD_LIVE ? "Set up my email on WhatsApp" : "Tell me when it opens"}
         </a>
       </div>
     </div>

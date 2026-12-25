@@ -10,7 +10,7 @@ export function CloudWaitlistForm({ product }: { product?: string }) {
     <LeadForm
       intro="Hi NextGen, I would like to know more about NextGen Cloud."
       subject="NextGen Cloud enquiry"
-      note="NextGen Cloud is in pre-launch. We onboard a small pilot group first and reply on WhatsApp or email."
+      note="NextGen Cloud is not open yet. We will write to you on WhatsApp or email when it is."
     >
       <div className="grid gap-5 sm:grid-cols-2">
         <Field label="Full name" name="name" required autoComplete="name" placeholder="e.g. Ada Obi…" />

@@ -7,6 +7,12 @@
 /** Flip to "live" once NextGen confirms final prices and launch is public. */
 export const PRICING_STATUS: "proposal" | "live" = "proposal";
 
+/**
+ * Owner decision (25 Dec 2026): every Cloud page is advertised as "coming soon"
+ * until the service is built. Set to true to open sales on all Cloud pages.
+ */
+export const CLOUD_LIVE: boolean = false;
+
 export type CloudTier = {
   name: string;
   priceNgn: number | null; // null = custom quote → "Talk to sales"
@@ -26,7 +32,7 @@ export type CloudProduct = {
   tiers: CloudTier[];
 };
 
-export const cloudProducts: CloudProduct[] = [
+const products: CloudProduct[] = [
   {
     slug: "hosting",
     href: "/cloud/hosting",
@@ -61,6 +67,32 @@ export const cloudProducts: CloudProduct[] = [
           "Daily offsite backup",
         ],
       },
+    ],
+  },
+  {
+    slug: "wordpress",
+    href: "/cloud/wordpress",
+    eyebrow: "WordPress hosting",
+    name: "WordPress",
+    short: "WordPress installed, secured and backed up for you, on our own network in Lagos.",
+    benefit: "It costs the same as web hosting. You get WordPress ready to log in to, and people you can call.",
+    // Same prices as web hosting: it runs on the same plans.
+    tiers: [
+      { name: "WordPress Starter", priceNgn: 2500, unit: "/ month", includes: ["1 WordPress site", "10 GB NVMe storage", "5 mailboxes included", "WordPress installed for you", "Daily offsite backup", "Malware scanning"] },
+      { name: "WordPress Business", priceNgn: 5000, unit: "/ month", includes: ["5 WordPress sites", "30 GB NVMe storage", "15 mailboxes included", "Staging site for safe changes", "Firewall", "Daily offsite backup"] },
+    ],
+  },
+  {
+    slug: "domains",
+    href: "/cloud/domains",
+    eyebrow: "Domain names",
+    name: "Domains",
+    short: "Your own name on the internet: .com.ng, .ng, .com and more, registered and looked after for you.",
+    benefit: "We connect the name to your website and email, and we remind you before it needs renewal.",
+    tiers: [
+      { name: ".com.ng", priceNgn: null, unit: "", includes: ["The usual choice for a Nigerian business", "Free with a yearly hosting plan", "Website and email connected for you"] },
+      { name: ".ng", priceNgn: null, unit: "", includes: ["Short and easy to remember", "Known across Nigeria", "Website and email connected for you"] },
+      { name: ".com", priceNgn: null, unit: "", includes: ["Known all over the world", "Good if you sell abroad", "Website and email connected for you"] },
     ],
   },
   {
@@ -106,7 +138,7 @@ export const cloudProducts: CloudProduct[] = [
     href: "/cloud/vps",
     eyebrow: "Custom VPS",
     name: "VPS (Lagos)",
-    short: "A Lagos virtual server billed in Naira — IXPN-peered, no dollar-card limits.",
+    short: "Your own private server in Lagos, billed in Naira.",
     benefit: "Data stays in Nigeria. Add managed support when you don't want to run the box yourself.",
     tiers: [
       { name: "2 GB", priceNgn: 14000, unit: "/ month", includes: ["1 vCPU", "40 GB disk", "Lagos, IXPN-peered"] },
@@ -152,7 +184,7 @@ export const cloudProducts: CloudProduct[] = [
     short: "Answer a few questions on WhatsApp and get a site built for you — free to build, pay to publish.",
     benefit: "No drag-and-drop editor to learn. You talk, it builds.",
     comingSoon: true,
-    tiers: [{ name: "Publish", priceNgn: 4000, unit: "one-off, includes hosting", includes: ["Free to build via WhatsApp questions", "Pay only when you publish"] }],
+    tiers: [{ name: "Publish", priceNgn: 4000, unit: "/ month, includes hosting", includes: ["Free to build via WhatsApp questions", "Pay only when you publish"] }],
   },
   {
     slug: "seo-scan",
@@ -194,10 +226,13 @@ export const vpsMarket = [
 export const emailMarket = [
   { who: "NextGen Business Email", price: "₦600", storage: "10 GB", naira: true, note: "Set up for you, local support" },
   { who: "Typical Naira email host", price: "₦650 – ₦3,141", storage: "5 – 30 GB", naira: true, note: "Often limited accounts on entry plans" },
-  { who: "Global office suites", price: "₦1,650 – ₦11,550", storage: "5 – 30 GB", naira: false, note: "Dollar card needed; price moves with the exchange rate" },
+  { who: "Global office suites", price: "₦1,650 – ₦11,550", storage: "5 – 30 GB", naira: false, note: "Price can move with the exchange rate" },
 ] as const;
 
-export const cloudProductsLive =cloudProducts.filter((p) => !p.comingSoon);
+/** All products, with "coming soon" forced on until CLOUD_LIVE. */
+export const cloudProducts: CloudProduct[] = products.map((p) => ({ ...p, comingSoon: !CLOUD_LIVE || p.comingSoon }));
+
+export const cloudProductsLive = cloudProducts.filter((p) => !p.comingSoon);
 export const cloudProductsComingSoon = cloudProducts.filter((p) => p.comingSoon);
 
 export const cloudReasons = [
@@ -207,7 +242,7 @@ export const cloudReasons = [
   },
   {
     t: "Hosted in Lagos, on our network.",
-    d: "IXPN-peered, billed in Naira — no dollar-card limits, and your data stays in Nigeria.",
+    d: "Your site and mailboxes are stored in Nigeria, close to your customers. You pay in Naira.",
   },
   {
     t: "Security as standard.",
@@ -235,7 +270,6 @@ export const cloudHowItWorks = [
 
 /** Add-ons that exist as a roadmap item only — never show a price or a date. */
 export const cloudComingSoonAddOns = [
-  ".ng domains (NiRA registrar)",
   "WhatsApp business chatbot",
   "Office backup",
   "School portal subscription",
@@ -244,7 +278,7 @@ export const cloudComingSoonAddOns = [
 
 export function formatCloudPrice(t: CloudTier): string {
   if (t.priceNgn === 0) return "Free";
-  if (t.priceNgn == null) return "Talk to sales";
+  if (t.priceNgn == null) return "At launch";
   const amt = new Intl.NumberFormat("en-NG", { maximumFractionDigits: 0 }).format(t.priceNgn);
   return `${t.priceFrom ? "from " : ""}₦${amt}`;
 }
