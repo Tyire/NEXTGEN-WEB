@@ -1,4 +1,4 @@
-import { Container, Button, Arrow, SectionHead } from "@/components/ui";
+import { Container, Arrow, SectionHead } from "@/components/ui";
 import { PeopleHero } from "@/components/sections/PeopleHero";
 import { LifeOpener } from "@/components/sections/LifeOpener";
 import { DayPanels } from "@/components/sections/DayPanels";
