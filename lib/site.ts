@@ -64,14 +64,27 @@ export function waLink(text: string) {
   return `https://wa.me/${site.whatsapp.replace(/\D/g, "")}?text=${encodeURIComponent(text)}`;
 }
 
-// Secondary links — footer only.
-export const footerLinks = [
-  { label: "Careers", href: "/careers" },
+// Secondary links — footer and sitemap.
+export const supportLinks = [
+  { label: "Support", href: "/support" },
+  { label: "Pay or renew", href: "/pay" },
+  { label: "Speed test", href: "/speed-test" },
+  { label: "Coverage", href: "/coverage" },
   { label: "Help and FAQ", href: "/faq" },
-  { label: "Check your address", href: "/plans#coverage" },
+  { label: "Complaints", href: "/legal/complaints" },
+] as const;
+
+export const companyLinks = [
+  { label: "Estates and developers", href: "/estates" },
+  { label: "Partner with us", href: "/partner-with-us" },
+  { label: "Careers", href: "/careers" },
+] as const;
+
+export const legalLinks = [
   { label: "Privacy Policy", href: "/legal/privacy" },
   { label: "Terms of Service", href: "/legal/terms" },
   { label: "Fair Usage Policy", href: "/legal/fair-usage" },
+  { label: "Acceptable Use Policy", href: "/legal/acceptable-use" },
 ] as const;
 
 export type Service = {

@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { nav, site, waLink } from "@/lib/site";
+import { nav, site, supportLinks, waLink } from "@/lib/site";
 
 /**
  * Phone menu — the owner-approved pattern from Modish (#3) + Mo'Afrique (#5):
@@ -111,6 +111,18 @@ export function MenuMorph() {
             initial={reduce ? false : { opacity: 0 }}
             animate={{ opacity: 1, transition: { delay: reduce ? 0 : 0.5, duration: 0.3 } }}
           >
+            <nav aria-label="Help" className="mb-6 flex flex-wrap gap-2.5">
+              {supportLinks.slice(0, 4).map((l) => (
+                <a
+                  key={l.href}
+                  href={l.href}
+                  aria-current={path === l.href ? "page" : undefined}
+                  className="inline-flex min-h-11 items-center rounded-full border border-white/20 px-4 text-[15px] font-medium text-white"
+                >
+                  {l.label}
+                </a>
+              ))}
+            </nav>
             <a href={site.selfcare.onboard} target="_blank" rel="noopener noreferrer" className="btn btn-accent w-full">
               Check coverage
             </a>

@@ -291,6 +291,66 @@ export const imagery: Record<string, ImageSlot> = {
     "avgColor": "#7a5a48",
     "photographer": "Taiwo Samson",
     "photographerUrl": "https://www.pexels.com/@taiwo-samson-1239982962"
+  },
+  "page-coverage": {
+    "id": "page-coverage",
+    "query": "https://www.pexels.com/photo/aerial-view-of-urban-housing-development-in-lagos-41086758/",
+    "orientation": "landscape",
+    "src": "/images/people/page-coverage",
+    "alt": "Rows of white houses and apartment blocks in Lagos, seen from above.",
+    "avgColor": "#797B76",
+    "photographer": "Taiwo Samson",
+    "photographerUrl": "https://www.pexels.com/@taiwo-samson-1239982962"
+  },
+  "page-estates": {
+    "id": "page-estates",
+    "query": "https://www.pexels.com/photo/aerial-view-of-residential-complex-amidst-greenery-32170344/",
+    "orientation": "landscape",
+    "src": "/images/people/page-estates",
+    "alt": "An estate of matching white houses in neat rows, seen from above.",
+    "avgColor": "#68774C",
+    "photographer": "SINAL Multimédia",
+    "photographerUrl": "https://www.pexels.com/@sinalmultimedia"
+  },
+  "page-pay": {
+    "id": "page-pay",
+    "query": "https://www.pexels.com/photo/man-in-white-and-blue-floral-button-up-shirt-holding-black-smartphone-5701710/",
+    "orientation": "landscape",
+    "src": "/images/people/page-pay",
+    "alt": "A man in a patterned shirt on his sofa with a laptop and a phone.",
+    "avgColor": "#61524B",
+    "photographer": "Tima Miroshnichenko",
+    "photographerUrl": "https://www.pexels.com/@tima-miroshnichenko"
+  },
+  "page-speed": {
+    "id": "page-speed",
+    "query": "https://www.pexels.com/photo/young-woman-working-on-laptop-and-cellphone-5253930/",
+    "orientation": "landscape",
+    "src": "/images/people/page-speed",
+    "alt": "A smiling woman in a blue shirt with a laptop in one hand and a phone in the other.",
+    "avgColor": "#B2B2B0",
+    "photographer": "Antonius Ferret",
+    "photographerUrl": "https://www.pexels.com/@antonius-ferret"
+  },
+  "page-partners": {
+    "id": "page-partners",
+    "query": "https://www.pexels.com/photo/professional-collaboration-in-lagos-cafe-setting-30677596/",
+    "orientation": "landscape",
+    "src": "/images/people/page-partners",
+    "alt": "Four business people shaking hands in a Lagos café.",
+    "avgColor": "#888984",
+    "photographer": "Ninthgrid",
+    "photographerUrl": "https://www.pexels.com/@ninthgrid-2149521550"
+  },
+  "page-support": {
+    "id": "page-support",
+    "query": "https://www.pexels.com/photo/man-working-remotely-on-couch-with-laptop-and-phone-35372212/",
+    "orientation": "landscape",
+    "src": "/images/people/page-support",
+    "alt": "A man on a sofa by a window, checking his phone with a laptop on his knees.",
+    "avgColor": "#9EA9BB",
+    "photographer": "Zeal Creative Studios",
+    "photographerUrl": "https://www.pexels.com/@zeal-creative-studios-58866141"
   }
 };
 

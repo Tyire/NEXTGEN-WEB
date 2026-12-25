@@ -2,7 +2,7 @@ import { Logo } from "./Logo";
 import { Container } from "./ui";
 import { InstallPrompt } from "./InstallPrompt";
 import { FooterWordmark } from "./FooterWordmark";
-import { site, nav, footerLinks, waLink } from "@/lib/site";
+import { site, nav, supportLinks, companyLinks, legalLinks, waLink } from "@/lib/site";
 
 const year = new Date().getFullYear();
 
@@ -31,7 +31,7 @@ export function Footer() {
     // data-theme="dark" scopes the dark tokens: the footer is always true black
     <footer data-theme="dark" className="relative overflow-hidden bg-[var(--color-void)] text-[var(--color-fg)]">
       <Container className="relative pb-8 pt-12 md:pt-20">
-        <div className="relative grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-[1.5fr_1fr_1fr_1.2fr] lg:gap-12">
+        <div className="relative grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-[1.4fr_1fr_1fr_1.1fr_1.1fr] lg:gap-10">
           <div className="col-span-2 lg:col-span-1">
             {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- plain <a> by design: nav must work without hydration */}
             <a href="/" aria-label="NextGen Telecoms home" className="inline-flex min-h-11 items-center">
@@ -85,12 +85,17 @@ export function Footer() {
             <LinkList links={nav} />
           </nav>
 
-          <nav aria-label="Company">
-            <p className="eyebrow mb-2">Company</p>
-            <LinkList links={footerLinks} />
+          <nav aria-label="Support">
+            <p className="eyebrow mb-2">Support</p>
+            <LinkList links={supportLinks} />
           </nav>
 
-          <div className="col-span-2 lg:col-span-1">
+          <nav aria-label="Company">
+            <p className="eyebrow mb-2">Company</p>
+            <LinkList links={companyLinks} />
+          </nav>
+
+          <div>
             <p className="eyebrow mb-2">Talk to us</p>
             <LinkList
               links={[
@@ -108,6 +113,13 @@ export function Footer() {
           <p>
             © {year} {site.legalName}, {site.address.region}, Nigeria
           </p>
+          <ul className="flex flex-wrap gap-x-5">
+            {legalLinks.map((l) => (
+              <li key={l.href}>
+                <a href={l.href} className="inline-flex min-h-11 items-center hover:text-[var(--color-fg)]">{l.label}</a>
+              </li>
+            ))}
+          </ul>
           <a href="#top" className="inline-flex min-h-11 items-center rounded-full border border-[var(--color-hairline)] px-4 font-semibold text-[var(--color-fg)] transition-colors hover:border-[var(--color-brand-orange)]">
             Back to top ↑
           </a>

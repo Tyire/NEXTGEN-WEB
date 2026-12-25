@@ -13,7 +13,7 @@ const rows: { us: string; them: string }[] = [
   { us: "Symmetrical: upload as fast as download", them: "Upload often a small part of download" },
   { us: "Steady speeds at 9pm on dedicated GPON fibre", them: "Shared radio capacity that dips at peak hours" },
   { us: "Survey to online in about 3 days", them: "Long waits for a slot or a router" },
-  { us: "Real Lagos engineers 24/7 on WhatsApp and phone", them: "Call-centre queues and ticket numbers" },
+  { us: "Real Lagos engineers 24/7 on WhatsApp and phone", them: "Long call-centre queues" },
   { us: "Own metro core into Equiano and MainOne", them: "Resold or shared upstream capacity" },
 ];
 
