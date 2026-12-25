@@ -49,10 +49,10 @@ export default function CloudVpsPage() {
           </section>
           <CloudFeatures eyebrow="What you get" title={<>Everything a server <span className="accent-word">should be.</span></>} features={features}>
             <MarketTable
-              caption="Compared with other Lagos VPS plans"
-              head={["Size", "NextGen", "Typical Lagos VPS", "You save"]}
+              caption="Compared with another VPS provider in Lagos"
+              head={["Size", "NextGen", "Another Lagos VPS", "You save"]}
               rows={vpsMarket.map((r) => [r.size, ngn(r.ours), ngn(r.lagos), `${Math.round((1 - r.ours / r.lagos) * 100)}%`])}
-              note="Monthly prices, ex-VAT, collected October 2026 from public price lists. Overseas VPS plans can look cheaper, but they keep your data abroad and your visitors wait longer. NextGen prices are indicative until launch."
+              note="Monthly prices, ex-VAT, collected October 2026 from one public price list. Overseas VPS plans can look cheaper, but they keep your data abroad and your visitors wait longer. NextGen prices are indicative until launch."
             />
           </CloudFeatures>
         </>
