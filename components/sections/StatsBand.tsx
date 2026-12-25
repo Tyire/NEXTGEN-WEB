@@ -22,11 +22,11 @@ export function StatsBand() {
             why the speeds are symmetrical, the latency stays low at 9pm, and an engineer who actually
             knows your estate picks up when you call.
           </p>
-          <dl className="mt-10 grid grid-cols-3 gap-4 border-t border-[var(--color-hairline)] pt-6">
+          <dl className="mt-10 grid grid-cols-[auto_auto_auto] justify-between gap-4 border-t border-[var(--color-hairline)] pt-6">
             {trustStats.map((s, i) => (
               <div key={s.label} className="sr-pop flex flex-col-reverse" style={{ animationDelay: `${i * 0.07}s` }}>
                 <dt className="mt-2 text-[0.75rem] font-medium text-[var(--color-fg-muted)]">{s.label}</dt>
-                <dd data-count="" className="display whitespace-nowrap text-[1.45rem] leading-none sm:text-4xl xl:text-5xl">{s.value}</dd>
+                <dd data-count="" className="display whitespace-nowrap text-[1.45rem] leading-none sm:text-4xl">{s.value}</dd>
               </div>
             ))}
           </dl>

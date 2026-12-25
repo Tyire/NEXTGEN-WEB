@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Container, Button, Arrow, SectionHead } from "@/components/ui";
 import { PageHero } from "@/components/sections/PageHero";
+import { InstallSteps } from "@/components/sections/InstallSteps";
 import { CtaBanner } from "@/components/sections/CtaBanner";
 import { NetworkStory } from "@/components/sections/NetworkStory";
 import { LightSpeed } from "@/components/sections/LightSpeed";
@@ -184,6 +185,8 @@ export default function ConnectivityPage() {
       <NetworkStory />
 
       <div id="after-story" />
+      <InstallSteps />
+
       <CtaBanner
         title={
           <>

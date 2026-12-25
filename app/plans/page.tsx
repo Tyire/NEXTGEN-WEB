@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Container, Button, Arrow, SectionHead } from "@/components/ui";
 import { PageHero } from "@/components/sections/PageHero";
+import { HouseBuilder } from "@/components/sections/HouseBuilder";
 import { PlansGrid } from "@/components/sections/PlansGrid";
 import { FaqSection } from "@/components/sections/Faq";
 import { CtaBanner } from "@/components/sections/CtaBanner";
@@ -72,7 +73,7 @@ export default function PlansPage() {
         <a href="#plans-list" className="btn btn-ghost">See prices</a>
       </PageHero>
 
-      <section className="relative overflow-hidden py-14 md:py-24" id="plans-list" aria-labelledby="plans-list-heading">
+      <section className="relative overflow-hidden paper py-14 md:py-24" id="plans-list" aria-labelledby="plans-list-heading">
         <Container>
           {/* Screen-reader heading so the plan names (h3) follow an h2, not the h1. */}
           <h2 id="plans-list-heading" className="sr-only">Residential plans</h2>
@@ -83,6 +84,8 @@ export default function PlansPage() {
           </p>
         </Container>
       </section>
+
+      <HouseBuilder />
 
       <section className="wash relative overflow-hidden py-14 md:py-24" id="coverage">
         <Container className="relative">

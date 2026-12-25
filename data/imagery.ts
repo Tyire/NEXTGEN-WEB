@@ -251,6 +251,46 @@ export const imagery: Record<string, ImageSlot> = {
     "avgColor": "#d9a878",
     "photographer": "Lanre Agboola",
     "photographerUrl": "https://www.pexels.com/@lanre-agboola-2161553331"
+  },
+  "install-survey": {
+    "id": "install-survey",
+    "query": "https://www.pexels.com/photo/man-in-striped-shirt-with-white-hard-hat-holding-a-level-tool-7937712/",
+    "orientation": "landscape",
+    "src": "/images/people/install-survey",
+    "alt": "An engineer in a white helmet checking a wall with a level.",
+    "avgColor": "#7a5a48",
+    "photographer": "Pavel Danilyuk",
+    "photographerUrl": "https://www.pexels.com/@pavel-danilyuk"
+  },
+  "install-cable": {
+    "id": "install-cable",
+    "query": "https://www.pexels.com/photo/construction-worker-carrying-blue-cable-in-wellington-31832305/",
+    "orientation": "landscape",
+    "src": "/images/people/install-cable",
+    "alt": "A technician in an orange vest carrying a large coil of blue cable on his shoulder.",
+    "avgColor": "#7a5a48",
+    "photographer": "Viet Hang Pham",
+    "photographerUrl": "https://www.pexels.com/@viethangpham"
+  },
+  "install-test": {
+    "id": "install-test",
+    "query": "https://www.pexels.com/photo/handywoman-holding-a-drill-8487400/",
+    "orientation": "landscape",
+    "src": "/images/people/install-test",
+    "alt": "A smiling technician in a yellow helmet and an orange vest.",
+    "avgColor": "#7a5a48",
+    "photographer": "Kindel Media",
+    "photographerUrl": "https://www.pexels.com/@kindelmedia"
+  },
+  "mission-lagos": {
+    "id": "mission-lagos",
+    "query": "https://www.pexels.com/photo/dusk-cityscape-over-lagos-lagoon-in-nigeria-41353372/",
+    "orientation": "landscape",
+    "src": "/images/people/mission-lagos",
+    "alt": "Lagos Lagoon at dusk with city lights on the water.",
+    "avgColor": "#7a5a48",
+    "photographer": "Taiwo Samson",
+    "photographerUrl": "https://www.pexels.com/@taiwo-samson-1239982962"
   }
 };
 

@@ -1,6 +1,7 @@
 import { Container, Button, Arrow } from "@/components/ui";
 import { Photo } from "@/components/Photo";
 import { BlobVideo } from "@/components/BlobVideo";
+import { LiveNow } from "@/components/LiveNow";
 import { site } from "@/lib/site";
 
 const proofPoints = [
@@ -57,6 +58,7 @@ export function PeopleHero() {
             <div className="ph-tile ph-couple rise">
               <Photo id="home-couple" alt="A couple laughing together at a laptop on an orange sofa." sizes="(min-width:1024px) 330px, 92vw" position="36% 50%" priority />
               <BlobVideo src="/videos/home-couple.vid" grade={false} className="ph-clip" />
+              <LiveNow />
             </div>
             <div className="ph-tile ph-friends rise" style={{ animationDelay: "0.2s" }}>
               <Photo id="home-friends" alt="Two friends laughing at a phone on a football pitch." sizes="(min-width:1024px) 330px, 46vw" position="42% 40%" />
