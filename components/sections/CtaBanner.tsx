@@ -20,7 +20,10 @@ export function CtaBanner({
   primaryLabel = "Check Coverage",
   primaryExternal = true,
   whatsappText = "Hi NextGen, I'd like to get connected.",
+  media,
 }: {
+  /** Optional decoration above the headline (home page: PhotoDrift). */
+  media?: React.ReactNode;
   title?: React.ReactNode;
   lede?: string;
   ghost?: string;
@@ -38,6 +41,7 @@ export function CtaBanner({
         {ghost}
       </span>
 )}
+      {media}
       <Container className="relative py-20 text-center md:py-28">
         <h2 className="display sr mx-auto max-w-3xl text-[2.9rem] leading-[1] text-white sm:text-6xl md:text-[5.5rem]">{title}</h2>
         <p className="sr mx-auto mt-6 max-w-md text-base text-white/75 md:text-lg">{lede}</p>

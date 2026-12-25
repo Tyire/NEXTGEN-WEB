@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Container, Button, Arrow, SectionHead } from "@/components/ui";
 import { PageHero } from "@/components/sections/PageHero";
 import { CtaBanner } from "@/components/sections/CtaBanner";
+import { BackboneSection } from "@/components/sections/BackboneSection";
 import { LightSpeed } from "@/components/sections/LightSpeed";
 import { BreadcrumbJsonLd, ServiceJsonLd } from "@/components/JsonLd";
 import { site, speedTiers, services } from "@/lib/site";
@@ -177,6 +178,8 @@ export default function ConnectivityPage() {
           </h2>
         </Container>
       </section>
+
+      <BackboneSection />
 
       <CtaBanner
         title={

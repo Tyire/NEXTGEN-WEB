@@ -101,6 +101,116 @@ export const imagery: Record<string, ImageSlot> = {
     "avgColor": "#181828",
     "photographer": null,
     "photographerUrl": null
+  },
+  "life-call": {
+    "id": "life-call",
+    "query": "https://www.pexels.com/photo/a-man-with-a-mustard-beanie-having-a-video-call-5592304/",
+    "orientation": "landscape",
+    "src": "/images/people/life-call",
+    "alt": "A cheerful man in a beanie making a video call on his smartphone indoors.",
+    "avgColor": "#808080",
+    "photographer": "Thirdman",
+    "photographerUrl": "https://www.pexels.com/@thirdman"
+  },
+  "life-cheer": {
+    "id": "life-cheer",
+    "query": "https://www.pexels.com/photo/elderly-man-sitting-on-sofa-while-holding-a-cellphone-7551599/",
+    "orientation": "landscape",
+    "src": "/images/people/life-cheer",
+    "alt": "Senior man joyfully sitting on a couch holding a smartphone indoors.",
+    "avgColor": "#808080",
+    "photographer": "Kampus Production",
+    "photographerUrl": "https://www.pexels.com/@kampus"
+  },
+  "life-engineer": {
+    "id": "life-engineer",
+    "query": "https://www.pexels.com/photo/software-engineer-using-laptop-1181341/",
+    "orientation": "landscape",
+    "src": "/images/people/life-engineer",
+    "alt": "A focused software engineer working on a laptop in a server room, reflecting dedication in tech.",
+    "avgColor": "#808080",
+    "photographer": "Christina Morillo",
+    "photographerUrl": "https://www.pexels.com/@divinetechygirl"
+  },
+  "life-game": {
+    "id": "life-game",
+    "query": "https://www.pexels.com/photo/photo-of-a-focused-man-playing-on-a-computer-9072277/",
+    "orientation": "portrait",
+    "src": "/images/people/life-game",
+    "alt": "Two young men immersed in a competitive video gaming session.",
+    "avgColor": "#808080",
+    "photographer": "Yan Krukau",
+    "photographerUrl": "https://www.pexels.com/@yankrukov"
+  },
+  "life-movie": {
+    "id": "life-movie",
+    "query": "https://www.pexels.com/photo/family-sitting-on-a-brown-couch-watching-tv-4260642/",
+    "orientation": "landscape",
+    "src": "/images/people/life-movie",
+    "alt": "A family of four enjoying quality time together on the sofa, watching TV with smiling faces.",
+    "avgColor": "#808080",
+    "photographer": "August de Richelieu",
+    "photographerUrl": "https://www.pexels.com/@august-de-richelieu"
+  },
+  "life-owner": {
+    "id": "life-owner",
+    "query": "https://www.pexels.com/photo/man-in-traditional-attire-at-fashion-store-38505938/",
+    "orientation": "portrait",
+    "src": "/images/people/life-owner",
+    "alt": "An adult man in traditional wear holding a tablet in a stylish fashion store.",
+    "avgColor": "#808080",
+    "photographer": "Soft__Work__",
+    "photographerUrl": "https://www.pexels.com/@soft__work__-1913651507"
+  },
+  "life-shop": {
+    "id": "life-shop",
+    "query": "https://www.pexels.com/photo/young-woman-selling-fresh-fruits-in-nigeria-market-37323281/",
+    "orientation": "portrait",
+    "src": "/images/people/life-shop",
+    "alt": "Smiling young woman in a hijab selling fresh fruits at a vibrant market stall in Nigeria.",
+    "avgColor": "#808080",
+    "photographer": "Abduljalil Attahir",
+    "photographerUrl": "https://www.pexels.com/@abduljalil-attahir-2151751712"
+  },
+  "life-study": {
+    "id": "life-study",
+    "query": "https://www.pexels.com/photo/girl-using-a-digital-tablet-while-lying-on-the-floor-6482238/",
+    "orientation": "landscape",
+    "src": "/images/people/life-study",
+    "alt": "A young girl focused on learning online with a tablet in a cozy home setting.",
+    "avgColor": "#808080",
+    "photographer": "Werner Pfennig",
+    "photographerUrl": "https://www.pexels.com/@werner-pfennig"
+  },
+  "life-support": {
+    "id": "life-support",
+    "query": "https://www.pexels.com/photo/smiling-woman-working-in-call-center-7689662/",
+    "orientation": "landscape",
+    "src": "/images/people/life-support",
+    "alt": "Close-up of a happy call center worker wearing a headset and smiling while working.",
+    "avgColor": "#808080",
+    "photographer": "Jep Gambardella",
+    "photographerUrl": "https://www.pexels.com/@jep-gambardella"
+  },
+  "life-team": {
+    "id": "life-team",
+    "query": "https://www.pexels.com/photo/a-man-and-a-woman-looking-at-each-other-9301299/",
+    "orientation": "landscape",
+    "src": "/images/people/life-team",
+    "alt": "Two colleagues in a modern office engaging in a business discussion.",
+    "avgColor": "#808080",
+    "photographer": "Mikhail Nilov",
+    "photographerUrl": "https://www.pexels.com/@mikhail-nilov"
+  },
+  "life-work": {
+    "id": "life-work",
+    "query": "https://www.pexels.com/photo/a-man-in-sweater-using-laptop-6149793/",
+    "orientation": "landscape",
+    "src": "/images/people/life-work",
+    "alt": "Young man with glasses works on laptop at a wooden table indoors. Warm, productive atmosphere.",
+    "avgColor": "#808080",
+    "photographer": "Diva Plavalaguna",
+    "photographerUrl": "https://www.pexels.com/@diva-plavalaguna"
   }
 };
 

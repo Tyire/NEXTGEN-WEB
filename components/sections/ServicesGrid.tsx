@@ -1,5 +1,11 @@
 import { services } from "@/lib/site";
 import { Arrow } from "@/components/ui";
+import { Photo } from "@/components/Photo";
+
+const tilePhoto: Record<string, { id: string; position: string }> = {
+  voice: { id: "life-support", position: "50% 35%" },
+  enterprise: { id: "life-engineer", position: "70% 30%" },
+};
 
 /**
  * Bento service grid (phone-first: one column, then 3 columns at md).
@@ -63,6 +69,11 @@ export function ServicesGrid() {
             href={s.href}
             className="lift group flex h-full flex-col rounded-[var(--radius)] border border-[var(--color-hairline)] bg-[var(--color-surface)] p-7"
           >
+            {tilePhoto[s.slug] && (
+              <div className="-mx-4 -mt-4 mb-6 h-44 overflow-hidden rounded-[14px]">
+                <Photo id={tilePhoto[s.slug].id} alt="" position={tilePhoto[s.slug].position} sizes="(min-width:768px) 340px, 86vw" className="transition-transform duration-700 ease-[var(--ease-out)] group-hover:scale-[1.04]" />
+              </div>
+            )}
             <p className="eyebrow">{s.eyebrow}</p>
             <h3 className="display mt-3 text-2xl font-bold">{s.name}</h3>
             <p className="mt-3 flex-1 text-sm leading-relaxed text-[var(--color-fg-muted)]">{s.short}</p>
@@ -83,9 +94,12 @@ export function ServicesGrid() {
       <li className="sr-pop md:col-span-3" style={{ animationDelay: "0.18s" }}>
         <a
           href="/cloud"
-          className="lift group flex flex-col gap-6 rounded-[var(--radius)] border border-[var(--color-hairline)] bg-[var(--color-surface-2)] p-7 md:flex-row md:items-center md:justify-between md:p-8"
+          className="lift group flex flex-col gap-6 rounded-[var(--radius)] border border-[var(--color-hairline)] bg-[var(--color-surface-2)] p-7 md:flex-row md:items-center md:gap-10 md:p-5"
         >
-          <div className="max-w-2xl">
+          <div className="-mx-3 -mt-3 h-56 shrink-0 overflow-hidden rounded-[14px] md:m-0 md:h-52 md:w-72">
+            <Photo id="life-owner" alt="" position="50% 22%" sizes="(min-width:768px) 288px, 86vw" />
+          </div>
+          <div className="max-w-2xl md:flex-1">
             <p className="eyebrow">New · Pre-launch</p>
             <h3 className="display mt-3 text-2xl font-bold md:text-3xl">
               NextGen <span className="text-[var(--color-brand-orange)]">Cloud.</span>
@@ -95,7 +109,7 @@ export function ServicesGrid() {
               network. A small pilot group is onboarding now.
             </p>
           </div>
-          <span className="btn btn-ghost shrink-0 self-start md:self-center">
+          <span className="btn btn-ghost shrink-0 self-start md:mr-3 md:self-center">
             Explore NextGen Cloud <Arrow />
           </span>
         </a>

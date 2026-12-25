@@ -1,7 +1,9 @@
 import { Container, Button, Arrow, SectionHead } from "@/components/ui";
 import { HeroStory } from "@/components/sections/HeroStory";
-import { BackboneGlobe } from "@/components/sections/BackboneGlobe";
-import { backboneLandings } from "@/data/backbone";
+import { LifeOpener } from "@/components/sections/LifeOpener";
+import { DayPanels } from "@/components/sections/DayPanels";
+import { PhotoDrift } from "@/components/sections/PhotoDrift";
+import { Photo } from "@/components/Photo";
 import { PlansGrid } from "@/components/sections/PlansGrid";
 import { ServicesGrid } from "@/components/sections/ServicesGrid";
 import { StatsBand } from "@/components/sections/StatsBand";
@@ -49,6 +51,9 @@ const audienceCards = [
     body: "Unlimited fibre plans for streaming, remote work and smart homes — prepaid, pause any month.",
     action: "View home plans",
     href: "/plans",
+    photo: "life-call",
+    position: "60% 40%",
+    alt: "A man on his sofa waving into a yellow phone on a video call.",
   },
   {
     tag: "For business",
@@ -57,6 +62,9 @@ const audienceCards = [
     body: "Dedicated connectivity, SLA-backed uptime and enterprise-grade support wherever you operate.",
     action: "Talk to enterprise sales",
     href: "/enterprise",
+    photo: "life-team",
+    position: "50% 35%",
+    alt: "Two colleagues talking across a meeting table with a laptop open.",
   },
 ];
 
@@ -151,8 +159,12 @@ export default function Home() {
         }
       />
 
+      {/* ── PEOPLE: photo opener, then a day in five panels ── */}
+      <LifeOpener />
+      <DayPanels />
+
       {/* ── WHO IT'S FOR — editorial split, routes homes vs business ─── */}
-      <section id="after-hero" className="scroll-mt-20 border-b border-[var(--color-hairline)]">
+      <section className="border-y border-[var(--color-hairline)]">
         <div className="mx-auto grid max-w-6xl md:grid-cols-2">
           {audienceCards.map((c, i) => (
             <a
@@ -163,6 +175,9 @@ export default function Home() {
               } hover:bg-[var(--color-surface-2)]`}
             >
               <div>
+                <div className="mb-8 aspect-[16/10] overflow-hidden rounded-[var(--radius)]">
+                  <Photo id={c.photo} alt={c.alt} position={c.position} sizes="(min-width:768px) 500px, 92vw" className="transition-transform duration-700 ease-[var(--ease-out)] group-hover:scale-[1.03]" />
+                </div>
                 <p className="eyebrow">{c.tag}</p>
                 <h2 className="display mt-4 text-[2.4rem] leading-[1.02] md:text-[3.2rem]">
                   {c.title} <span className="accent-word">{c.accent}</span>
@@ -312,44 +327,8 @@ export default function Home() {
         </Container>
       </section>
 
-      {/* ── BACKBONE — Lagos to the transatlantic cables (cobe globe) ── */}
-      <section className="on-dark relative isolate overflow-hidden py-20 md:py-28" aria-labelledby="backbone-title">
-        <div aria-hidden="true" className="sun-glow" />
-        <Container className="relative grid items-center gap-10 lg:grid-cols-[1fr_1.1fr] lg:gap-6">
-          <div className="sr">
-            <p className="eyebrow eyebrow-rule mb-5">The backbone</p>
-            <h2 id="backbone-title" className="display text-[2.6rem] leading-[1.02] text-white sm:text-6xl md:text-7xl">
-              Nigeria, wired <span className="accent-word">to the world.</span>
-            </h2>
-            <p className="mt-6 max-w-md text-base leading-relaxed text-white/65 md:text-lg">
-              Redundant links into the transatlantic submarine cables with automated failover, a
-              nationwide IP/MPLS core, and fibre into Nigeria&rsquo;s major data centres. If one path
-              goes quiet, your traffic doesn&rsquo;t.
-            </p>
-            <ul className="mt-10 border-t border-white/12">
-              {backboneLandings.map((l) => (
-                <li key={l.cable} className="flex items-baseline justify-between gap-4 border-b border-white/12 py-4">
-                  <span className="flex items-center gap-3">
-                    <span className="live-dot" aria-hidden="true" />
-                    <span className="display text-2xl text-white">{l.cable}</span>
-                  </span>
-                  <span className="text-right text-xs uppercase tracking-[0.14em] text-white/65">{l.place}</span>
-                </li>
-              ))}
-            </ul>
-            <p className="mt-4 text-[11px] text-white/65">Illustrative: arcs mark where each cable system lands, not exact routes.</p>
-          </div>
-          <div className="sr-pop relative mx-auto w-full max-w-[560px]">
-            <BackboneGlobe />
-            <p className="pointer-events-none absolute bottom-2 left-1/2 -translate-x-1/2 text-[10px] uppercase tracking-[0.2em] text-white/30">
-              Drag to spin
-            </p>
-          </div>
-        </Container>
-      </section>
-
       <Testimonials />
-      <CtaBanner />
+      <CtaBanner media={<PhotoDrift />} />
     </>
   );
 }

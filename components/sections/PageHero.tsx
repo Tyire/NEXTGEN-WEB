@@ -16,6 +16,7 @@ export function PageHero({
   title,
   lede,
   image,
+  imagePosition,
   video,
   ghost,
   children,
@@ -24,6 +25,8 @@ export function PageHero({
   title: React.ReactNode;
   lede: string;
   image?: string;
+  /** CSS object-position for the banner image, to keep faces in frame. */
+  imagePosition?: string;
   video?: string;
   /** Optional outline watermark. Owner rule (Nov 2026): Plans and Cloud heroes only. */
   ghost?: string;
@@ -51,6 +54,7 @@ export function PageHero({
               aria-hidden="true"
               fetchPriority="high"
               className="absolute inset-0 -z-20 h-full w-full object-cover"
+              style={imagePosition ? { objectPosition: imagePosition } : undefined}
             />
           </picture>
           {video && <BlobVideo src={video} className="absolute inset-0 -z-20 h-full w-full object-cover" />}

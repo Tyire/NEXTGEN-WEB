@@ -39,7 +39,7 @@ export function StatsBand() {
               <source type="image/webp" srcSet="/images/people/why-640.webp 640w, /images/people/why-1024.webp 1024w" sizes="(min-width:1024px) 45vw, 92vw" />
               <img
                 src="/images/people/why-1024.webp"
-                alt="A Lagos family streaming together on NextGen fiber"
+                alt="A woman smiling at her desk with a laptop and a phone"
                 loading="lazy"
                 className="absolute inset-0 h-full w-full object-cover"
               />

@@ -53,6 +53,8 @@ export default function CloudPage() {
         }
         lede="Hosting, email, VPS and done-for-you websites — hosted on NextGen's own network in Lagos, billed in Naira. Pre-launch: a small pilot group is onboarding now."
         ghost="CLOUD"
+        image="life-engineer"
+        imagePosition="60% 30%"
       />
 
       <section className="relative overflow-hidden py-20 md:py-28">

@@ -46,7 +46,8 @@ export default function CareersPage() {
           </>
         }
         lede="Do you want to join the team running one of the best fiber networks in Nigeria? We're looking for people who are obsessed with reliability, honest with customers, and ready to get their hands dirty."
-        image="banner-connectivity"
+        image="life-team"
+        imagePosition="50% 35%"
       >
         <Button variant="accent" href="#apply">
           See open roles <Arrow />
