@@ -48,7 +48,7 @@ function ThemeButton({ className = "" }: { className?: string }) {
 export function Header() {
   return (
     <header className="site-header fixed inset-x-0 top-0 z-50 px-3 pt-3 md:px-5 md:pt-4">
-      <div className="nav-bar site-pill mx-auto flex h-14 w-full max-w-6xl items-center justify-between gap-3 rounded-full pl-5 pr-1.5 md:h-[62px] md:pl-6 md:pr-2">
+      <div className="nav-bar site-pill mx-auto flex h-14 w-full max-w-6xl items-center justify-between gap-2 rounded-full pl-4 pr-1.5 min-[360px]:gap-3 min-[360px]:pl-5 md:h-[62px] md:pl-6 md:pr-2">
         {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- plain <a> by design: nav must work without hydration */}
         <a href="/" aria-label="NextGen Telecoms home" className="flex min-h-11 shrink-0 items-center">
           <Logo className="h-[22px] w-auto md:h-6" />
@@ -121,14 +121,14 @@ export function Header() {
           </a>
         </div>
 
-        <div className="flex items-center gap-1.5 lg:hidden">
+        <div className="flex items-center gap-1 min-[360px]:gap-1.5 lg:hidden">
           <a
             href={site.selfcare.login}
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Customer login"
             title="Customer login"
-            className="btn btn-accent !min-h-11 !gap-1.5 !px-4 !text-[13px]"
+            className="btn btn-accent !min-h-11 !gap-1.5 !px-3 !text-[13px] min-[360px]:!px-4"
           >
             <UserIcon className="h-4 w-4" /> Login
           </a>

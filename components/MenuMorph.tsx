@@ -38,7 +38,16 @@ export function MenuMorph({ cloudSoon }: { cloudSoon: boolean }) {
   const firstItemRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    const id = requestAnimationFrame(() => setMounted(true));
+    const id = requestAnimationFrame(() => {
+      setMounted(true);
+      const html = document.documentElement;
+      html.setAttribute("data-menu-ready", "");
+      // The visitor tapped the button before React was ready (see layout.tsx).
+      if (html.hasAttribute("data-menu-early")) {
+        html.removeAttribute("data-menu-early");
+        triggerRef.current?.click();
+      }
+    });
     return () => cancelAnimationFrame(id);
   }, []);
 
@@ -167,7 +176,7 @@ export function MenuMorph({ cloudSoon }: { cloudSoon: boolean }) {
               Check coverage
             </a>
             <div className="mt-6 flex items-center justify-between">
-              <div className="flex gap-2.5">
+              <div className="flex gap-1.5 min-[360px]:gap-2.5">
                 <a href={`tel:${site.phoneHref}`} aria-label={`Call ${site.phoneDisplay}`} className="flex h-[46px] w-[46px] items-center justify-center rounded-full border border-white/20 text-white">
                   <svg viewBox="0 0 24 24" className="h-[18px] w-[18px]" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2Z" /></svg>
                 </a>
@@ -181,7 +190,7 @@ export function MenuMorph({ cloudSoon }: { cloudSoon: boolean }) {
                   <svg viewBox="0 0 24 24" className="h-[18px] w-[18px]" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4" /><path d="M4 21a8 8 0 0 1 16 0" /></svg>
                 </a>
               </div>
-              <button type="button" onClick={close} className="flex h-[46px] items-center gap-2 rounded-full border border-white/20 px-4 text-[13px] font-medium text-white active:scale-[0.97]">
+              <button type="button" onClick={close} className="flex h-[46px] items-center gap-2 rounded-full border border-white/20 px-3 text-[13px] min-[360px]:px-4 font-medium text-white active:scale-[0.97]">
                 Close
                 <span aria-hidden="true" className="relative block h-3 w-3">
                   <span className="absolute left-0 top-1/2 block h-[1.5px] w-full -translate-y-1/2 rotate-45 rounded bg-current" />

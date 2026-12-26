@@ -115,6 +115,10 @@ const enhance = `(function(){
     });
     t.finished.then(function(){root.removeAttribute('data-theme-switching');},function(){root.removeAttribute('data-theme-switching');});
   });}
+  /* A tap on the phone menu before React is ready is kept for MenuMorph. */
+  document.addEventListener('click',function(e){
+    if(!document.documentElement.hasAttribute('data-menu-ready')&&e.target.closest&&e.target.closest('[aria-controls="site-menu"]')){document.documentElement.toggleAttribute('data-menu-early');}
+  });
   try{
     var p=location.pathname.replace(/\\/+$/,'')||'/';
     var links=document.querySelectorAll('[data-nav] a[href]');

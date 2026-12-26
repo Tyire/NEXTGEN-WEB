@@ -21,7 +21,7 @@ export const menu: MenuItem[] = [
     label: "Internet",
     key: "internet",
     links: [
-      { label: "Fibre Internet", href: "/connectivity", note: "How our fibre works at home and at work", icon: "bolt" },
+      { label: "Fibre Internet", href: "/connectivity", note: "How our fibre works", icon: "bolt" },
       { label: "Coverage", href: "/coverage", note: "See if we are on your street", icon: "pin" },
       { label: "Speed test", href: "/speed-test", note: "Check the speed you get now", icon: "gauge" },
     ],
