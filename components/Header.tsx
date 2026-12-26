@@ -1,10 +1,17 @@
 import { Logo } from "./Logo";
 import { MenuMorph } from "./MenuMorph";
-import { nav, site } from "@/lib/site";
+import { HeaderMenuFX } from "./HeaderMenuFX";
+import { Icon } from "./Icon";
+import { CLOUD_LIVE } from "@/data/cloud-plans";
+import { menu } from "@/lib/menu";
+import { site } from "@/lib/site";
+
+const topLink =
+  "nav-link inline-flex min-h-11 items-center whitespace-nowrap px-2 text-[14px] font-medium text-[var(--color-fg-muted)] transition-colors hover:text-[var(--color-fg)] data-[active]:text-[var(--color-fg)] xl:px-2.5";
 
 /**
- * Floating pill header — a server component; only the phone menu
- * (<MenuMorph>) is a client island.
+ * Floating pill header — a server component. The dropdowns are native
+ * <details> (HeaderMenuFX adds hover and Escape); the phone menu is <MenuMorph>.
  *  - Links are plain <a> — every navigation is a full page load.
  *  - Theme toggle buttons are wired by a tiny inline script in layout.tsx.
  *  - Over the dark hero (html[data-at-top]) the pill turns dark glass with
@@ -47,17 +54,56 @@ export function Header() {
           <Logo className="h-[22px] w-auto md:h-6" />
         </a>
 
-        <nav data-nav="" className="hidden items-center gap-5 lg:flex xl:gap-7" aria-label="Primary">
-          {nav.map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
-              suppressHydrationWarning
-              className="nav-link whitespace-nowrap text-[14px] font-medium text-[var(--color-fg-muted)] transition-colors hover:text-[var(--color-fg)] data-[active]:text-[var(--color-fg)]"
-            >
-              {item.label}
-            </a>
-          ))}
+        <nav data-nav="" className="hidden items-center gap-1 lg:flex xl:gap-2" aria-label="Primary">
+          {menu.map((item) =>
+            "href" in item ? (
+              <a key={item.label} href={item.href} suppressHydrationWarning className={topLink}>
+                {item.label}
+              </a>
+            ) : (
+              <details key={item.key} name="site-nav" suppressHydrationWarning className="nav-group relative">
+                <summary suppressHydrationWarning className={`${topLink} cursor-pointer list-none gap-1 [&::-webkit-details-marker]:hidden`}>
+                  {item.label}
+                  <svg viewBox="0 0 12 12" className="nav-chevron h-3 w-3" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="m3 4.5 3 3 3-3" />
+                  </svg>
+                </summary>
+                {/* The padding bridges the gap, so the mouse can travel to the panel. */}
+                <div className="nav-drop absolute left-1/2 top-full pt-4">
+                  <div className={`nav-drop-card ${item.links.length > 6 ? "w-[37rem]" : "w-[20.5rem]"}`}>
+                    {item.key === "cloud" && !CLOUD_LIVE && (
+                      <p className="mb-1 px-3 pt-2 text-[13px] text-[var(--color-fg-muted)]">
+                        <span className="font-semibold text-[var(--accent-text)]">Coming soon.</span> Look around and join the list.
+                      </p>
+                    )}
+                    <ul className={item.links.length > 6 ? "grid grid-cols-2" : ""}>
+                      {item.links.map((l) => (
+                        <li key={l.href}>
+                          <a href={l.href} suppressHydrationWarning className="nav-row">
+                            <span className="nav-row-icon"><Icon name={l.icon} className="h-[18px] w-[18px]" /></span>
+                            <span>
+                              <span className="block text-[14.5px] font-semibold leading-snug text-[var(--color-fg)]">{l.label}</span>
+                              <span className="block text-[13px] leading-snug text-[var(--color-fg-muted)]">{l.note}</span>
+                            </span>
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                    {item.small && (
+                      <ul className="mt-1 flex flex-wrap gap-x-4 border-t border-[var(--color-hairline)] px-3 pt-1">
+                        {item.small.map((l) => (
+                          <li key={l.href}>
+                            <a href={l.href} suppressHydrationWarning className="inline-flex min-h-11 items-center text-[13px] text-[var(--color-fg-muted)] hover:text-[var(--color-fg)] data-[active]:text-[var(--accent-text)]">{l.label}</a>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </div>
+                </div>
+              </details>
+            ),
+          )}
+          <HeaderMenuFX />
         </nav>
 
         <div className="hidden items-center gap-2 lg:flex">
@@ -87,7 +133,7 @@ export function Header() {
             <UserIcon className="h-4 w-4" /> Login
           </a>
           <ThemeButton className="h-11 w-11" />
-          <MenuMorph />
+          <MenuMorph cloudSoon={!CLOUD_LIVE} />
         </div>
       </div>
     </header>

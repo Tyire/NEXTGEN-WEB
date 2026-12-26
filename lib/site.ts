@@ -36,6 +36,7 @@ export const site = {
   },
 } as const;
 
+// Footer "Explore" column and sitemap. The header menu is lib/menu.ts.
 export const nav = [
   { label: "About", href: "/about" },
   { label: "Fibre Internet", href: "/connectivity" },
@@ -46,8 +47,8 @@ export const nav = [
   { label: "Contact", href: "/contact" },
 ] as const;
 
-// NextGen Cloud subpages aren't in the main nav (only the /cloud hub is) but
-// still need sitemap entries — kept here so sitemap.ts has one place to read.
+// NextGen Cloud subpages (the header menu lists them too, see lib/menu.ts);
+// kept here so sitemap.ts has one place to read.
 export const cloudRoutes = [
   "/cloud",
   "/cloud/hosting",

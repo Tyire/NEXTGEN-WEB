@@ -3,7 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { nav, site, supportLinks, waLink } from "@/lib/site";
+import { menu } from "@/lib/menu";
+import { site, waLink } from "@/lib/site";
 
 /**
  * Phone menu — the owner-approved pattern from Modish (#3) + Mo'Afrique (#5):
@@ -20,14 +21,21 @@ import { nav, site, supportLinks, waLink } from "@/lib/site";
 
 const EASE = [0.65, 0, 0.35, 1] as const;
 
-export function MenuMorph() {
+/** The group that holds a page, so the menu opens where the visitor is. */
+const groupOf = (path: string) => {
+  const g = menu.find((m) => "links" in m && [...m.links, ...(m.small ?? [])].some((l) => l.href === path));
+  return g && "key" in g ? g.key : null;
+};
+
+export function MenuMorph({ cloudSoon }: { cloudSoon: boolean }) {
+  const [group, setGroup] = useState<string | null>(null);
   const [open, setOpen] = useState(false);
   const [path, setPath] = useState("/");
   const [origin, setOrigin] = useState("calc(100% - 46px) 46px");
   const [mounted, setMounted] = useState(false);
   const reduce = useReducedMotion();
   const triggerRef = useRef<HTMLButtonElement>(null);
-  const firstLinkRef = useRef<HTMLAnchorElement>(null);
+  const firstItemRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     const id = requestAnimationFrame(() => setMounted(true));
@@ -41,7 +49,7 @@ export function MenuMorph() {
     const prev = html.style.overflow;
     html.style.overflow = "hidden";
     html.setAttribute("data-menu-open", "");
-    const t = window.setTimeout(() => firstLinkRef.current?.focus({ preventScroll: true }), 260);
+    const t = window.setTimeout(() => firstItemRef.current?.focus({ preventScroll: true }), 260);
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
     window.addEventListener("keydown", onKey);
     return () => {
@@ -57,7 +65,9 @@ export function MenuMorph() {
     if (!open) {
       const r = triggerRef.current?.getBoundingClientRect();
       if (r) setOrigin(`${r.left + r.width / 2}px ${r.top + r.height / 2}px`);
-      setPath(window.location.pathname.replace(/\/+$/, "") || "/");
+      const here = window.location.pathname.replace(/\/+$/, "") || "/";
+      setPath(here);
+      setGroup(groupOf(here));
     }
     setOpen((v) => !v);
   };
@@ -81,15 +91,21 @@ export function MenuMorph() {
           <div aria-hidden="true" className="rising-glow" />
 
           <nav aria-label="Mobile" className="relative flex flex-col">
-            {nav.map((item, i) => {
-              const active = path === item.href;
+            {menu.map((item, i) => {
+              const isGroup = "links" in item;
+              const expanded = isGroup && group === item.key;
+              const active = isGroup ? groupOf(path) === item.key : path === item.href;
+              const row = "flex min-h-[3.6rem] w-full items-center gap-4 text-left";
+              const label = (
+                <>
+                  <span className="w-6 text-xs font-medium tabular-nums text-white/65">0{i + 1}</span>
+                  <span className={`text-[1.7rem] font-semibold leading-none tracking-[-0.03em] ${active ? "text-[#ff6b2c]" : "text-white"}`}>{item.label}</span>
+                </>
+              );
               return (
-                <motion.a
-                  key={item.href}
-                  ref={i === 0 ? firstLinkRef : undefined}
-                  href={item.href}
-                  aria-current={active ? "page" : undefined}
-                  className="group flex items-baseline gap-4 border-b border-white/10 py-3.5"
+                <motion.div
+                  key={item.label}
+                  className="border-b border-white/10"
                   initial={reduce ? false : { opacity: 0, transform: "translateY(24px)" }}
                   animate={{
                     opacity: 1,
@@ -97,11 +113,47 @@ export function MenuMorph() {
                     transition: { delay: reduce ? 0 : 0.18 + i * 0.05, duration: 0.5, ease: [0.22, 1, 0.36, 1] },
                   }}
                 >
-                  <span className="w-6 text-xs font-medium tabular-nums text-white/65">0{i + 1}</span>
-                  <span className={`text-[1.9rem] font-semibold leading-none tracking-[-0.03em] ${active ? "text-[#ff6b2c]" : "text-white"}`}>
-                    {item.label}
-                  </span>
-                </motion.a>
+                  {isGroup ? (
+                    <>
+                      <button
+                        type="button"
+                        ref={i === 0 ? firstItemRef : undefined}
+                        aria-expanded={expanded}
+                        aria-controls={`menu-${item.key}`}
+                        onClick={() => setGroup(expanded ? null : item.key)}
+                        className={row}
+                      >
+                        {label}
+                        <span aria-hidden="true" className="relative ml-auto mr-2 block h-3.5 w-3.5 text-white/80">
+                          <span className="absolute left-0 top-1/2 h-[1.5px] w-full -translate-y-1/2 rounded bg-current" />
+                          <span className={`absolute left-0 top-1/2 h-[1.5px] w-full -translate-y-1/2 rounded bg-current transition-transform duration-300 ${expanded ? "" : "rotate-90"}`} />
+                        </span>
+                      </button>
+                      <div id={`menu-${item.key}`} className="menu-fold" data-open={expanded || undefined}>
+                        <div>
+                          <ul className="pb-4 pl-10">
+                            {item.key === "cloud" && cloudSoon && <li className="pb-1 text-[14px] text-[#ff8a52]">Coming soon</li>}
+                            {[...item.links, ...(item.small ?? [])].map((l) => (
+                              <li key={l.href}>
+                                <a
+                                  href={l.href}
+                                  aria-current={path === l.href ? "page" : undefined}
+                                  className={`flex min-h-11 items-center text-[17px] ${path === l.href ? "font-semibold text-[#ff6b2c]" : "text-white/85"}`}
+                                >
+                                  {l.label}
+                                </a>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      </div>
+                    </>
+                  ) : (
+                    <a href={item.href} aria-current={active ? "page" : undefined} className={row}>
+                      {label}
+                    </a>
+                  )}
+                </motion.div>
               );
             })}
           </nav>
@@ -111,18 +163,6 @@ export function MenuMorph() {
             initial={reduce ? false : { opacity: 0 }}
             animate={{ opacity: 1, transition: { delay: reduce ? 0 : 0.5, duration: 0.3 } }}
           >
-            <nav aria-label="Help" className="mb-6 flex flex-wrap gap-2.5">
-              {supportLinks.slice(0, 4).map((l) => (
-                <a
-                  key={l.href}
-                  href={l.href}
-                  aria-current={path === l.href ? "page" : undefined}
-                  className="inline-flex min-h-11 items-center rounded-full border border-white/20 px-4 text-[15px] font-medium text-white"
-                >
-                  {l.label}
-                </a>
-              ))}
-            </nav>
             <a href={site.selfcare.onboard} target="_blank" rel="noopener noreferrer" className="btn btn-accent w-full">
               Check coverage
             </a>

@@ -120,7 +120,7 @@ const enhance = `(function(){
     var links=document.querySelectorAll('[data-nav] a[href]');
     for(var j=0;j<links.length;j++){
       var h=(links[j].getAttribute('href')||'').replace(/\\/+$/,'')||'/';
-      if(h===p){links[j].setAttribute('data-active','');links[j].setAttribute('aria-current','page');}
+      if(h===p){links[j].setAttribute('data-active','');links[j].setAttribute('aria-current','page');var g=links[j].closest('details');if(g)g.firstElementChild.setAttribute('data-active','');}
     }
   }catch(e){}
 })();`;
