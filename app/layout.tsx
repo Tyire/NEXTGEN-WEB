@@ -117,7 +117,7 @@ const enhance = `(function(){
   });}
   /* A tap on the phone menu before React is ready is kept for MenuMorph. */
   document.addEventListener('click',function(e){
-    if(!document.documentElement.hasAttribute('data-menu-ready')&&e.target.closest&&e.target.closest('[aria-controls="site-menu"]')){document.documentElement.toggleAttribute('data-menu-early');}
+    if(!document.documentElement.hasAttribute('data-menu-ready')&&e.target.closest&&e.target.closest('[aria-controls="site-menu"]')){document.documentElement.setAttribute('data-menu-early','');}
   });
   try{
     var p=location.pathname.replace(/\\/+$/,'')||'/';
